@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UK Company KYB Check: Officers, PSC and Filing Flags from the Live Register — Apitory</title><meta name="description" content="KYB checks on UK companies, live from the Companies House register per company number: profile, officers, PSC, filing flags, charges and insolvency flags — register evidence, not a score."><link rel="icon" type="image/svg+xml" href="/logo-mark.svg"><link rel="stylesheet" href="/style.css?v=22"><link rel="canonical" href="https://apitory.com/articles/uk-company-kyb-check.html"></head><body><div class="bgfx"></div><header><nav><a class="brand" href="/"><img class="mark" src="/logo-mark.svg" alt=""><img class="typo" src="/logo-typo.svg" alt="Apitory"></a><span><a href="/#actors">Actors</a> &nbsp;|&nbsp; <a href="/articles.html">Articles</a> &nbsp;|&nbsp; <a href="/about.html">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:apitoryhq@gmail.com">Support</a></span></nav></header><main><p><a href="/articles.html">&larr; All articles</a></p><a class="cat cat-company" href="/categories/companies-house.html">Companies House</a><div class="article-body cc-company"><h1>UK Company KYB Check: Officers, PSC and Filing Flags from the Live Register</h1>
+
+<div class="tldr-box"><p><strong>TL;DR:</strong> KYB checks on UK companies, live from the official Companies House register, per company number.
+Returns the full record: profile, officers, PSC, filing flags, charges and insolvency flags.
+Register evidence — the Actor does not make the decision or produce a score.</p></div>
+
+<h2>A check is a sequence of questions</h2>
+
+<p>Verifying a UK business counterparty is not a single act. It is a run of questions, asked in order, each one with an answer that either clears the next step or stops it.</p>
+
+<p>Does this company exist? Is it active? Is it in liquidation? Who are the directors, and how long have they been there? Who ultimately controls it? Are the accounts overdue? Is the confirmation statement overdue? Are there charges against the assets? Has it been insolvent before? Has it changed its name, and from what?</p>
+
+<p>Every one of those questions has a register answer. This Actor fetches all of them, live, per company, from the official Companies House register API, seconds before the record lands in your dataset.</p>
+
+<p>No pre-built index. No month-old snapshot. No invented fields: every value is the register entry as filed. If the register does not hold it, the record does not claim it.</p>
+
+<h2>The flow</h2>
+
+<p>Paste company numbers. One, or a batch. The Actor returns the full check record for each, pulled live at run time.</p>
+
+<p>Officers and PSC are on by default, because they are the check. Turning them off gives you profile-only records at a lower rate.</p>
+
+<p>No numbers to hand? The advanced-search filters — SIC codes, incorporation date range, status, type, name contains — build the list instead, and every result still arrives as a full check record. That is the same finder machinery as the <a href="/articles/uk-companies-by-sic.html">SIC code Actor</a>, wired into a verification flow.</p>
+
+<h2>What is in a check record</h2>
+
+<p>The company number, name, status — active, dissolved, liquidation and the rest — type and jurisdiction. Incorporation date, and the dissolution date where there is one. The registered office address. SIC codes, up to four. Previous company names, which is where rebrands and phoenix patterns show up.</p>
+
+<p>Then the filing block: accounts next due date, last accounts date and type, accounting reference date, overdue flag. Confirmation statement next due date, last made-up-to date, overdue flag.</p>
+
+<p>Then the people. Officers — directors and secretaries — with role, appointed and resigned dates, occupation, nationality, month and year of birth, service address. Then PSC: name, kind (individual, corporate or legal person), natures of control such as ownership of shares 25–50%, notified and ceased dates, month and year of birth, nationality, address.</p>
+
+<p>And two flags at the bottom: <code>hasCharges</code> and <code>hasInsolvencyHistory</code>.</p>
+
+<p>That is a lot of record. It is also the minimum for a decision someone can defend.</p>
+
+<h2>One real record</h2>
+
+<p>Verbatim from a smoke run, input <code>companyNumbers: ["00445790"]</code> — the KYB flow exactly as a buyer runs it. A confirmation run on the final build returned the identical record.</p>
+
+<table>
+<thead>
+<tr><th>Field</th><th>Value</th></tr>
+</thead>
+<tbody>
+<tr><td>companyNumber</td><td>00445790</td></tr>
+<tr><td>companyName</td><td>TESCO PLC</td></tr>
+<tr><td>companyStatus</td><td>active</td></tr>
+<tr><td>companyType</td><td>plc</td></tr>
+<tr><td>jurisdiction</td><td>england-wales</td></tr>
+<tr><td>dateOfCreation</td><td>1947-11-27</td></tr>
+<tr><td>registeredOfficeAddress</td><td>Tesco House, Shire Park, Kestrel Way, Welwyn Garden City, AL7 1GA, United Kingdom</td></tr>
+<tr><td>sicCodes</td><td>47110</td></tr>
+<tr><td>previousCompanyNames</td><td>TESCO STORES (HOLDINGS) PUBLIC LIMITED COMPANY (1981-12-14 → 1983-08-25); TESCO STORES (HOLDINGS) LIMITED (1947-11-27 → 1981-12-14)</td></tr>
+<tr><td>officers</td><td>75 in the full record (the README displays the array truncated, with the full count noted)</td></tr>
+<tr><td>personsWithSignificantControl</td><td>empty (pscCount 0)</td></tr>
+<tr><td>filing flags</td><td>accounts overdue: false; confirmation statement overdue: false; hasCharges: false</td></tr>
+</tbody>
+</table>
+
+<p>Seventy-five officers. Two prior names. No charges. And an empty PSC section, which is the part that needed explaining.</p>
+
+<h2>Why the PSC section was empty</h2>
+
+<p>For the verification run we fed the Actor one company number, 00445790, Tesco PLC, exactly the way a buyer runs a check. The record came back with 75 officers and an empty persons-with-significant-control section.</p>
+
+<p>Our first instinct was that the engine had missed the PSC data. It had not.</p>
+
+<p>Tesco is a widely held listed PLC with no registrable PSC. The empty section is the register telling the truth. We confirmed the engine does return PSCs by checking the sibling Actors' smoke runs the same day, where PSC-bearing records came back in full.</p>
+
+<p>That produced a rule we built into the product: an empty field is data.</p>
+
+<p>A KYB record that invents a controller for a company that has none is worse than useless. It sends an analyst chasing a beneficial owner who does not exist in registrable terms, and it makes every populated PSC field downstream slightly less trustworthy. So this Actor reports the register as filed — including when the truthful answer is that nobody controls the company.</p>
+
+<h2>Reading the record like an analyst</h2>
+
+<p>Order matters. Status first: a dissolved company ends most conversations, and a liquidation status tells you what kind. Then the filing flags — overdue accounts and an overdue confirmation statement are the cheapest distress signals on the register and the least likely to be dressed up.</p>
+
+<p>Then the officers, for tenure. A director appointed last month on a company trading for a decade is a different fact from a director appointed at incorporation. Then previous names, which is where a company that has been through a failure or two tends to leave a trail.</p>
+
+<p>PSC last, and read it as a question rather than a column. Two PSCs with 25–50% each reads differently from one individual at 75% or more. A corporate PSC means the control sits somewhere above and the next check is that entity. An empty section on a listed PLC means the ownership is dispersed, not hidden.</p>
+
+<h2>Cost</h2>
+
+<table>
+<thead>
+<tr><th>Item</th><th>Price</th></tr>
+</thead>
+<tbody>
+<tr><td>Actor Start</td><td>$0.00005 per run</td></tr>
+<tr><td>Company Record</td><td>$0.0007 per company record</td></tr>
+<tr><td>Officers + PSC Included</td><td>$0.0003 per record that includes officers and/or PSC</td></tr>
+<tr><td>Full record (with officers + PSC)</td><td>$0.001 in total — $1.00 per 1,000 full records</td></tr>
+<tr><td>Profile-only record</td><td>$0.0007</td></tr>
+</tbody>
+</table>
+
+<p>A thousand full checks is a dollar. Periodic re-checks on a supplier list are cheap enough to schedule rather than remember.</p>
+
+<h2>Where it stops</h2>
+
+<p>The Actor returns register evidence. It does not make the KYB decision for you, and it is not a screening or scoring service. No risk grade, no pass mark, no threshold. You get the filings and you set the policy — what status disqualifies, how much officer churn is too much, which charge types matter for your exposure.</p>
+
+<p>An empty PSC section can be the register's true position, as above. The record reports what is filed, never a guess. If your process needs an owner for every counterparty, your process needs a branch for "no registrable PSC" rather than a default.</p>
+
+<p>Everything is as filed, which means everything carries the register's own lag and the filer's own care. A confirmation statement made up to a date is a statement about that date.</p>
+
+<h2>Who it is for</h2>
+
+<p>KYB and onboarding vendors verifying UK business customers at volume. Risk and compliance teams running periodic re-checks across a company list. Factoring, lending and trade-credit desks checking before terms are extended. Supplier due diligence — confirming a counterparty exists, is active, and who controls it — before the purchase order goes out.</p>
+
+<p>If your checks run off company numbers you already hold, this is the whole tool. If you need to build the list first, the <a href="/articles/uk-companies-by-sic.html">SIC code search</a> produces company numbers by industry, and the <a href="/articles/uk-new-companies-feed.html">new companies feed</a> produces them by incorporation date. For the register itself, the <a href="/articles/uk-companies-house-data-guide.html">data guide</a> maps what each field means and the <a href="/actors/uk-companies-house.html">company lookup Actor</a> covers single-record pulls.</p>
+
+<h2>Start</h2>
+
+<p>Actor page: <a href="/actors/uk-company-kyb-check.html">uk-company-kyb-check</a>. Marketplace listing and input schema: <a href="https://apify.com/apitory/uk-company-kyb-check">apify.com/apitory/uk-company-kyb-check</a>. How per-record billing works is set out in <a href="/articles/pay-per-result-pricing-explained.html">this piece</a>.</p>
+
+<p>Run one company number you already know the answer for. Read the record against what you know. Then run the batch.</p></div><h2>Related Actors</h2><ul><li><span class="aicon aicon-sm" style="background:linear-gradient(135deg,#fb923c,#ea580c)">UC</span><a href="/actors/uk-company-kyb-check.html">UK Company KYB Check — Officers + PSC (Live)</a> — $1.00 / 1,000 full records</li><li><span class="aicon aicon-sm" style="background:linear-gradient(135deg,#fb923c,#ea580c)">UC</span><a href="/actors/uk-companies-house.html">UK Companies House Data</a> — $1.00 / 1,000 full records</li></ul></main><footer><img class="fmark" src="/logo-mark.svg" alt=""><div>Support: <a href="mailto:apitoryhq@gmail.com">apitoryhq@gmail.com</a><br>Apitory — Data APIs &amp; Apify Actors. Clean data, pay per use.<br><a href="https://apify.com/apitory">apify.com/apitory</a></div><div class="fmenu"><a href="/categories/google-maps.html">Google Maps</a> &nbsp;·&nbsp; <a href="/categories/jobs.html">Jobs</a> &nbsp;·&nbsp; <a href="/categories/companies-house.html">Companies House</a> &nbsp;·&nbsp; <a href="/categories/sns.html">SNS</a> &nbsp;|&nbsp; <a href="/articles.html">Articles</a> &nbsp;|&nbsp; <a href="/about.html">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:apitoryhq@gmail.com">Support</a></div><span class="fsoc"><a href="https://x.com/apitoryhq" target="_blank" rel="noopener" aria-label="Apitory on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="https://github.com/Apitory" target="_blank" rel="noopener" aria-label="Apitory on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></span></footer></body></html>

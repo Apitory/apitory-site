@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>New UK Companies Feed: Every Companies House Incorporation, the Day It Files — Apitory</title><meta name="description" content="A live feed of newly incorporated UK companies from the official Companies House register — monitoring mode emits only companies you have not seen before, with a webhook alert per run."><link rel="icon" type="image/svg+xml" href="/logo-mark.svg"><link rel="stylesheet" href="/style.css?v=22"><link rel="canonical" href="https://apitory.com/articles/uk-new-companies-feed.html"></head><body><div class="bgfx"></div><header><nav><a class="brand" href="/"><img class="mark" src="/logo-mark.svg" alt=""><img class="typo" src="/logo-typo.svg" alt="Apitory"></a><span><a href="/#actors">Actors</a> &nbsp;|&nbsp; <a href="/articles.html">Articles</a> &nbsp;|&nbsp; <a href="/about.html">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:apitoryhq@gmail.com">Support</a></span></nav></header><main><p><a href="/articles.html">&larr; All articles</a></p><a class="cat cat-company" href="/categories/companies-house.html">Companies House</a><div class="article-body cc-company"><h1>New UK Companies Feed: Every Companies House Incorporation, the Day It Files</h1>
+
+<div class="tldr-box"><p><strong>TL;DR:</strong> A live feed of newly incorporated UK companies, pulled from the official Companies House register at run time.
+Monitoring mode emits only companies you have not seen before, with a webhook alert at the end of each run.
+Register fields only — the register does not publish marketing contact details.</p></div>
+
+<h2>A feed is defined by what it withholds</h2>
+
+<p>Any register query can return companies. A feed has to do something harder: return only the ones you have not already got.</p>
+
+<p>That distinction is the whole product. Run a plain incorporation-date search on a schedule and by the third day you are re-reading the same companies, deduplicating by hand, and quietly losing interest in the output. Run a feed and each run contains only what is genuinely new since the last one.</p>
+
+<p>This Actor is the second thing. Records come off the official Companies House register API at run time — no pre-built index, no monthly snapshot. Every record is fetched from the register seconds before it lands in the dataset.</p>
+
+<h2>Monitoring mode, and the state store</h2>
+
+<p>Monitoring mode is on by default, because without it there is no feed.</p>
+
+<p>The Actor keeps a record of every company it has already returned, in a named key-value store. On each run it emits only companies it has not seen before. Put it on a daily schedule with an incorporation window and each run returns the genuinely new incorporations in that window, with no duplicates against everything it has already delivered.</p>
+
+<p>That is the entire mechanism, and it has one dependency worth stating plainly: deduplication works by reusing the same named state store. Change the store name and the Actor starts from scratch.</p>
+
+<p>The flip side is useful. Independent monitors — one per SIC group, say — are just different state store names. Each keeps its own memory. Nothing bleeds between them.</p>
+
+<h2>The alert</h2>
+
+<p>Set an Alert webhook URL and the Actor POSTs a JSON alert to that URL at the end of the run, carrying that run's new companies. A CRM endpoint, a Slack relay, a Zapier or Make webhook, your own API — anything that accepts a POST.</p>
+
+<p>The alert means the feed can push rather than wait to be polled. New company appears, alert fires, your process picks it up.</p>
+
+<h2>Inputs</h2>
+
+<p>An incorporation window, defaulting to the last 30 days. SIC codes to narrow by industry. Company status. Company type. A name-contains filter. The monitoring state store name. The Alert webhook URL. A results cap.</p>
+
+<p>A bare run with no window set covers incorporations from the last 30 days. That default is a floor, not a recommendation — set the window to match your schedule and you get a tight, current slice.</p>
+
+<h2>What a record holds</h2>
+
+<p>The full register record for the company: number, name, status, type, jurisdiction; incorporation date and dissolution date where relevant; registered office address; SIC codes, up to four; previous company names; the accounts block with next due date, last accounts date and type, accounting reference date and overdue flag; the confirmation statement block with next due date, last made-up-to date and overdue flag.</p>
+
+<p>Officers: name, role, appointed and resigned dates, occupation, nationality, month and year of birth, service address. PSC: name, kind, natures of control, notified and ceased dates, month and year of birth, nationality, address.</p>
+
+<p>On incorporation day that record is thin on history and rich on identity — who registered the company, at what address, with which codes filed, and who controls it from the first minute.</p>
+
+<h2>A record from the feed</h2>
+
+<p>Verbatim from a smoke run in monitoring mode. The company was incorporated on 2026-11-24, its incorporation day; officers and PSC were included in full.</p>
+
+<table>
+<thead>
+<tr><th>Field</th><th>Value</th></tr>
+</thead>
+<tbody>
+<tr><td>companyNumber</td><td>17597646</td></tr>
+<tr><td>companyName</td><td>FOLLIQLE LTD</td></tr>
+<tr><td>companyStatus</td><td>active</td></tr>
+<tr><td>companyType</td><td>ltd</td></tr>
+<tr><td>jurisdiction</td><td>england-wales</td></tr>
+<tr><td>dateOfCreation</td><td>2026-11-24</td></tr>
+<tr><td>registeredOfficeAddress</td><td>71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom</td></tr>
+<tr><td>sicCodes</td><td>46450, 47910, 62012, 72190</td></tr>
+<tr><td>previousCompanyNames</td><td>none</td></tr>
+<tr><td>accounts</td><td>nextDue 2028-08-24; nextMadeUpTo 2027-11-30; overdue: false</td></tr>
+</tbody>
+</table>
+
+<p>The full record also carries the confirmation statement block, plus officers and PSC in full. Four SIC codes on a company a day old: wholesale, online retail, software development, and research and experimental development in the natural sciences.</p>
+
+<h2>The two-run test</h2>
+
+<p>We verified the feed behaviour with two runs against the same state store and the same incorporation window, 2026-11-24 to 2026-11-26. The first run returned three companies, all incorporated on 2026-11-24.</p>
+
+<p>The confirmation run, on the final build, returned zero of those three again. It skipped all three as already seen — <code>skippedAlreadySeen = 3</code> — and instead emitted the next three new companies, numbers 17597634, 17597635 and 17597636, also incorporated on 2026-11-24, with officers and PSC present.</p>
+
+<p>That is the whole product in one test. Run it twice and the second run contains only what is new.</p>
+
+<h2>The counter that lagged</h2>
+
+<p>A measurement footnote from the same test, worth passing on because it shaped how we check our own work.</p>
+
+<p>The run's own dataset-writes counter lagged the real dataset. It showed two while the dataset held three records. We verified the dataset directly rather than trusting the counter. The feed's dedupe claim rests on the dataset contents, not on a dashboard number.</p>
+
+<p>If you are building on top of this, check the dataset. A dashboard integer is a summary of something, and summaries drift.</p>
+
+<h2>Cost</h2>
+
+<table>
+<thead>
+<tr><th>Item</th><th>Price</th></tr>
+</thead>
+<tbody>
+<tr><td>Actor Start</td><td>$0.00005 per run</td></tr>
+<tr><td>Company Record</td><td>$0.0007 per company record</td></tr>
+<tr><td>Officers + PSC Included</td><td>$0.0003 per record that includes officers and/or PSC</td></tr>
+<tr><td>Full record (with officers + PSC)</td><td>$0.001 in total — $1.00 per 1,000 full records</td></tr>
+</tbody>
+</table>
+
+<p>New incorporations in a single SIC code on a single day is a small number, so a daily scheduled monitor costs cents and mostly less. The bill scales with the incorporations, which is the only thing that should scale it.</p>
+
+<h2>Where it stops</h2>
+
+<p>The data is the official register exactly as filed. Register fields only. Officers' service addresses are there; marketing contact details are not, because the register does not publish them. If your outreach needs an email, you are matching this output to something else.</p>
+
+<p>Deduplication depends on reusing the same named state store. Rename it and the next run re-delivers everything in the window.</p>
+
+<p>A bare run with no window covers the last 30 days. Leave the default and the first run of a fresh monitor will be wide.</p>
+
+<p>And a new company is new, not established. It has no trading history, no filed accounts, and a registered office that may be an accountant's address shared with hundreds of others. The record tells you who incorporated it and who controls it. It does not tell you whether the business will work.</p>
+
+<h2>Who it is for</h2>
+
+<p>Accountants and formation agents: new clients appear on the register the day they incorporate, and a daily feed puts them in front of you before the first year-end.</p>
+
+<p>B2B vendors selling to new businesses — banking, insurance, web design, bookkeeping, telecoms. A company incorporated this morning is still choosing its suppliers. Reach it while the choices are open.</p>
+
+<p>Sales and partnership teams that want a daily, deduplicated stream of brand-new UK companies in their industries, delivered to a webhook rather than pulled by hand.</p>
+
+<p>If your work is on the existing register rather than the incoming edge, the <a href="/articles/uk-companies-by-sic.html">SIC code search</a> pulls companies by industry and the <a href="/articles/uk-company-kyb-check.html">KYB check</a> verifies them one by one. The <a href="/articles/uk-companies-house-data-guide.html">register data guide</a> explains the fields, and the <a href="/actors/uk-companies-house.html">company lookup Actor</a> handles single-company pulls.</p>
+
+<h2>Start</h2>
+
+<p>Actor page: <a href="/actors/uk-new-companies-feed.html">uk-new-companies-feed</a>. Marketplace listing and input schema: <a href="https://apify.com/apitory/uk-new-companies-feed">apify.com/apitory/uk-new-companies-feed</a>. Per-record billing is covered in <a href="/articles/pay-per-result-pricing-explained.html">this article</a>.</p>
+
+<p>Set a narrow window, one SIC code, a small cap, and a state store name you will remember. Run it twice. The second dataset is the product.</p></div><h2>Related Actors</h2><ul><li><span class="aicon aicon-sm" style="background:linear-gradient(135deg,#fb923c,#ea580c)">UN</span><a href="/actors/uk-new-companies-feed.html">UK New Companies Feed — New Incorporations (Live)</a> — $1.00 / 1,000 full records</li><li><span class="aicon aicon-sm" style="background:linear-gradient(135deg,#fb923c,#ea580c)">UC</span><a href="/actors/uk-companies-house.html">UK Companies House Data</a> — $1.00 / 1,000 full records</li></ul></main><footer><img class="fmark" src="/logo-mark.svg" alt=""><div>Support: <a href="mailto:apitoryhq@gmail.com">apitoryhq@gmail.com</a><br>Apitory — Data APIs &amp; Apify Actors. Clean data, pay per use.<br><a href="https://apify.com/apitory">apify.com/apitory</a></div><div class="fmenu"><a href="/categories/google-maps.html">Google Maps</a> &nbsp;·&nbsp; <a href="/categories/jobs.html">Jobs</a> &nbsp;·&nbsp; <a href="/categories/companies-house.html">Companies House</a> &nbsp;·&nbsp; <a href="/categories/sns.html">SNS</a> &nbsp;|&nbsp; <a href="/articles.html">Articles</a> &nbsp;|&nbsp; <a href="/about.html">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:apitoryhq@gmail.com">Support</a></div><span class="fsoc"><a href="https://x.com/apitoryhq" target="_blank" rel="noopener" aria-label="Apitory on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="https://github.com/Apitory" target="_blank" rel="noopener" aria-label="Apitory on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></span></footer></body></html>

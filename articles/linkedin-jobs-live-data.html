@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LinkedIn Jobs Data Without Silent Empties: Live Postings, Named Failures — Apitory</title><meta name="description" content="Live LinkedIn job postings pulled at run time with named failure states — no_results, search_failed, rate_limited — so zero always means zero. $0.001 per delivered job record."><link rel="icon" type="image/svg+xml" href="/logo-mark.svg"><link rel="stylesheet" href="/style.css?v=22"><link rel="canonical" href="https://apitory.com/articles/linkedin-jobs-live-data.html"></head><body><div class="bgfx"></div><header><nav><a class="brand" href="/"><img class="mark" src="/logo-mark.svg" alt=""><img class="typo" src="/logo-typo.svg" alt="Apitory"></a><span><a href="/#actors">Actors</a> &nbsp;|&nbsp; <a href="/articles.html">Articles</a> &nbsp;|&nbsp; <a href="/about.html">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:apitoryhq@gmail.com">Support</a></span></nav></header><main><p><a href="/articles.html">&larr; All articles</a></p><a class="cat cat-jobs" href="/categories/jobs.html">Jobs</a><div class="article-body cc-jobs"><h1>LinkedIn Jobs Data Without Silent Empties: Live Postings, Named Failures</h1>
+
+<div class="tldr-box"><p><strong>TL;DR:</strong> Pulls live LinkedIn job postings at run time — no login, no index, no snapshot.
+A search that matches nothing returns a named status item; a failed page returns another. Zero always means zero.
+You pay $0.001 per delivered job record. Status items are never charged.</p></div>
+
+<h2>The failure that ships quietly</h2>
+
+<p>Every scraper fails eventually. The question is whether you find out.</p>
+
+<p>The most common failure mode in LinkedIn job scraping is the silent empty result. The run reports success. The charge lands. The dataset holds nothing. And nothing in the output tells you whether the search was genuinely empty or whether the pull broke somewhere between your input and the page.</p>
+
+<p>Those two outcomes need opposite responses. One says widen the search. The other says fix the run. A scraper that collapses both into an empty array leaves you to guess, and guessing gets expensive when the run sits inside a scheduled pipeline with nobody watching the dashboard.</p>
+
+<p>This Actor is built the other way round. Four failure shapes, four named behaviours:</p>
+
+<ul>
+<li>A search that genuinely matches nothing returns a <code>no_results</code> status item. Zero means zero, and that is a fact you can act on.</li>
+<li>A search page that fails after retries returns a <code>search_failed</code> status item carrying the HTTP status.</li>
+<li>A job whose detail page fails is still delivered from its search-card fields, marked <code>detailStatus: "fetch_failed"</code>. You lose the description, not the record.</li>
+<li>If LinkedIn rate-limits the run, fetching stops openly, a <code>rate_limited</code> status item is emitted, and the run finishes with the jobs it already collected.</li>
+</ul>
+
+<p>Status items are always free. You pay for delivered job records, so a broken run never bills you for its own failure.</p>
+
+<h2>What it actually fetches</h2>
+
+<p>Postings come off LinkedIn's public guest jobs route at run time. No login, no stored session, no pre-built index, no snapshot aging quietly in a bucket while the market moves underneath it.</p>
+
+<p>You hand it keyword and location searches. It hands back structured job records seconds after fetching them: title, company, location, posting date, job URL. With details enabled, each record also carries the full description, seniority level, employment type, industries, an applicant signal, and the apply method — Easy Apply or offsite.</p>
+
+<p>Pacing is design, not decoration. A base request delay of three seconds by default, tunable, with jitter on top, and exponential backoff on errors. The run does not hammer the source and then act surprised when it gets throttled.</p>
+
+<h2>The inputs</h2>
+
+<p>A list of searches, each one a keywords and location pair. A single Keywords field and Location field work too if you only have one search in you. Max jobs per search defaults to fifty. Include job details defaults to on, because a record without a description is a headline, not a lead.</p>
+
+<p>Then the narrowing controls: Posted within, in days. Workplace type. Easy Apply only. And an advanced request delay if you want to slow the run down further than the default.</p>
+
+<h2>What a record looks like</h2>
+
+<p>One real record from the verification run on 2026-11-27, search "software engineer — United States". Six jobs returned, six of six detail pages fetched without error.</p>
+
+<table>
+<thead>
+<tr><th>Field</th><th>Value</th></tr>
+</thead>
+<tbody>
+<tr><td>itemType</td><td>job</td></tr>
+<tr><td>jobId</td><td>4479305237</td></tr>
+<tr><td>jobTitle</td><td>Software Engineer I, Fullstack (Search)</td></tr>
+<tr><td>company</td><td>Affirm</td></tr>
+<tr><td>companyUrl</td><td>https://www.linkedin.com/company/affirm</td></tr>
+<tr><td>location</td><td>Salt Lake City, UT</td></tr>
+<tr><td>jobUrl</td><td>https://www.linkedin.com/jobs/view/4479305237</td></tr>
+<tr><td>postedDate</td><td>2026-11-06</td></tr>
+<tr><td>jobDescription</td><td>Full description in the dataset (in this run, descriptions ran 4,244–7,440 characters)</td></tr>
+<tr><td>seniorityLevel</td><td>Mid-Senior level</td></tr>
+<tr><td>employmentType</td><td>null, with <code>employmentTypeDropped: true</code></td></tr>
+<tr><td>industries</td><td>Financial Services</td></tr>
+<tr><td>applicantsText</td><td>Over 200 applicants</td></tr>
+<tr><td>applyMethod</td><td>offsite</td></tr>
+<tr><td>detailStatus</td><td>ok</td></tr>
+</tbody>
+</table>
+
+<p>Same run, a different record — a CLEAR posting — carried <code>applyMethod: easy_apply</code>, read from LinkedIn's own marker on the page.</p>
+
+<h2>Two fields that refuse to guess</h2>
+
+<p><code>applyMethod</code> is read from LinkedIn's own apply-link marker on each job's detail page. When a page carries no marker, the field is null. It is not inferred from the company, the industry, or the shape of the URL. Null is the honest answer, and it stays null.</p>
+
+<p><code>employmentType</code> gets a harder treatment, because LinkedIn's own criteria field earned it.</p>
+
+<h2>The day LinkedIn called a salaried engineering job "Volunteer"</h2>
+
+<p>While verifying this Actor we walked into a data-quality trap inside LinkedIn's own guest pages. The job criteria on a detail page claimed that a salaried Affirm software-engineering role had the employment type "Volunteer".</p>
+
+<p>We reproduced it live on two Affirm postings, job IDs 4479305237 and 4479196690. Not a one-off scrape error, then. LinkedIn's guest criteria genuinely serves stale values.</p>
+
+<p>The postings' own descriptions said no such thing. The word "volunteer" appeared in them, but as a perk — volunteer time off — not as the nature of the role.</p>
+
+<p>So we built a cross-check into the Actor. An uncorroborated Volunteer or Internship value in the criteria is dropped to null and flagged <code>employmentTypeDropped: true</code>, rather than shipped untrusted. The Affirm record in the table above is that rule firing in a real run.</p>
+
+<p>We would rather deliver an honest null than a confident wrong value. A dataset that quietly ships "Volunteer" for a full-time engineering job poisons every filter built on top of it — the salary banding, the seniority model, the whole "is this a real job" gate.</p>
+
+<h2>What it costs</h2>
+
+<table>
+<thead>
+<tr><th>Item</th><th>Price</th></tr>
+</thead>
+<tbody>
+<tr><td>Actor Start</td><td>$0.00005 per run</td></tr>
+<tr><td>Job Delivered</td><td>$0.001 per delivered job record — $1.00 per 1,000 jobs</td></tr>
+<tr><td>Status items (<code>no_results</code> / <code>search_failed</code> / <code>rate_limited</code>)</td><td>Never charged</td></tr>
+</tbody>
+</table>
+
+<p>Billing follows delivery, which is the point. A run that returns nothing because the search was empty costs you the start fee and nothing more — the status item itself is free.</p>
+
+<h2>Where it stops</h2>
+
+<p>Workplace type is a search filter only. LinkedIn's guest detail pages do not publish a per-job workplace field, so this Actor does not emit one — on-site, hybrid and remote narrow the search and then disappear from the record. Do not build a column for it.</p>
+
+<p><code>applyMethod</code> can be null. <code>employmentType</code> can be null, with the drop flag set, whenever LinkedIn's value fails the cross-check.</p>
+
+<p>A run can end early on rate limiting. It ends openly, with the jobs already collected delivered and a <code>rate_limited</code> status item sitting in the dataset — it never truncates silently.</p>
+
+<p>And LinkedIn's own search fuzzy-matches unusual keywords. In one of our tests a gibberish keyword returned real jobs. That is LinkedIn behaving as LinkedIn, surfaced as-is rather than cleaned up into something tidier and less true.</p>
+
+<h2>Who it is for</h2>
+
+<p>Anyone building on live job data. Job boards that need fresh postings instead of a weekly import. Labour-market researchers who need to count what is actually posted, where. Lead builders targeting companies that are hiring right now. Teams monitoring who is staffing up, in which functions, in which cities.</p>
+
+<p>If you are pulling from applicant tracking systems instead of the job board itself, the companion piece on <a href="/articles/live-job-data-from-ats-apis.html">live job data from ATS APIs</a> covers the other half of that picture, and <a href="/articles/build-niche-job-board-live-data.html">building a niche job board on live data</a> takes the next step from there.</p>
+
+<h2>Start</h2>
+
+<p>The Actor page is <a href="/actors/linkedin-jobs-live-api.html">here</a>, and the marketplace listing with the input schema is <a href="https://apify.com/apitory/linkedin-jobs-live-api">here</a>. Pricing mechanics are the same pay-per-result model explained in <a href="/articles/pay-per-result-pricing-explained.html">this piece</a>.</p>
+
+<p>Two more builds worth a look if your work touches hiring data: <a href="/articles/ashby-jobs-live-data.html">Ashby job data</a> and <a href="/articles/ai-startup-jobs-live-data.html">AI startup job postings</a>.</p>
+
+<p>Run it once against a search you already know the answer to. If the count comes back and the status items are absent, the plumbing works. Then point it at something you do not know yet.</p></div><h2>Related Actors</h2><ul><li><span class="aicon aicon-sm" style="background:linear-gradient(135deg,#60a5fa,#2563eb)">LJ</span><a href="/actors/linkedin-jobs-live-api.html">LinkedIn Jobs — Live API (No Silent Empty Results)</a> — $1.00 / 1,000 jobs</li></ul></main><footer><img class="fmark" src="/logo-mark.svg" alt=""><div>Support: <a href="mailto:apitoryhq@gmail.com">apitoryhq@gmail.com</a><br>Apitory — Data APIs &amp; Apify Actors. Clean data, pay per use.<br><a href="https://apify.com/apitory">apify.com/apitory</a></div><div class="fmenu"><a href="/categories/google-maps.html">Google Maps</a> &nbsp;·&nbsp; <a href="/categories/jobs.html">Jobs</a> &nbsp;·&nbsp; <a href="/categories/companies-house.html">Companies House</a> &nbsp;·&nbsp; <a href="/categories/sns.html">SNS</a> &nbsp;|&nbsp; <a href="/articles.html">Articles</a> &nbsp;|&nbsp; <a href="/about.html">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:apitoryhq@gmail.com">Support</a></div><span class="fsoc"><a href="https://x.com/apitoryhq" target="_blank" rel="noopener" aria-label="Apitory on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="https://github.com/Apitory" target="_blank" rel="noopener" aria-label="Apitory on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></span></footer></body></html>
