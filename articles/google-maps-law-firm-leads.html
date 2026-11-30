@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Law Firm Leads from Google Maps: Offices Kept Separate, Contacts from the Firm&#x27;s Own Site — Apitory</title><meta name="description" content="Law-firm leads from Google Maps with public contacts pulled from each firm&#x27;s own website; offices deduplicated by place ID before charging, separate offices kept separate. 80% measured contact rate; $0.004 per firm, $0.10 only when a contact is found."><link rel="icon" type="image/svg+xml" href="/logo-mark.svg"><link rel="stylesheet" href="/style.css?v=22"><link rel="canonical" href="https://apitory.com/articles/google-maps-law-firm-leads.html"></head><body><div class="bgfx"></div><header><nav><a class="brand" href="/"><img class="mark" src="/logo-mark.svg" alt=""><img class="typo" src="/logo-typo.svg" alt="Apitory"></a><span><a href="/#actors">Actors</a> &nbsp;|&nbsp; <a href="/articles.html">Articles</a> &nbsp;|&nbsp; <a href="/about.html">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:apitoryhq@gmail.com">Support</a></span></nav></header><main><p><a href="/articles.html">&larr; All articles</a></p><a class="cat cat-leads" href="/categories/google-maps.html">Google Maps</a><div class="article-body cc-leads"><div class="tldr-box"><p class="tldr"><strong>TL;DR:</strong> Law-firm leads from Google Maps with public contacts pulled from each firm's own site. Offices are deduplicated by place ID before charging, and separate offices stay separate on purpose. 80% measured contact rate; $0.004 per firm, $0.10 only when a contact is found.</p></div>
+
+<h1>Legal lead lists where the office, not the firm, is the buying unit</h1>
+
+<p>Legal marketing sells by territory. A firm with four offices across a metro is not one prospect — it is four, each with its own phone number, its own review profile and usually its own intake team. Flatten that into one row and you lose the thing you were going to sell against.</p>
+
+<p>So <a href="/actors/google-maps-law-firm-leads.html">Google Maps Law Firm Leads</a> keeps offices separate. Different offices of one firm are separate records by design. What it deduplicates is the office itself: the same address surfaced by several search terms is deduplicated by Google place ID before anything is pushed or charged, so you never pay twice for one office. When several offices share a firm website, that site is fetched once and its public contact may land on each office's record — filter by website domain if you want one row per firm instead of one per office.</p>
+
+<p>That single design choice decides who the tool is for: legal-marketing agencies building prospect lists by practice area and city, intake and CRM vendors selling into firms, and legal-services providers mapping a market with ratings attached.</p>
+
+<h2>What comes back</h2>
+
+<p>A place record from Google Maps — name, category, address, phone, website, rating, review count — plus, for every firm with a website, a <code>_contact</code> object filled from the firm's own site. The crawl visits the homepage and up to three likely contact pages, /contact among them, over plain HTTP. That crawl is what turns a place into a lead.</p>
+
+<p>A real record from a post-publication run on <em>law firm in Austin</em>, cap 3:</p>
+
+<table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>name</td><td>McMinn Law Firm</td></tr>
+<tr><td>category</td><td>Personal injury attorney</td></tr>
+<tr><td>address</td><td>502 W 14th St, Austin, TX 78701</td></tr>
+<tr><td>phone</td><td>512) 812-8918</td></tr>
+<tr><td>website</td><td>https://www.mcminnlaw.com/austin-personal-injury-lawyer/?utm_campaign=gmb&amp;utm_medium=organic&amp;utm_source=google</td></tr>
+<tr><td>rating</td><td>4.9</td></tr>
+<tr><td>reviewsCount</td><td>371</td></tr>
+<tr><td>placeId</td><td>ChIJaYjU5nS1RIYRPdBxZi6syvM</td></tr>
+<tr><td>searchTerm</td><td>law firm in Austin</td></tr>
+<tr><td>contactFound</td><td>true</td></tr>
+<tr><td>_contact.emails</td><td>[] — no public email on the fetched pages</td></tr>
+<tr><td>_contact.phones</td><td>+15124740222, +13854627630</td></tr>
+<tr><td>_contact.socialLinks</td><td>facebook.com/McMinnLawFirmTX; linkedin.com/company/mcminn-law-firm-llp; youtube.com/@McMinnLawFirm_TexasUtah</td></tr>
+<tr><td>_contact.pagesFetched</td><td>the site URL above, /about-our-firm/, /about-our-firm/our-team/, /about-our-firm/our-team/jason-mcminn/</td></tr>
+</tbody>
+</table>
+
+<p>No email on this one, two phones and three social profiles — and <code>contactFound</code> is still true, because a phone counts. Note the pagesFetched list: the crawl followed the about pages into a named attorney's profile rather than stopping at the homepage. Firms publish reachable humans deep in the site structure, and the path discovery goes there.</p>
+
+<h2>The shipped input</h2>
+
+<p>The default input arrives with an eight-term practice-area pack: <em>law firm in Austin</em>, <em>personal injury lawyer in Houston</em>, <em>divorce lawyer in Dallas</em>, <em>criminal defense attorney in Chicago</em>, <em>immigration lawyer in New York</em>, <em>family law attorney in Denver</em>, <em>estate planning attorney in Seattle</em>, <em>bankruptcy lawyer in Phoenix</em>. <code>maxPlaces</code> defaults to 200, <code>proxyCountry</code> to US.</p>
+
+<p>Eight practice areas across eight metros is a template, not a limit. Swap in your own pairs and you cover any US market. The Maps browser phase runs on the Apify Proxy, RESIDENTIAL group, US exit by default.</p>
+
+<p>It runs from the Apify API and the official integrations, and it can run on a schedule — a monthly rebuild of a city's firm list, diffed against last month's, surfaces new openings and closures without a manual sweep.</p>
+
+<h2>The smoke run that returned nothing</h2>
+
+<p>Our first build smoke run looked like a defect and was not one. It finished in 47 seconds and returned 0 places, with the term state set to UNKNOWN_LAYOUT — no results feed, no detail panel.</p>
+
+<p>The page had loaded. 223 browser requests, 41 seconds inside the handler, no consent form, no sorry page, no consent page. The feed selector simply never matched. The engine had passed a same-shaped Austin run seven hours earlier, and the failure carried no named defect, so we ran one identical retry as the diagnosis instead of dropping into a retry loop and guessing.</p>
+
+<p>The retry passed: 10 real Austin firms in about 90 seconds.</p>
+
+<p>That transient UNKNOWN_LAYOUT was the first such flake on a US run since the engine's /url?q= fix verification on 2026-11-26. If it recurs, the feed selector is probably drifting — a family-wide check across the engine rather than a defect in this variant. Worth knowing before you file a bug: the failure mode looks like a broken Actor and is usually a bad minute on Google's side.</p>
+
+<p>One more thing about how this variant was assembled: its engine base is the consent-fixed source from our German Maps variant, verified by sha256 before upload, plus one added line — a success-path review prompt in the run log. It does not ship carrying the known consent-page defect.</p>
+
+<h2>What the verification measured</h2>
+
+<p>The build smoke run 2, <em>law firm in Austin</em>, cap 10, returned 10 real Austin firms, 10/10 with websites, 8 with <code>contactFound</code> true — 80.0% — and 3 with an email (30.0%). The same 80.0% contact rate came up independently in this engine's Madrid and Austin restaurant tests, 12 of 15 in each.</p>
+
+<p>The post-publication run, cap 3, returned 3/3 real Austin firms: McMinn Law Firm at 4.9 stars and 371 reviews, Batrice Law Firm at 5 stars and 260 reviews, FVF Law Firm at 5 stars and 350 reviews — all three contactFound via phones. Usage for that run was $0.00846.</p>
+
+<p>The build smoke's own sample record, The Law Office of David Reed at 5 stars and 301 reviews, carried david@davidreedlaw.com from its own site, 2 phones, 2 socials and 4 pages fetched including /contact-us/.</p>
+
+<h2>Firms with no website</h2>
+
+<p>A firm with no website is still a record, carrying the Maps phone if one is listed, and it costs you only the $0.004 place event. For legal marketers those records are a campaign of their own — a firm with no site is precisely who a web-design or intake pitch is aimed at. Intake vendors have a second angle on the same record: no site usually means no intake system either.</p>
+
+<p>For the broader contact-extraction pattern outside legal, see <a href="/actors/google-maps-contacts.html">Google Maps Contacts</a>. For a different vertical with the same shape, <a href="/actors/google-maps-dentist-leads.html">Google Maps Dentist Leads</a> and <a href="/actors/google-maps-home-services-leads.html">Google Maps Home Services Leads</a>.</p>
+
+<h2>Pricing</h2>
+
+<table>
+<thead><tr><th>Event</th><th>Price</th><th>When it is charged</th></tr></thead>
+<tbody>
+<tr><td>Actor Start</td><td>$0.00005 per run</td><td>Every run</td></tr>
+<tr><td>Place Scraped</td><td>$0.004 per Google Maps place record</td><td>Per place pushed, primary event</td></tr>
+<tr><td>Lead Scraped</td><td>$0.10 per record</td><td>Only when <code>contactFound</code> is true</td></tr>
+</tbody>
+</table>
+
+<p>Run the arithmetic: a 200-firm run costs $0.80 in place events. At the measured 80% contact rate, about 160 of those would also carry the $0.10 lead charge, $16.00, for roughly $0.105 per usable lead all-in. The lead charge applies only where a firm's own website yielded a public contact.</p>
+
+<p>Every run's summary reports its actual hit rate, so you can price a territory list from your own numbers instead of ours. No subscriptions, no monthly minimums. A firm with no website costs only the place event. The model is explained in full in <a href="/articles/pay-per-result-pricing-explained.html">pay-per-result pricing explained</a>.</p>
+
+<h2>Limits worth planning around</h2>
+
+<p>Extraction is DOM-based. Google Maps changes markup regularly; the Actor leans on the most stable hooks available — <code>div[role="feed"]</code>, <code>data-item-id</code> attributes, the panel <code>h1</code> — but a null field usually means a selector drifted, not that the data is absent.</p>
+
+<p>Website fetching is plain HTTP. A minority of sites block datacenter IPs or hide contacts behind JavaScript; those come back with empty <code>_contact</code> arrays and are not charged as leads. Text-derived phones can include false positives — <code>tel:</code>-link numbers are reliable, text-only ones are not.</p>
+
+<p>Public data only. The Actor collects what firms publish on Maps and on their own sites; it does not touch private data. What you may do with the addresses afterwards depends on your jurisdiction's marketing rules — plan for research, enrichment and consented outreach rather than an assumption that a published address is an invitation.</p>
+
+<p>The Actor is on Apify at <a href="https://apify.com/apitory/google-maps-law-firm-leads">apify.com/apitory/google-maps-law-firm-leads</a>, prefilled and ready to run.</p></div><h2>Related Actors</h2><ul><li><span class="aicon aicon-sm" style="background:linear-gradient(135deg,#4ade80,#16a34a)">GM</span><a href="/actors/google-maps-law-firm-leads.html">Google Maps Law Firm Leads</a> — $0.004 / place · $0.10 only when a public contact is found</li><li><span class="aicon aicon-sm" style="background:linear-gradient(135deg,#4ade80,#16a34a)">GM</span><a href="/actors/google-maps-contacts.html">Google Maps Contacts & Leads</a> — $0.004 / place · $0.10 only when a public contact is found</li></ul></main><footer><img class="fmark" src="/logo-mark.svg" alt=""><div>Support: <a href="mailto:apitoryhq@gmail.com">apitoryhq@gmail.com</a><br>Apitory — Data APIs &amp; Apify Actors. Clean data, pay per use.<br><a href="https://apify.com/apitory">apify.com/apitory</a></div><div class="fmenu"><a href="/categories/google-maps.html">Google Maps</a> &nbsp;·&nbsp; <a href="/categories/jobs.html">Jobs</a> &nbsp;·&nbsp; <a href="/categories/companies-house.html">Companies House</a> &nbsp;·&nbsp; <a href="/categories/sns.html">SNS</a> &nbsp;|&nbsp; <a href="/articles.html">Articles</a> &nbsp;|&nbsp; <a href="/about.html">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:apitoryhq@gmail.com">Support</a></div><span class="fsoc"><a href="https://x.com/apitoryhq" target="_blank" rel="noopener" aria-label="Apitory on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="https://github.com/Apitory" target="_blank" rel="noopener" aria-label="Apitory on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></span></footer></body></html>

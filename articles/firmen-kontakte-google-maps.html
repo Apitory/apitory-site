@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>German Business Contacts from Google Maps: Emails and Phones from Each Firm&#x27;s Own Website — Apitory</title><meta name="description" content="German local-business records from Google Maps, with public emails, phones and social profiles pulled from each business&#x27;s own website — /kontakt and Impressum pages included. 85.7% measured contact rate on a Berlin test; $0.004 per place, $0.10 only for records that carry a contact."><link rel="icon" type="image/svg+xml" href="/logo-mark.svg"><link rel="stylesheet" href="/style.css?v=22"><link rel="canonical" href="https://apitory.com/articles/firmen-kontakte-google-maps.html"></head><body><div class="bgfx"></div><header><nav><a class="brand" href="/"><img class="mark" src="/logo-mark.svg" alt=""><img class="typo" src="/logo-typo.svg" alt="Apitory"></a><span><a href="/#actors">Actors</a> &nbsp;|&nbsp; <a href="/articles.html">Articles</a> &nbsp;|&nbsp; <a href="/about.html">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:apitoryhq@gmail.com">Support</a></span></nav></header><main><p><a href="/articles.html">&larr; All articles</a></p><a class="cat cat-leads" href="/categories/google-maps.html">Google Maps</a><div class="article-body cc-leads"><div class="tldr-box"><p class="tldr"><strong>TL;DR:</strong> Extracts German local-business records from Google Maps and pulls the public emails, phones and social profiles from each business's own website, /kontakt and Impressum pages included. 85.7% measured contact rate on a 15-place Berlin test. $0.004 per place, $0.10 only for records that actually carry a contact.</p></div>
+
+<h1>German business contacts from Google Maps, with the website crawl included</h1>
+
+<p>Cold outreach to German businesses is regulated. Under UWG §7, unsolicited advertising email requires prior consent or an existing business relationship in most cases, and an Impressum email is not consent to marketing mail. Anyone who has built a German B2B list has run into that wall. A CSV of addresses is a starting point, not a campaign — what you actually need is enough context per business to decide whether a phone call, a personal approach or a walk-in is worth the effort, plus structure that lets you sort prospects by trade, city and web presence.</p>
+
+<p>That is the shape of the output from <a href="/actors/firmen-kontakte-google-maps.html">Firmen-Kontakte Google Maps</a>. You give it German search terms in the form trade + city and get one structured record per business back, with the public contact details pulled from the business's own website. The /kontakt and Impressum pages sit inside the crawl path because those are the two places German businesses habitually publish a reachable address. This is not a generic Maps scraper with a German label bolted on; the contact discovery is aimed at the German site conventions.</p>
+
+<p>If you already know the general contact-extraction pattern from our <a href="/actors/google-maps-contacts.html">Google Maps Contacts</a> Actor, this variant differs in three ways that matter: German-language search terms, routing through German proxy exits, and Impressum-aware crawling. If your market is Spain rather than Germany, the sibling <a href="/actors/leads-negocios-google-maps.html">Leads Negocios Google Maps</a> Actor covers it.</p>
+
+<h2>What a record looks like</h2>
+
+<p>Each record carries the business facts from Google Maps — name, category, address, phone, website, rating and review count — plus a <code>_contact</code> object with the public emails, phone numbers and social profiles found on the business's website. A <code>contactFound</code> flag is set to true only when that website actually yielded at least one public email or phone. The flag is what billing keys on, so a record without contacts costs you the place price and stops there.</p>
+
+<p>Here is a real record from a verified run on the term <em>Zahnarzt in Berlin</em>:</p>
+
+<table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>name</td><td>MVZ Zahnzentrum Kudamm GmbH</td></tr>
+<tr><td>category</td><td>Zahnarzt</td></tr>
+<tr><td>address</td><td>Kurfürstendamm 33, 10719 Berlin</td></tr>
+<tr><td>phone</td><td>030 81455310</td></tr>
+<tr><td>website</td><td>https://www.dental21-kudamm.de</td></tr>
+<tr><td>rating</td><td>4.8</td></tr>
+<tr><td>reviewsCount</td><td>1054</td></tr>
+<tr><td>contactFound</td><td>true</td></tr>
+<tr><td>_contact.emails</td><td>info@dental21-kudamm.de; datenschutz@dental21.de; medizinproduktesicherheit@patient21.com</td></tr>
+<tr><td>_contact.phones</td><td>+493081455310; 03081455310; 3310719; 030322923111</td></tr>
+<tr><td>_contact.social links</td><td>facebook.com/dental21.de; instagram.com/dental21_de; de.linkedin.com/company/dental21</td></tr>
+</tbody>
+</table>
+
+<p>Three emails, four phones and three social profiles from one practice. Note the shape of that: the info@ address sits on the practice's own domain, the datenschutz@ and the patient21.com address sit on the group's domain. That tells you something before you ever open the site — this is not a single-location practice, it is part of a group with shared infrastructure.</p>
+
+<h2>The pack it ships with</h2>
+
+<p>The input arrives prefilled with an eight-term German trade pack: <em>Zahnarzt in Berlin</em>, <em>Installateur in Berlin</em>, <em>Elektriker in München</em>, <em>Handwerker in München</em>, <em>Restaurant in Hamburg</em>, <em>Friseur in Hamburg</em>, <em>Kfz-Werkstatt in Berlin</em>, <em>Physiotherapie in München</em>. Max places per term defaults to 200.</p>
+
+<p>Routing runs through German (DE) proxy exits, so the results are the ones a searcher sitting in Germany would see. That matters more than it sounds: Maps results shift with the exit country, and a lead list built from a US exit is not the list a German prospect recognises when you call.</p>
+
+<p>Swap the terms and you have any German trade in any German city. The pack is a starting position, not a menu.</p>
+
+<h2>The run that returned one business called "Before you continue to Google"</h2>
+
+<p>Our first smoke run of the German pack came back with exactly one "business": a record named <em>Bevor Sie zu Google weitergehen</em>. That is Google's German consent interstitial. The run had harvested the cookie dialog itself as a place.</p>
+
+<p>The cause was narrow. The engine's consent dismissal only matched English and Spanish button text, so the German dialog was never dismissed, and the fallback path read the consent page's heading as a business name. Everything downstream — the category parse, the address parse, the contact crawl — ran against a page that was not a business at all.</p>
+
+<p>We fixed two things. The dismissal now matches the German consent texts (Alle akzeptieren, Alle ablehnen, Ich stimme zu). And a guard checks whether the loaded page is still the consent interstitial after a retry; if it is, the term returns zero places. A consent page can never be pushed as a record, and never charged as one.</p>
+
+<p>The verification rerun dismissed the dialog and returned 14 real Berlin dental practices — category Zahnarzt, Berlin addresses, ratings and websites present — with zero consent-page records. Twelve of the fourteen carried contacts.</p>
+
+<h2>What that verification actually measured</h2>
+
+<p>Cap 15 places, one term, Berlin. The run returned 14 unique places, and 12 of them had <code>contactFound</code> true — a measured contact rate of 85.7%. The two without contacts broke down cleanly: one practice had no website at all, and one had a site that yielded no email or phone.</p>
+
+<p>A second run after publication, cap 5, returned 5 places and all 5 carried contacts. Two runs is not a trend, but the 15-place run is the honest number to plan on, and it is the number the pricing example below uses.</p>
+
+<p>Both of the no-contact records are still useful, and the no-website one especially so. A dental practice with a Maps listing, a rating and no site is a web-design conversation waiting to happen. You paid four tenths of a cent for it and nothing else.</p>
+
+<h2>Who buys this</h2>
+
+<p>Agencies selling web design, marketing or booking systems to German local businesses. The no-website record is the pitch, and the no-contact-but-has-website record is the second-best version of it — someone has a site, and the site does not even publish a reachable address, which is a concrete thing to open with.</p>
+
+<p>Lead generation teams working the German market. The record set sorts by trade and city, which is how German territory is actually divided for outbound.</p>
+
+<p>Market mapping. How many Zahnärzte are listed in a Berlin postcode, how they are rated, how many belong to groups. Multi-location businesses are flagged by shared domains and phone numbers, so a chain reads as one account instead of eight duplicate emails — and that flag is visible in the data without a manual dedupe pass.</p>
+
+<p>For a dental-specific vertical, the dedicated <a href="/actors/google-maps-dentist-leads.html">Google Maps Dentist Leads</a> Actor narrows to the trade; this one keeps the German market breadth.</p>
+
+<h2>What it costs</h2>
+
+<table>
+<thead><tr><th>Event</th><th>Price</th><th>When it is charged</th></tr></thead>
+<tbody>
+<tr><td>Actor Start</td><td>$0.00005 per run</td><td>Every run</td></tr>
+<tr><td>Place Scraped</td><td>$0.004 per place record</td><td>Per place pushed to the dataset</td></tr>
+<tr><td>Lead Scraped</td><td>$0.10 per record</td><td>Only when <code>contactFound</code> is true</td></tr>
+</tbody>
+</table>
+
+<p>A 200-business run costs $0.80 in place events. At the measured 85.7% contact rate, roughly 172 of those records would also carry the $0.10 lead charge — $17.20 — putting a usable lead at about $0.105 all-in. A place that yields no contact costs the place price and nothing more.</p>
+
+<p>No subscriptions, no monthly minimums. Records are deduplicated before charging, so a business surfaced by two of your terms is billed once. The full mechanics are in <a href="/articles/pay-per-result-pricing-explained.html">how pay-per-result pricing works</a>.</p>
+
+<h2>Where it breaks, honestly</h2>
+
+<p>Extraction is DOM-based. Google Maps changes its markup regularly, and a field coming back null usually means a selector drifted rather than that the data does not exist. Re-run before you conclude a business has no phone.</p>
+
+<p>Website fetching is plain HTTP. A minority of sites block datacenter IPs or hide contacts behind JavaScript; those come back with empty contact arrays and are not charged as leads. So a record with <code>contactFound</code> false and a website attached may still have a perfectly reachable Impressum — the crawler just did not get to it. Open those by hand.</p>
+
+<p>Phones taken from <code>tel:</code> links are reliable. Text-only numbers scraped out of page copy can include false positives; treat those as unverified until you dial them.</p>
+
+<p>Public data only, and German law applies to what you do next. An Impressum address is not consent. Plan a consent path or an existing relationship into the sequence rather than treating the emails as a blast list.</p>
+
+<p>The Actor is on Apify at <a href="https://apify.com/apitory/firmen-kontakte-google-maps">apify.com/apitory/firmen-kontakte-google-maps</a>, with the input prefilled and ready to run as shipped.</p></div><h2>Related Actors</h2><ul><li><span class="aicon aicon-sm" style="background:linear-gradient(135deg,#4ade80,#16a34a)">GM</span><a href="/actors/firmen-kontakte-google-maps.html">Google Maps Business Contacts for Germany</a> — $0.004 / place · $0.10 only when a public contact is found</li><li><span class="aicon aicon-sm" style="background:linear-gradient(135deg,#4ade80,#16a34a)">GM</span><a href="/actors/google-maps-contacts.html">Google Maps Contacts & Leads</a> — $0.004 / place · $0.10 only when a public contact is found</li></ul></main><footer><img class="fmark" src="/logo-mark.svg" alt=""><div>Support: <a href="mailto:apitoryhq@gmail.com">apitoryhq@gmail.com</a><br>Apitory — Data APIs &amp; Apify Actors. Clean data, pay per use.<br><a href="https://apify.com/apitory">apify.com/apitory</a></div><div class="fmenu"><a href="/categories/google-maps.html">Google Maps</a> &nbsp;·&nbsp; <a href="/categories/jobs.html">Jobs</a> &nbsp;·&nbsp; <a href="/categories/companies-house.html">Companies House</a> &nbsp;·&nbsp; <a href="/categories/sns.html">SNS</a> &nbsp;|&nbsp; <a href="/articles.html">Articles</a> &nbsp;|&nbsp; <a href="/about.html">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:apitoryhq@gmail.com">Support</a></div><span class="fsoc"><a href="https://x.com/apitoryhq" target="_blank" rel="noopener" aria-label="Apitory on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="https://github.com/Apitory" target="_blank" rel="noopener" aria-label="Apitory on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></span></footer></body></html>

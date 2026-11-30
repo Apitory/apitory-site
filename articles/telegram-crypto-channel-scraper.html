@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Telegram Crypto Channel Monitor: 10 Verified Public Channels Through the No-Login Preview — Apitory</title><meta name="description" content="Monitors 10 verified public crypto channels through Telegram&#x27;s no-login web preview — no account, no session strings — date-windowed so each run returns only what is new. $0.0015 per delivered post; status items are free."><link rel="icon" type="image/svg+xml" href="/logo-mark.svg"><link rel="stylesheet" href="/style.css?v=22"><link rel="canonical" href="https://apitory.com/articles/telegram-crypto-channel-scraper.html"></head><body><div class="bgfx"></div><header><nav><a class="brand" href="/"><img class="mark" src="/logo-mark.svg" alt=""><img class="typo" src="/logo-typo.svg" alt="Apitory"></a><span><a href="/#actors">Actors</a> &nbsp;|&nbsp; <a href="/articles.html">Articles</a> &nbsp;|&nbsp; <a href="/about.html">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:apitoryhq@gmail.com">Support</a></span></nav></header><main><p><a href="/articles.html">&larr; All articles</a></p><a class="cat cat-telegram" href="/categories/sns.html">SNS</a><div class="article-body cc-telegram"><div class="tldr-box"><p class="tldr"><strong>TL;DR:</strong> Monitors 10 verified public crypto channels through Telegram's no-login web preview — no account, no session strings. Date-windowed so each run returns only what is new. $0.0015 per delivered post; status items free.</p></div>
+
+<h1>Built for the second run, not the first</h1>
+
+<p>Downloading an archive is a one-off. The harder job is knowing what changed since yesterday — which exchange posted a maintenance window, which channel went quiet, which listing announcement landed while you were asleep. That job needs a window, a schedule and a place to put the failures.</p>
+
+<p><a href="/actors/telegram-crypto-channel-scraper.html">Telegram Crypto Channel Scraper</a> is built around that loop. It reads public Telegram crypto channels through the no-login web preview: no Telegram account, no login, no session strings, no proxy setup. You schedule it, set a rolling window, and each run returns only what is new since the last cycle. Every channel that could not be served comes back as a named status item, never charged. For a monitor, an exchange going silent or switching its preview off is a signal in itself, not a gap to be hidden.</p>
+
+<p>The workflow is four steps. Schedule the run from the Apify Console, hourly or daily. Put yesterday's date in Only posts since, so the window does the filtering — the per-channel cap, default 200, is a safety net applied after counting, not the primary control. Read the statuses. Rank by views.</p>
+
+<p>For a one-off archive backfill instead, clear the date window and set the cap to 0. The walk goes back to post 1 of each channel.</p>
+
+<h2>The pack</h2>
+
+<p>The default input ships with exactly 10 public crypto channels, every one verified at build time on 2026-11-29 against two checks: the web preview is served, and the channel is actually posting, newest post no older than about two days. A monitor pack full of dormant channels would be dead weight.</p>
+
+<p>The 10: binance_announcements (Binance Announcements, EN, 3.12M subscribers), cointelegraph (Cointelegraph, EN, 328K), coinbureau (Coin Bureau, EN, 114K), forklog (ForkLog, RU, 91.6K), cryptodaily (Crypto Daily, RU, 83.1K), glassnode (Glassnode on-chain signals, EN, 43.6K), cryptobriefing (Crypto Briefing, EN, 9.42K), tokenmetrics (Token Metrics — Alerts, EN, 8.89K), cryptopotato (CryptoPotato News Official, EN, 5.94K), coinedition (Coin Edition, EN, 2.37K).</p>
+
+<p>Announcement posts — listings, delistings, maintenance windows — are the highest-signal items in this pack. Filter by channel to watch binance_announcements alone.</p>
+
+<h2>A post record</h2>
+
+<p>From a post-publication run on binance_announcements and coinbureau, cap 3:</p>
+
+<table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>itemType</td><td>post</td></tr>
+<tr><td>channelUsername</td><td>coinbureau</td></tr>
+<tr><td>channelTitle</td><td>Coin Bureau</td></tr>
+<tr><td>subscribers</td><td>114000</td></tr>
+<tr><td>postId</td><td>21160</td></tr>
+<tr><td>postUrl</td><td>https://t.me/coinbureau/21160</td></tr>
+<tr><td>dateISO</td><td>2026-11-29T15:16:49+00:00</td></tr>
+<tr><td>text</td><td>"⚡️7 events could ROCK markets this week, right before the Fed's expected rate HIKE on December 9: 1. Monday: Michael Saylor's Strategy gets removed from MSCI's US indexes at the close 2. Tuesday: Moscow Exchange is set to open Bitcoin, ETH and USDT trading to Russian retail investors 3. Tuesday: ISM manufacturing and JOLTS job openings land at 10am ET 4. Wednesday: ADP jobs data and earnings from Salesforce and Snowflake 5. Thursday: Nvidia CEO Jensen Huang testifies publicly before the Senate Banking Committee at 10am ET 6. Friday: The last jobs report before the Fed meets, forecast at just +90K jobs at 8:30am ET 7. Sunday: US stocks are set to start trading 23 hours a day @CoinBureau"</td></tr>
+<tr><td>mediaType</td><td>photo</td></tr>
+<tr><td>views</td><td>2990</td></tr>
+<tr><td>forwards</td><td>null</td></tr>
+<tr><td>fetchedAt</td><td>2026-11-29T20:40:57.909Z</td></tr>
+</tbody>
+</table>
+
+<p>Plain text and HTML both come through; media files themselves are not downloaded, only the media type is recorded. <code>forwards</code> is always null because the web preview does not display forward counts — null rather than a fabricated zero.</p>
+
+<p>Views is the ranking field, and it is the value Telegram displays at pull time, parsed from its rounded display figure. In the same run the Binance announcement posts pulled 25,400, 32,700 and 30,200 views; the three Coin Bureau posts pulled 2,990, 3,550 and 3,370. That spread is the pack in miniature: a 3.12M-subscriber exchange account outdrawing a 114K commentary channel by an order of magnitude.</p>
+
+<h2>Probing 54 channels to keep 10</h2>
+
+<p>We probed 54 candidate channels across three rounds against the engine's own route, t.me/s/&lt;name&gt;, with the two checks above — preview served and actually posting. The pack is the 10 that passed both.</p>
+
+<p>The crypto lane's biggest brands overwhelmingly disable the web preview, so no no-login tool can read them. CoinDesk, CoinMarketCap, CoinGecko, CryptoQuant, Decrypt, Bitcoin Magazine, CryptoNews, CryptoSlate, Altcoin Buzz, U.Today, Messari, BeInCrypto, AMBCrypto, Bitcoinist, CoinCu, CryptoPanic, Bitfinex, Kraken and OKX — 24 names — serve no public web preview and were excluded. This is not a gap in the Actor; it is a hard property of those channels.</p>
+
+<p>Squatted and repurposed usernames were caught by inspecting post content, not just the header title. theblock is a username-for-sale page with 121 subscribers and a last post from 2024-10. coinpedia serves betting spam under a misspelled "Ceypto" title. thecryptobasic was renamed to an unrelated channel. bybit is a single-token promo with 2 posts, dormant since July 2026. Each one looks plausible from the outside and falls apart the moment you read a post.</p>
+
+<p>Dormant channels went too: Whale Alert, last post 2020-03; bitcoindotcom, 2018-06; newsbtc, 2026-06-09; crypto_com, renamed 2021-11; coinstats, 2020-07; Blockchain.com, 2026-10-29, about a month quiet.</p>
+
+<p>One pack member was borderline at build time and is noted as such: glassnode's newest post was 2026-11-27T14:00, about 42 hours old, just inside the two-day bar.</p>
+
+<h2>Who it is for</h2>
+
+<p>Crypto researchers tracking what exchanges and outlets actually publish, day over day. Trading-community analysts watching a competitor's announcement cadence. Token projects monitoring how their own and rival listings are being covered. Newsletter writers who need yesterday's delta in a structured form rather than a scroll through ten channels.</p>
+
+<p>Related Actors: the general <a href="/actors/telegram-channel-scraper.html">Telegram Channel Scraper</a> and the <a href="/actors/telegram-news-monitor.html">Telegram News Monitor</a>.</p>
+
+<h2>Pricing</h2>
+
+<table>
+<thead><tr><th>Event</th><th>Price</th><th>When it is charged</th></tr></thead>
+<tbody>
+<tr><td>Actor Start</td><td>$0.00005 per run</td><td>Every run</td></tr>
+<tr><td>Message Delivered</td><td>$0.0015 per delivered post</td><td>Per post pushed to the dataset</td></tr>
+</tbody>
+</table>
+
+<p>A run delivering 1,000 posts costs 1,000 × $0.0015 = $1.50 in message events, plus the start fee. A daily run over the default pack typically delivers a few hundred posts — on the order of a dollar a day for a full ten-channel watch.</p>
+
+<p>Channel status items are free. You are never charged for a post that was not delivered, and the run summary sits in the key-value store rather than the dataset. No subscriptions, no monthly minimums. See <a href="/articles/pay-per-result-pricing-explained.html">pay-per-result pricing explained</a>.</p>
+
+<h2>Limits</h2>
+
+<p>Only public channels with the web preview enabled can be read without an account. Preview-disabled channels are reported as <code>preview_disabled</code> status items, free — and 24 of the biggest names in the lane are in that category.</p>
+
+<p>Deleted posts are gone. Post IDs have gaps by design, so an ID gap is not a scraper failure.</p>
+
+<p>The Actor reads public channel posts only. It cannot discover channels, search across channels, or read groups or member lists.</p>
+
+<p>Packs decay. Crypto channels go dormant or switch previews off — Whale Alert's preview froze in 2020. Re-probe the pack at each version build rather than trusting a list indefinitely.</p>
+
+<p>The Actor is on Apify at <a href="https://apify.com/apitory/telegram-crypto-channel-scraper">apify.com/apitory/telegram-crypto-channel-scraper</a>, pack loaded and ready to schedule.</p></div><h2>Related Actors</h2><ul><li><span class="aicon aicon-sm" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">TC</span><a href="/actors/telegram-crypto-channel-scraper.html">Telegram Crypto Channel Scraper — News & Announcements</a> — $0.0015 / post delivered</li><li><span class="aicon aicon-sm" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">TN</span><a href="/actors/telegram-news-monitor.html">Telegram News Monitor — Track Public News Channels</a> — $0.0015 / post delivered</li></ul></main><footer><img class="fmark" src="/logo-mark.svg" alt=""><div>Support: <a href="mailto:apitoryhq@gmail.com">apitoryhq@gmail.com</a><br>Apitory — Data APIs &amp; Apify Actors. Clean data, pay per use.<br><a href="https://apify.com/apitory">apify.com/apitory</a></div><div class="fmenu"><a href="/categories/google-maps.html">Google Maps</a> &nbsp;·&nbsp; <a href="/categories/jobs.html">Jobs</a> &nbsp;·&nbsp; <a href="/categories/companies-house.html">Companies House</a> &nbsp;·&nbsp; <a href="/categories/sns.html">SNS</a> &nbsp;|&nbsp; <a href="/articles.html">Articles</a> &nbsp;|&nbsp; <a href="/about.html">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:apitoryhq@gmail.com">Support</a></div><span class="fsoc"><a href="https://x.com/apitoryhq" target="_blank" rel="noopener" aria-label="Apitory on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="https://github.com/Apitory" target="_blank" rel="noopener" aria-label="Apitory on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></span></footer></body></html>

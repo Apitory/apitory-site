@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Remote Tech Jobs, Live: 142 Verified Boards Pulled from the Companies&#x27; Own ATS Feeds — Apitory</title><meta name="description" content="Live remote roles from 142 verified Greenhouse and Ashby boards, fetched from the companies&#x27; own feeds at run time — no index, no snapshots. $0.003 per job record; a 500-job run costs $1.50."><link rel="icon" type="image/svg+xml" href="/logo-mark.svg"><link rel="stylesheet" href="/style.css?v=22"><link rel="canonical" href="https://apitory.com/articles/remote-tech-jobs-live.html"></head><body><div class="bgfx"></div><header><nav><a class="brand" href="/"><img class="mark" src="/logo-mark.svg" alt=""><img class="typo" src="/logo-typo.svg" alt="Apitory"></a><span><a href="/#actors">Actors</a> &nbsp;|&nbsp; <a href="/articles.html">Articles</a> &nbsp;|&nbsp; <a href="/about.html">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:apitoryhq@gmail.com">Support</a></span></nav></header><main><p><a href="/articles.html">&larr; All articles</a></p><a class="cat cat-jobs" href="/categories/jobs.html">Jobs</a><div class="article-body cc-jobs"><div class="tldr-box"><p class="tldr"><strong>TL;DR:</strong> Live remote roles from 142 verified company boards, fetched from the companies' own Greenhouse and Ashby feeds at run time. No index, no snapshots. $0.003 per job, $1.50 for a 500-job run.</p></div>
+
+<h1>Fetched seconds ago, from the company's own board</h1>
+
+<p>A job index is stale the moment it is built. Postings close, boards get renamed, companies change ATS. Every hour a pre-built index ages is an hour of roles in your dataset that no longer exist, and every closed role in a newsletter costs a reader's trust.</p>
+
+<p><a href="/actors/remote-tech-jobs-live.html">Remote Tech Jobs — Live Pack</a> takes the other route. There is no index and no scraped snapshot. Every record is pulled from the company's own applicant tracking board, through the board's official public API, seconds before it lands in your dataset. The same data the company's own careers page shows.</p>
+
+<p>The default pack holds 142 boards, every one verified live at build time on 2026-11-29: 96 Greenhouse boards and 46 Ashby boards, 3,572 feed-declared remote roles across 14,391 open jobs. The pack is ordered by remote-role count ascending, so a capped run samples broadly across many companies before it ever reaches the mega-boards — GitLab at 222 remote roles, Coinbase at 215, Affirm at 211, Mozilla at 153, Twilio at 114.</p>
+
+<p>That ordering is deliberate. A cap of 500 against an alphabetically ordered pack would spend most of its budget on a handful of enormous companies. Ascending order spreads it.</p>
+
+<h2>The location filter, and what "remote" means here</h2>
+
+<p>The filter ships preset to <code>Remote</code>, so a default run returns only roles whose feed-declared location says Remote. Feed's own words, not our guess. Keyword presets cover the common remote-role searches: engineer, designer, product manager, data scientist, machine learning, support, sales, marketing.</p>
+
+<p>Read the word "feed-declared" carefully, because it is the honest boundary of this tool. What counts as remote is whatever the company's ATS declares — usually a location string containing "Remote", sometimes a remote flag. The filter matches location text, so a role the feed flags remote but locates as, say, <code>United States</code> will not come back from the default filter. 1Password is the real example: 78 flag-remote roles, 44 location-remote. If you want every open role from a board and your own remote logic applied to the <code>remote</code> and <code>workplace</code> fields, clear the location filter.</p>
+
+<h2>One schema across every board</h2>
+
+<p>Title, company, location, department, team, employment type, posted date, apply URL, description text. Full description text on Greenhouse and Ashby records, no second pass and no per-job detail calls. One schema, so a downstream parser does not need a branch per source.</p>
+
+<p>A real record, from a post-publication run on the GitLab board with the filter set to Remote and cap 3:</p>
+
+<table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>ats</td><td>greenhouse</td></tr>
+<tr><td>companyId</td><td>gitlab</td></tr>
+<tr><td>company</td><td>GitLab</td></tr>
+<tr><td>jobId</td><td>8771512002</td></tr>
+<tr><td>jobTitle</td><td>Backend Engineer, GitLab Orbit</td></tr>
+<tr><td>url / applyUrl</td><td>https://job-boards.greenhouse.io/gitlab/jobs/8771512002</td></tr>
+<tr><td>location</td><td>Remote, Canada; Remote, United States</td></tr>
+<tr><td>remote</td><td>true</td></tr>
+<tr><td>workplace</td><td>Remote</td></tr>
+<tr><td>department</td><td>Data Engineering</td></tr>
+<tr><td>team</td><td>null</td></tr>
+<tr><td>employmentType</td><td>null</td></tr>
+<tr><td>postedAt</td><td>2026-10-23T18:47:07-04:00</td></tr>
+<tr><td>descriptionText</td><td>9,431 characters — full text in the dataset, truncated in the README</td></tr>
+<tr><td>fetchedAt</td><td>2026-11-29T17:32:43.547Z</td></tr>
+</tbody>
+</table>
+
+<p>Two nulls in the record, and both are honest. GitLab's feed does not carry a team or an employment type for this role, so neither is invented. The <code>fetchedAt</code> timestamp tells you how fresh the record is — that is what a live pull buys you over an index.</p>
+
+<h2>How the pack was built, and who is not in it</h2>
+
+<p>We probed 453 candidate (ATS, slug) pairs against the five public ATS APIs. 351 returned live jobs. 210 had at least one feed-declared remote role. The pack keeps only the 142 boards with at least three such roles; 68 thinner boards were dropped live, so a capped run spends its budget on companies that actually hire remotely rather than on boards with one remote role and forty on-site ones.</p>
+
+<p>Famous remote-first names were probed and are not in the pack, because their guessed board slugs returned 404 or no live remote postings: Automattic, Zapier, Deel, Canonical, Elastic, HashiCorp, DuckDuckGo, Grafana, Mattermost, Sourcegraph, Postman. The README and the schemas name only companies that are actually in the pack — no phantom coverage.</p>
+
+<p>The 1Password gap turned up in the probe itself and went into the README as a documented limit rather than being papered over: 78 flag-remote roles against 44 location-remote, and the difference between a flag and a location string is exactly what the filter cannot see.</p>
+
+<p>The same probe found no remote boards with live postings on Lever, SmartRecruiters or Workable at build time. The engine still accepts boards on all five ATSs, so you can add your own.</p>
+
+<h2>Who runs it</h2>
+
+<p>Remote job boards and remote-work newsletters, where the product is a daily diff. Schedule a daily run and diff today's dataset against yesterday's — new roles on one side, closed roles on the other. That diff is the newsletter.</p>
+
+<p>Talent-intelligence and recruiting tools that need to know who is hiring remotely right now, with the full posting text to score against.</p>
+
+<p>Market mappers and remote-policy researchers working across the remote tech sector, where 3,572 role records with full text is a dataset rather than a sample.</p>
+
+<p>Related live-feed Actors if your scope is narrower: <a href="/actors/career-site-jobs-live.html">Career Site Jobs Live</a> for direct career sites, <a href="/actors/ai-startup-jobs-live.html">AI Startup Jobs Live</a> for that segment, and the single-source <a href="/actors/greenhouse-jobs-live-api.html">Greenhouse Jobs Live API</a> and <a href="/actors/ashby-jobs-live-api.html">Ashby Jobs Live API</a>.</p>
+
+<h2>What the runs measured</h2>
+
+<p>Build smoke 1, GitLab board, cap 6, returned 6 real records, all feed-declared remote, description text between 6.8K and 9.4K characters. The build confirmation run, Ashby 1Password board, cap 3, returned 3 real records, all with location "Remote (United States | Canada)" and <code>remote: true</code>. The post-publication run, cap 3, returned 3 real GitLab remote roles, all <code>remote: true</code>, descriptions 6,791 to 9,431 characters.</p>
+
+<p>Total build smoke spend was $0.000246. The post-publication run cost $0.00016.</p>
+
+<h2>Pricing</h2>
+
+<table>
+<thead><tr><th>Event</th><th>Price</th><th>When it is charged</th></tr></thead>
+<tbody>
+<tr><td>Actor Start</td><td>$0.00005 per run</td><td>Every run</td></tr>
+<tr><td>Job Result</td><td>$0.003 per job record</td><td>Per job delivered, primary event</td></tr>
+</tbody>
+</table>
+
+<p>A default run capped at 500 jobs costs 500 × $0.003 = $1.50 in job events, plus the start fee. A full-pack sweep returning all 3,572 feed-declared remote roles costs 3,572 × $0.003 = $10.72.</p>
+
+<p>The run summary is stored in the key-value store, never in the dataset, so you are never charged for a non-job record. No subscriptions, no monthly minimums. The event model is covered in <a href="/articles/pay-per-result-pricing-explained.html">pay-per-result pricing explained</a>.</p>
+
+<h2>The limits, listed</h2>
+
+<p>Remote means feed-declared values only, as above. A role flagged remote but located by text elsewhere will not match the default filter.</p>
+
+<p>Ashby carries no company display name — Ashby's public feed does not include one — so <code>company</code> is null on Ashby records and <code>companyId</code> identifies the board. Workable records carry no description text, because the Workable list feed does not include it.</p>
+
+<p>With the full pack, a run stops at <code>maxResults</code>, default 500, partway down the list. It does not wrap around or resume.</p>
+
+<p>Board slugs change. A company that renames its board or leaves its ATS produces an error entry in the run summary; the rest of the run is unaffected.</p>
+
+<p>Public data only — everything comes from the public ATS APIs, the same data each company's own careers page shows.</p>
+
+<p>The Actor is on Apify at <a href="https://apify.com/apitory/remote-tech-jobs-live">apify.com/apitory/remote-tech-jobs-live</a>, pack loaded and filter preset.</p></div><h2>Related Actors</h2><ul><li><span class="aicon aicon-sm" style="background:linear-gradient(135deg,#60a5fa,#2563eb)">RT</span><a href="/actors/remote-tech-jobs-live.html">Remote Tech Jobs — Live Pack (142 Remote Boards)</a> — $3.00 / 1,000 jobs</li><li><span class="aicon aicon-sm" style="background:linear-gradient(135deg,#60a5fa,#2563eb)">CS</span><a href="/actors/career-site-jobs-live.html">Career Site Jobs — Live ATS API</a> — $3.00 / 1,000 jobs</li></ul></main><footer><img class="fmark" src="/logo-mark.svg" alt=""><div>Support: <a href="mailto:apitoryhq@gmail.com">apitoryhq@gmail.com</a><br>Apitory — Data APIs &amp; Apify Actors. Clean data, pay per use.<br><a href="https://apify.com/apitory">apify.com/apitory</a></div><div class="fmenu"><a href="/categories/google-maps.html">Google Maps</a> &nbsp;·&nbsp; <a href="/categories/jobs.html">Jobs</a> &nbsp;·&nbsp; <a href="/categories/companies-house.html">Companies House</a> &nbsp;·&nbsp; <a href="/categories/sns.html">SNS</a> &nbsp;|&nbsp; <a href="/articles.html">Articles</a> &nbsp;|&nbsp; <a href="/about.html">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:apitoryhq@gmail.com">Support</a></div><span class="fsoc"><a href="https://x.com/apitoryhq" target="_blank" rel="noopener" aria-label="Apitory on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="https://github.com/Apitory" target="_blank" rel="noopener" aria-label="Apitory on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></span></footer></body></html>
