@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Healthcare Jobs Scraper: 60 Verified Company Boards, Live from Their Own ATS Feeds — Apitory</title><meta name="description" content="Live healthcare and health-tech jobs from 60 verified company boards (2,571 open jobs at build), pulled from the companies&#x27; own ATS APIs at run time. $0.003 per job."><link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/svg+xml" href="/logo-mark.svg"><meta property="og:type" content="website"><meta property="og:site_name" content="Apitory"><meta property="og:title" content="Healthcare Jobs Scraper: 60 Verified Company Boards, Live from Their Own ATS Feeds — Apitory"><meta property="og:description" content="Live healthcare and health-tech jobs from 60 verified company boards (2,571 open jobs at build), pulled from the companies&#x27; own ATS APIs at run time. $0.003 per job."><meta property="og:url" content="https://apitory.com/articles/healthcare-jobs-live.html"><meta property="og:image" content="https://apitory.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@apitoryhq"><meta name="twitter:title" content="Healthcare Jobs Scraper: 60 Verified Company Boards, Live from Their Own ATS Feeds — Apitory"><meta name="twitter:description" content="Live healthcare and health-tech jobs from 60 verified company boards (2,571 open jobs at build), pulled from the companies&#x27; own ATS APIs at run time. $0.003 per job."><meta name="twitter:image" content="https://apitory.com/og-image.png"><link rel="stylesheet" href="/style.css?v=23"><link rel="canonical" href="https://apitory.com/articles/healthcare-jobs-live.html"></head><body><div class="bgfx"></div><header><nav><a class="brand" href="/"><img class="mark" src="/logo-mark.svg" alt=""><img class="typo" src="/logo-typo.svg" alt="Apitory"></a><span><a href="/#actors">Actors</a> &nbsp;|&nbsp; <a href="/articles.html">Articles</a> &nbsp;|&nbsp; <a href="/about.html">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:apitoryhq@gmail.com">Support</a></span></nav></header><main><p><a href="/articles.html">&larr; All articles</a></p><a class="cat cat-jobs" href="/categories/jobs.html">Jobs</a><div class="article-body cc-jobs"><div class="tldr-box"><p><strong>TL;DR:</strong> Live healthcare and health-tech jobs from 60 verified company boards, pulled from the companies' own ATS APIs at run time.<br>
+Full posting text on three of the four ATSs, one normalized schema, no pre-built index.<br>
+$0.003 per job, $0.00005 per run. A full 2,571-job sweep is $7.71.</p></div>
+
+<h1>Healthcare Jobs Scraper: 60 Verified Company Boards, Live from Their Own ATS Feeds</h1>
+
+<h2>Sixty boards, checked one at a time</h2>
+
+<p>The value in a sector jobs feed is not the API call. It is the board list, and whether the list is real.</p>
+
+<p>This Actor ships 60 healthcare and health-tech company boards, every one verified live at build time on 2026-11-30. The split is 37 Greenhouse boards, 19 Ashby, 3 Lever and 1 SmartRecruiters. Those boards carried 2,571 open jobs.</p>
+
+<p>Nothing sits behind them. No index, no snapshot, no quarterly refresh. Every record is fetched from the company's own board through its official public API seconds before it reaches your dataset. A role closed this morning is gone by this afternoon's run.</p>
+
+<h2>Ordering, and what a cap buys you</h2>
+
+<p>The pack is sorted by open-job count ascending. A capped run therefore starts on the small boards and works upward, sampling broadly across many employers before it reaches the mega-boards at the tail: Lyra Health 419 open jobs, One Medical 373, Natera 218, Oscar Health 178, EliseAI 107.</p>
+
+<p>That means a 500-job run is a market sample, not a single company's careers page. If you want one employer's full board, trim to that board or raise the cap until the run gets there.</p>
+
+<h2>The output</h2>
+
+<p>One schema across every board: title, company, location, department, team, employment type, posted date, apply URL, description text.</p>
+
+<p>Full description text on Greenhouse, Ashby and Lever records, delivered in the list call with no second pass and no per-job detail request.</p>
+
+<p>Verbatim record from a verified post-publication run: board <code>greenhouse/onemedical</code>, cap 3, run <code>rFX0ItZdlm5hBdsZJ</code>, 2026-11-30, dataset <code>YwlO1gKopSQwBxa95</code>.</p>
+
+<table>
+<thead>
+<tr><th>Field</th><th>Value</th></tr>
+</thead>
+<tbody>
+<tr><td>ats</td><td>greenhouse</td></tr>
+<tr><td>companyId</td><td>onemedical</td></tr>
+<tr><td>company</td><td>One Medical</td></tr>
+<tr><td>jobId</td><td>8337402</td></tr>
+<tr><td>jobTitle</td><td>Administrative Assistant (Float)</td></tr>
+<tr><td>url / applyUrl</td><td>http://www.onemedical.com/careers/all-departments/8337402?gh_jid=8337402</td></tr>
+<tr><td>location</td><td>Glastonbury, CT</td></tr>
+<tr><td>remote</td><td>null</td></tr>
+<tr><td>workplace</td><td>null</td></tr>
+<tr><td>department</td><td>Patient Operations</td></tr>
+<tr><td>team</td><td>null</td></tr>
+<tr><td>employmentType</td><td>null</td></tr>
+<tr><td>postedAt</td><td>2026-10-30T13:34:57-04:00</td></tr>
+<tr><td>descriptionText</td><td>7,061 characters (full text in the dataset)</td></tr>
+<tr><td>fetchedAt</td><td>2026-11-30T05:26:25.543Z</td></tr>
+</tbody>
+</table>
+
+<p>Where the source is silent the record stays <code>null</code> — <code>remote</code>, <code>workplace</code> and <code>employmentType</code> here. Nothing is inferred.</p>
+
+<h2>Role presets</h2>
+
+<p>The input carries keyword presets for healthcare role families: nurse, physician, therapist, clinical, engineer, data scientist, product manager, sales, operations.</p>
+
+<p>Pick a preset instead of writing query syntax. The filter runs against pulled records, so the choice is between real postings rather than guesses.</p>
+
+<h2>Daily runs and the delta</h2>
+
+<p>Schedule a run and diff today's dataset against yesterday's. New job IDs are new roles; missing job IDs are closed ones.</p>
+
+<p>For a healthcare job board or a health-tech career newsletter, that delta is the whole product. Each opening appears once, on the day it appears.</p>
+
+<h2>Who it serves</h2>
+
+<p>Healthcare job boards that need sector coverage without maintaining sixty board integrations. Health-tech career newsletters. Talent-intelligence tools and market mappers watching which digital-health companies are staffing up. Recruiting-tool builders who want a hiring signal.</p>
+
+<p>And hiring researchers. Posting text at this length — the sample alone runs past 7,000 characters — is a corpus of how healthcare companies describe clinical and operational work in their own words, dated and attributable.</p>
+
+<h2>What it costs</h2>
+
+<table>
+<thead>
+<tr><th>Event</th><th>Charge</th><th>When it applies</th></tr>
+</thead>
+<tbody>
+<tr><td>Actor Start</td><td>$0.00005 per run</td><td>Every run, once</td></tr>
+<tr><td>Job Result</td><td>$0.003 per job record</td><td>Primary event; charged per job pushed</td></tr>
+<tr><td>Non-job record</td><td>$0.00</td><td>Always free</td></tr>
+<tr><td>Subscription / monthly minimum</td><td>$0</td><td>None</td></tr>
+</tbody>
+</table>
+
+<p>A default run capped at 500 jobs is 500 × $0.003 = $1.50 in job events plus the $0.00005 start fee. A full-pack sweep returning all 2,571 open jobs is 2,571 × $0.003 = $7.71.</p>
+
+<p>The run summary goes to the key-value store, never the dataset, so a non-job record never bills. A board that errors costs nothing.</p>
+
+<p>Background on the model: <a href="/articles/pay-per-result-pricing-explained.html">pay-per-result pricing explained</a>.</p>
+
+<h2>How the sixty were chosen</h2>
+
+<p>We probed 397 candidate (ATS, slug) pairs against the five public ATS APIs. 62 boards returned live jobs. Two were dropped at curation on identity: the Ashby board <code>alma</code> is the French fintech Alma with Paris roles, not Alma Health, and <code>scribe</code> is the documentation-software company, not a healthcare scribe. That left exactly 60.</p>
+
+<p>All 44 healthcare boards already verified in the earlier career packs were re-probed and are still live. None had died since those builds.</p>
+
+<p>Famous healthcare names were probed and did not make the pack, because their guessed board slugs returned no live postings on any of the five ATSs: Teladoc, Hims, Tempus, Carbon Health, Hinge Health, Spring Health, Grow Therapy, Headspace, Cerebral, K Health, Cityblock, Athelas, 23andMe, Invitae. Most are probably on Workday or in-house systems. The README names only companies actually in the pack.</p>
+
+<p>The proposal predicted that digital-health companies would be the ones sitting on Greenhouse, Ashby and Lever. The actual split is stated honestly in the README. And no healthcare boards with live postings were found on Workable at build time — the same pattern the earlier AI-startup pack hit.</p>
+
+<p>One source-side typo is preserved verbatim in the records, because it is the feed's own spelling and not an engine error: "Adminstrative Assistant" appears in the One Medical board's own listings.</p>
+
+<h2>Where the coverage stops</h2>
+
+<p>Digital health, not hospitals. The pack covers healthcare and health-tech companies on the supported ATSs. Hospitals and health systems mostly hire through other systems and are not in it — do not expect hospital roles from this Actor.</p>
+
+<p>Curated, not exhaustive. 60 hand-verified boards is not every healthcare employer. Add your own through the <code>companies</code> input; any board on a supported ATS works.</p>
+
+<p>Understand the cap before sizing a run. With the full pack, a run stops at <code>maxResults</code>, default 500, partway down the list. Trim the list or raise the cap to exhaust specific boards.</p>
+
+<p>Ashby and Lever feeds carry no company display name, so <code>company</code> is <code>null</code> on those records and <code>companyId</code> identifies the board. Workable records have no description text, because the Workable list feed does not carry it.</p>
+
+<p>Board slugs change. A company that renames its board or leaves its ATS produces an error entry in the run summary; the rest of the run carries on.</p>
+
+<p>A few pack members hire across verticals. EliseAI serves housing as well as healthcare, and Sword Health's board currently lists Headspace-branded therapist roles. Both stay because their healthcare hiring is real and current; filter by keyword if you need one vertical clean.</p>
+
+<p>Public data only — everything comes from the public ATS APIs, the same data each company's own careers page shows.</p>
+
+<h2>Other packs on the same engine</h2>
+
+<p>Sector variants: <a href="/actors/career-site-jobs-live.html">career site jobs live</a> for the general market, fintech jobs live, <a href="/actors/remote-tech-jobs-live.html">remote tech jobs live</a> and <a href="/actors/ai-startup-jobs-live.html">AI startup jobs live</a>. For one ATS rather than a curated sector pack, use the <a href="/actors/greenhouse-jobs-live-api.html">Greenhouse jobs live API</a> or the <a href="/actors/ashby-jobs-live-api.html">Ashby jobs live API</a>.</p>
+
+<p>Input reference is on the <a href="/actors/healthcare-jobs-live.html">healthcare jobs live page</a>. To run it, open the <a href="https://apify.com/apitory/healthcare-jobs-live">Actor on Apify</a>.</p></div><h2>Related Actors</h2><ul><li><span class="aicon aicon-sm" style="background:linear-gradient(135deg,#60a5fa,#2563eb)">HJ</span><a href="/actors/healthcare-jobs-live.html">Healthcare Jobs Scraper — Live Pack (60 Boards)</a> — $3.00 / 1,000 jobs</li><li><span class="aicon aicon-sm" style="background:linear-gradient(135deg,#60a5fa,#2563eb)">CS</span><a href="/actors/career-site-jobs-live.html">Career Site Jobs Scraper — Greenhouse, Ashby, Lever & More</a> — $3.00 / 1,000 jobs</li></ul></main><footer><img class="fmark" src="/logo-mark.svg" alt=""><div>Support: <a href="mailto:apitoryhq@gmail.com">apitoryhq@gmail.com</a><br>Apitory — Apify Actors &amp; data scrapers. Clean data, pay per use.<br><a href="https://apify.com/apitory">apify.com/apitory</a></div><div class="fmenu"><a href="/categories/google-maps.html">Google Maps</a> &nbsp;·&nbsp; <a href="/categories/jobs.html">Jobs</a> &nbsp;·&nbsp; <a href="/categories/companies-house.html">Companies House</a> &nbsp;·&nbsp; <a href="/categories/sns.html">SNS</a> &nbsp;|&nbsp; <a href="/articles.html">Articles</a> &nbsp;|&nbsp; <a href="/about.html">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:apitoryhq@gmail.com">Support</a></div><span class="fsoc"><a href="https://x.com/apitoryhq" target="_blank" rel="noopener" aria-label="Apitory on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="https://github.com/Apitory" target="_blank" rel="noopener" aria-label="Apitory on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></span></footer></body></html>

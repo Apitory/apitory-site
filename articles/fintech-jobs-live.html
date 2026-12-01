@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fintech Jobs Scraper: 64 Verified Company Boards, Live from Their Own ATS Feeds — Apitory</title><meta name="description" content="Live fintech and crypto jobs from 64 verified company boards (6,406 open jobs at build), pulled from the companies&#x27; own ATS APIs at run time. $0.003 per job."><link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/svg+xml" href="/logo-mark.svg"><meta property="og:type" content="website"><meta property="og:site_name" content="Apitory"><meta property="og:title" content="Fintech Jobs Scraper: 64 Verified Company Boards, Live from Their Own ATS Feeds — Apitory"><meta property="og:description" content="Live fintech and crypto jobs from 64 verified company boards (6,406 open jobs at build), pulled from the companies&#x27; own ATS APIs at run time. $0.003 per job."><meta property="og:url" content="https://apitory.com/articles/fintech-jobs-live.html"><meta property="og:image" content="https://apitory.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@apitoryhq"><meta name="twitter:title" content="Fintech Jobs Scraper: 64 Verified Company Boards, Live from Their Own ATS Feeds — Apitory"><meta name="twitter:description" content="Live fintech and crypto jobs from 64 verified company boards (6,406 open jobs at build), pulled from the companies&#x27; own ATS APIs at run time. $0.003 per job."><meta name="twitter:image" content="https://apitory.com/og-image.png"><link rel="stylesheet" href="/style.css?v=23"><link rel="canonical" href="https://apitory.com/articles/fintech-jobs-live.html"></head><body><div class="bgfx"></div><header><nav><a class="brand" href="/"><img class="mark" src="/logo-mark.svg" alt=""><img class="typo" src="/logo-typo.svg" alt="Apitory"></a><span><a href="/#actors">Actors</a> &nbsp;|&nbsp; <a href="/articles.html">Articles</a> &nbsp;|&nbsp; <a href="/about.html">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:apitoryhq@gmail.com">Support</a></span></nav></header><main><p><a href="/articles.html">&larr; All articles</a></p><a class="cat cat-jobs" href="/categories/jobs.html">Jobs</a><div class="article-body cc-jobs"><div class="tldr-box"><p><strong>TL;DR:</strong> Live fintech and crypto jobs from 64 verified company boards, pulled from the companies' own ATS APIs at run time.<br>
+Full posting text, one normalized schema, no pre-built index and no stale postings.<br>
+$0.003 per job, $0.00005 per run. A default 500-job run is $1.50.</p></div>
+
+<h1>Fintech Jobs Scraper: 64 Verified Company Boards, Live from Their Own ATS Feeds</h1>
+
+<h2>The pack is the product</h2>
+
+<p>Anyone can call a job board API. The hard part of a fintech jobs feed is knowing which boards to call, and being sure they are real, and not shipping a list that is half wrong.</p>
+
+<p>This Actor ships with 64 fintech and crypto company boards, every one verified live at build time on 2026-11-30. The split across ATSs is 38 Greenhouse boards, 19 Ashby, 4 Lever, 2 SmartRecruiters and 1 Workable. Those boards carried 6,406 open jobs when the pack was assembled.</p>
+
+<p>There is no pre-built index behind them and no scraped snapshot. Every record is fetched from the company's own board through its official public API seconds before it lands in your dataset. If a company closes a role this morning, a run this afternoon does not return it.</p>
+
+<h2>Why the order matters</h2>
+
+<p>The pack is sorted by open-job count ascending. That is a deliberate choice about how a capped run should behave.</p>
+
+<p>A capped run starts at the small boards and works upward, so it samples broadly across many companies before it ever reaches the mega-boards. You get breadth from a small cap instead of ten pages of one employer. The mega-boards sit at the end: Stripe 770 open jobs, Airwallex 503, Wise 415, OKX 387, Brex 262, Coinbase 257.</p>
+
+<p>If you want depth on one company instead, trim the list to that board or raise the cap until the run reaches it.</p>
+
+<h2>What lands in the dataset</h2>
+
+<p>One normalized schema across every board: title, company, location, department, team, employment type, posted date, apply URL, description text.</p>
+
+<p>Description text is full, not truncated, on Greenhouse, Ashby and Lever records. It arrives in the list call itself — no second pass, no per-job detail request, no doubling of your request count to get the body of a posting.</p>
+
+<p>Here is a verbatim record from a verified post-publication run: board <code>greenhouse/stripe</code>, cap 3, run <code>3ieexUBixEDbu2hD6</code>, 2026-11-30, dataset <code>lkzSrNteYTuMeaBfQ</code>.</p>
+
+<table>
+<thead>
+<tr><th>Field</th><th>Value</th></tr>
+</thead>
+<tbody>
+<tr><td>ats</td><td>greenhouse</td></tr>
+<tr><td>companyId</td><td>stripe</td></tr>
+<tr><td>company</td><td>Stripe</td></tr>
+<tr><td>jobId</td><td>8172510</td></tr>
+<tr><td>jobTitle</td><td>Abuse Investigator</td></tr>
+<tr><td>url / applyUrl</td><td>https://stripe.com/jobs/search?gh_jid=8172510</td></tr>
+<tr><td>location</td><td>Seattle, San Francisco, New York City</td></tr>
+<tr><td>remote</td><td>null</td></tr>
+<tr><td>workplace</td><td>null</td></tr>
+<tr><td>department</td><td>8611 Security Analytics</td></tr>
+<tr><td>team</td><td>null</td></tr>
+<tr><td>employmentType</td><td>null</td></tr>
+<tr><td>postedAt</td><td>2026-09-09T10:50:29-04:00</td></tr>
+<tr><td>descriptionText</td><td>4,573 characters (full text in the dataset)</td></tr>
+<tr><td>fetchedAt</td><td>2026-11-30T14:34:58.489Z</td></tr>
+</tbody>
+</table>
+
+<p>The record is thin where the source is thin. <code>remote</code>, <code>workplace</code> and <code>employmentType</code> are <code>null</code> here because the Stripe board does not populate them for this posting. Nothing is invented to fill the gap.</p>
+
+<h2>Search without writing queries</h2>
+
+<p>The input carries keyword presets for the role families that matter in this sector: compliance, engineer, product manager, data scientist, sales, operations, crypto, risk.</p>
+
+<p>Pick a preset rather than composing a query string. The preset filters against the pulled records, so you are choosing from real postings, not guessing at syntax.</p>
+
+<h2>Scheduling and the delta</h2>
+
+<p>Schedule a daily run and diff each day's dataset against yesterday's. New job IDs are new roles. Disappeared job IDs are closed ones.</p>
+
+<p>That diff is the product for a fintech job board or a career newsletter. Fresh roles appear once, in the day they appear, and the second appearance is suppressed by the diff rather than by editorial judgement.</p>
+
+<h2>Who buys it</h2>
+
+<p>Fintech job boards that need coverage without maintaining 64 board integrations. Crypto career newsletters that want to lead with new openings. Talent-intelligence tools and market mappers tracking who is hiring across the sector, week by week. Recruiting-tool builders who want a hiring signal rather than a job feed.</p>
+
+<p>And researchers: full posting text across the sector, in one schema, is a corpus. Job ads say what a company is actually building, in the company's own words, dated.</p>
+
+<h2>What it costs</h2>
+
+<table>
+<thead>
+<tr><th>Event</th><th>Charge</th><th>When it applies</th></tr>
+</thead>
+<tbody>
+<tr><td>Actor Start</td><td>$0.00005 per run</td><td>Every run, once</td></tr>
+<tr><td>Job Result</td><td>$0.003 per job record</td><td>Primary event; charged per job pushed</td></tr>
+<tr><td>Non-job record</td><td>$0.00</td><td>Always free</td></tr>
+<tr><td>Subscription / monthly minimum</td><td>$0</td><td>None</td></tr>
+</tbody>
+</table>
+
+<p>A default run capped at 500 jobs is 500 × $0.003 = $1.50 in job events, plus the $0.00005 start fee. A full-pack sweep returning all 6,406 open jobs is 6,406 × $0.003 = $19.22.</p>
+
+<p>The run summary is stored in the key-value store, never in the dataset — which is why you are never charged for a non-job record. If a board errors, its error entry costs nothing.</p>
+
+<p>The model is explained further in <a href="/articles/pay-per-result-pricing-explained.html">pay-per-result pricing explained</a>.</p>
+
+<h2>How the pack was assembled</h2>
+
+<p>We probed about 100 candidate fintech and crypto slugs against the five public ATS APIs — 500 pairs in total. 73 boards returned live jobs. 64 survived deduplication and identity discipline.</p>
+
+<p>Identity discipline mattered more than volume. Two name collisions were probed and dropped. The Greenhouse board <code>wise</code> belongs to Wise Worksite Field Sales, not the payments company Wise, whose real board is the SmartRecruiters one that is in the pack. <code>galaxy</code> is Galaxy Integrated Technologies, not Galaxy Digital. Neither made it in.</p>
+
+<p>Same-company mirrors were dropped next, because the engine does not dedupe and duplicate records would double your bill for one opening. We kept the largest board per company: <code>greenhouse/binance</code> at 223 over its Lever and SmartRecruiters mirrors at 4 each; <code>ashby/ramp</code> at 183 over Greenhouse at 1; <code>greenhouse/drivewealth</code> at 28 over Ashby at 9; <code>greenhouse/alloy</code> at 34 over Lever at 5; <code>greenhouse/consensys</code> at 12 over Ashby at 4; <code>greenhouse/sezzle</code> at 223 over SmartRecruiters at 1.</p>
+
+<p>Famous names were probed and did not make it, because their guessed board slugs returned no live postings on any of the five ATSs: Revolut, Kraken, PayPal, Fiserv, FIS, Checkout, Klarna, Deel, Rapyd, dLocal, Marqeta, Gemini. Most are probably on Workday or in-house systems. The README names only companies that are actually in the pack.</p>
+
+<p>Two boards needed a footnote. The Greenhouse board <code>consensys</code> reports its company name as MetaMask — that is Consensys's own board, MetaMask being its product, so it is kept. Paradigm is a crypto venture firm hiring for itself rather than for its portfolio companies; it is kept because its crypto hiring is real and current.</p>
+
+<p>The proposal had predicted the niche would turn out half-curated, because the parent's own defaults already lead with Stripe and Binance. The actual pack is a genuine 64-board curation carrying 6,406 jobs, not a default swap with a new label.</p>
+
+<h2>What it does not cover</h2>
+
+<p>This is ATS-covered fintech, not the whole market. The pack covers fintech and crypto companies on the supported ATSs. Companies on Workday or on in-house systems — Revolut, Kraken, PayPal, Fiserv among them — are not in it, and you should not expect their roles here.</p>
+
+<p>Curated, not exhaustive. 64 hand-verified boards is not every fintech employer on Earth. Add your own through the <code>companies</code> input; any board on a supported ATS works.</p>
+
+<p>Cap behaviour is worth understanding before you size a run. With the full pack, a run stops at <code>maxResults</code>, default 500, partway down the list. Trim the list or raise the cap to exhaust specific boards.</p>
+
+<p>Ashby and Lever carry no company display name, because their public feeds do not include one. <code>company</code> is <code>null</code> on those records and <code>companyId</code> identifies the board instead. Workable records have no description text, since the Workable list feed does not carry it.</p>
+
+<p>Board slugs change. A company that renames its board or leaves its ATS returns an error entry in the run summary; the rest of the run continues unaffected.</p>
+
+<p>Some pack members hire across verticals. Paradigm is a crypto venture firm. Consensys's board reports as MetaMask. Both stay because their crypto hiring is current; filter by keyword if you need one vertical clean.</p>
+
+<p>Public data only — everything comes from the public ATS APIs, the same data each company's own careers page shows.</p>
+
+<h2>Related packs</h2>
+
+<p>The same engine runs on other sectors: <a href="/actors/career-site-jobs-live.html">career site jobs live</a> for the general market, <a href="/actors/healthcare-jobs-live.html">healthcare jobs live</a>, <a href="/actors/remote-tech-jobs-live.html">remote tech jobs live</a> and <a href="/actors/ai-startup-jobs-live.html">AI startup jobs live</a>. If you want single-ATS coverage instead of a curated sector pack, the <a href="/actors/greenhouse-jobs-live-api.html">Greenhouse jobs live API</a> and <a href="/actors/ashby-jobs-live-api.html">Ashby jobs live API</a> cover those boards directly.</p>
+
+<p>Full input reference is on the <a href="/actors/fintech-jobs-live.html">fintech jobs live page</a>; to run it now, open the <a href="https://apify.com/apitory/fintech-jobs-live">Actor on Apify</a>.</p></div><h2>Related Actors</h2><ul><li><span class="aicon aicon-sm" style="background:linear-gradient(135deg,#60a5fa,#2563eb)">FJ</span><a href="/actors/fintech-jobs-live.html">Fintech Jobs Scraper — Live Pack (64 Fintech Boards)</a> — $3.00 / 1,000 jobs</li><li><span class="aicon aicon-sm" style="background:linear-gradient(135deg,#60a5fa,#2563eb)">CS</span><a href="/actors/career-site-jobs-live.html">Career Site Jobs Scraper — Greenhouse, Ashby, Lever & More</a> — $3.00 / 1,000 jobs</li></ul></main><footer><img class="fmark" src="/logo-mark.svg" alt=""><div>Support: <a href="mailto:apitoryhq@gmail.com">apitoryhq@gmail.com</a><br>Apitory — Apify Actors &amp; data scrapers. Clean data, pay per use.<br><a href="https://apify.com/apitory">apify.com/apitory</a></div><div class="fmenu"><a href="/categories/google-maps.html">Google Maps</a> &nbsp;·&nbsp; <a href="/categories/jobs.html">Jobs</a> &nbsp;·&nbsp; <a href="/categories/companies-house.html">Companies House</a> &nbsp;·&nbsp; <a href="/categories/sns.html">SNS</a> &nbsp;|&nbsp; <a href="/articles.html">Articles</a> &nbsp;|&nbsp; <a href="/about.html">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:apitoryhq@gmail.com">Support</a></div><span class="fsoc"><a href="https://x.com/apitoryhq" target="_blank" rel="noopener" aria-label="Apitory on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="https://github.com/Apitory" target="_blank" rel="noopener" aria-label="Apitory on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></span></footer></body></html>
