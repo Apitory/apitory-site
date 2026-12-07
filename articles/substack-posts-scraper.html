@@ -27,7 +27,7 @@
 </tbody>
 </table>
 
-<p>The other two records show the range: "Sharp Tech on Video" at 19 words, excerpt only — the feed carried no body for it — and "AWS re:Invent, Structural Security, Ergo" alongside. Full text is what makes the export more than a headline list: it feeds directly into topic analysis, summarisation or search over a publication's recent output. Inputs stay small: <code>publications</code>, <code>maxPosts</code> per publication (default 20, max 100), and <code>includeFullText</code> (default true — turn it off for an excerpt-only export). A run summary goes to the key-value store under <code>OUTPUT</code>, never into the dataset, never charged.</p>
+<p>The other two records show the range: "Sharp Tech on Video" at 19 words, excerpt only — the feed carried no body for it — and "AWS re:Invent, Structural Security, Ergo" alongside. Full text is what makes the export more than a headline list: it feeds directly into topic analysis, summarisation or search over a publication's recent output. Inputs stay small: <code>publications</code>, <code>maxPosts</code> per publication (default 20, max 100), and <code>includeFullText</code> (default true — turn it off for an excerpt-only export). The default publication is Stratechery itself, the run above with untouched inputs. In the probe phase we also read Platformer's feed: 15 items, the full text carried in the feed at around 25,000 characters per item — long-form publications do ship their bodies over RSS, which is exactly what this export exists to capture. A run summary goes to the key-value store under <code>OUTPUT</code>, never into the dataset, never charged.</p>
 
 <h2>Why RSS, and only RSS</h2>
 

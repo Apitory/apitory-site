@@ -17,7 +17,7 @@
 <li><strong><code>actorLists</code></strong> — the lists an account owns. Useful in the other direction: which lists does this creator curate, and who did they put on them?</li>
 </ul>
 
-<p>Each mode has its own input (<code>lists</code>, <code>starterPacks</code>, <code>actors</code>), and <code>maxResults</code> caps records across the whole run — default 100, maximum 5,000. A per-list run summary goes to the key-value store under <code>OUTPUT</code>, never into the dataset, and is never charged.</p>
+<p>Each mode has its own input (<code>lists</code>, <code>starterPacks</code>, <code>actors</code>), and <code>maxResults</code> caps records across the whole run — default 100, maximum 5,000. The defaults are the probe targets themselves: the Community Showcase list, <code>bsky.app</code>'s own starter pack, and <code>bsky.app</code> as the default account — so a first run with untouched inputs returns real data, not a form to fill in. Under the hood the export pages through results 100 at a time with 150 ms pacing, the same discipline as the engine it descends from. A per-list run summary goes to the key-value store under <code>OUTPUT</code>, never into the dataset, and is never charged.</p>
 
 <h2>A member record, from a real run</h2>
 
