@@ -23,7 +23,7 @@ nav .menu a:hover{color:var(--ink);background:var(--surface-2);text-decoration:n
 .navtoggle{display:none}
 .burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:11px;cursor:pointer;background:none;border:1px solid var(--line);border-radius:9px}
 .burger i{display:block;height:2px;background:var(--ink);border-radius:2px}
-@media(max-width:800px){.burger{display:flex}nav{flex-wrap:wrap}nav .menu{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:2px;padding:6px 0 8px}.navtoggle:checked~.menu{display:flex}nav .menu a{padding:10px 12px;font-size:16px}.lockup{height:24px}}
+@media(max-width:800px){.burger{display:flex}nav{flex-wrap:wrap}nav .menu{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:2px;padding:6px 0 8px}.navtoggle:checked~.menu{display:flex}nav .menu .sep{display:none}nav .menu a{padding:10px 12px;font-size:16px}.lockup{height:24px}}
 /* ---------- layout ---------- */
 main{width:100%}
 body.inner main{max-width:1200px;margin:0 auto;padding:0 24px 32px}
@@ -122,6 +122,8 @@ section.tight{padding:72px 0}
 .scat:hover{border-color:var(--ink-3);text-decoration:none}
 .scat h3{margin:0 0 6px;font-size:20px;font-weight:700}
 .scat p{margin:0;color:var(--ink-2);font-size:15.5px}
+.scat-icon{width:46px;height:46px;border-radius:12px;background:#26282c;display:grid;place-items:center;margin-bottom:18px}
+.scat-icon svg{width:24px;height:24px;fill:#fff;display:block}
 .shelf-stats{display:flex;gap:48px;flex-wrap:wrap;margin-top:44px}
 .shelf-stats .stat b{display:block;font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
 .shelf-stats .stat span{color:var(--ink-3);font-size:15.5px}
