@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy Policy — FollowThrough by Apitory</title><meta name="description" content="How FollowThrough by Apitory handles data: what the GitHub App reads, the one standing issue it writes, and what it never stores."><link rel="icon" type="image/x-icon" href="/favicon.ico?v=2"><link rel="icon" type="image/svg+xml" href="/logo-mark.svg?v=2"><meta property="og:type" content="website"><meta property="og:site_name" content="Apitory"><meta property="og:title" content="Privacy Policy — FollowThrough by Apitory"><meta property="og:description" content="What FollowThrough reads, the one standing issue it writes, and what it never stores."><meta property="og:url" content="https://apitory.com/apps/followthrough-privacy"><meta property="og:image" content="https://apitory.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@apitoryhq"><meta name="twitter:title" content="Privacy Policy — FollowThrough by Apitory"><meta name="twitter:description" content="What FollowThrough reads, the one standing issue it writes, and what it never stores."><meta name="twitter:image" content="https://apitory.com/og-image.png"><link rel="stylesheet" href="/style.css?v=29"><link rel="canonical" href="https://apitory.com/apps/followthrough-privacy"></head><body class="inner"><div class="bgfx"></div><header><nav><a class="brand" href="/"><img class="lockup" src="/logo-lockup.svg" alt="Apitory"></a><input class="navtoggle" type="checkbox" id="navtoggle"><label class="burger" for="navtoggle" aria-label="Menu"><i></i><i></i><i></i></label><span class="menu"><a href="/actors">Actors</a> &nbsp;|&nbsp; <a href="/articles">Articles</a> &nbsp;|&nbsp; <a href="/about">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:support@apitory.com">Support</a></span></nav></header><main><div class="article-body"><h1>Privacy Policy — FollowThrough by Apitory</h1>
+
+<p><em>Effective December 8, 2026.</em></p>
+
+<p>FollowThrough by Apitory is a GitHub App published by Apitory. It finds status questions in issue comments that have gone unanswered, and follow-up candidates in issue text, in the repositories where it is installed, and maintains one standing issue in each of those repositories. This page describes, in plain terms, what the app can access, what it reads, what it writes, and what it does not do.</p>
+
+<h2>What the app is permitted to access</h2>
+
+<p>When you install FollowThrough, GitHub grants it exactly these permissions:</p>
+
+<ul>
+<li><strong>Issues — read and write.</strong> Write access exists for one purpose only: creating and updating the standing issue described below. The app never edits, closes, labels, or comments on any other issue.</li>
+<li><strong>Metadata — read-only</strong> (the standard permission every GitHub App receives).</li>
+</ul>
+
+<p>FollowThrough has no permission to read your source code files, and it never clones or downloads your repositories. It has no access to pull requests, commits, or Actions data.</p>
+
+<h2>What it reads</h2>
+
+<p>For each repository where it is installed, FollowThrough reads the repository&rsquo;s issues and their comments: the issue title and body, its state, assignees, labels, and milestone (including the milestone&rsquo;s due date), and the author and text of comments. It looks for status questions asked by people that remain the latest comment and unanswered, and for follow-up, action-item, or postmortem wording in issue text.</p>
+
+<p>That is the full extent of the reading. FollowThrough does not read pull requests, commits, or file contents.</p>
+
+<h2>What it writes</h2>
+
+<p>FollowThrough writes exactly one thing: a single issue per repository, titled &ldquo;FollowThrough — weekly status check&rdquo;, which it creates on its first run and updates with the latest lists on each subsequent run. The issue lists unanswered status questions and candidate commitments, each linking back to the issue it came from.</p>
+
+<p>FollowThrough never comments on, closes, labels, or edits any other issue, never comments on, edits, or approves pull requests, and never modifies your code.</p>
+
+<h2>What we store</h2>
+
+<p>The standing issue is generated on Apitory&rsquo;s servers at the time of each run. GitHub access tokens used by the app are short-lived installation tokens issued by GitHub for that run; they are not stored afterwards. We do not build or keep a database of your issues, and the lists themselves live in your repository, in the standing issue, under your control — if you uninstall the app, it simply stops updating.</p>
+
+<h2>What we never do</h2>
+
+<ul>
+<li>We do not sell data read by FollowThrough, and we do not share it with third parties for marketing.</li>
+<li>We do not read, copy, or store your source code.</li>
+<li>We do not use the data FollowThrough reads for advertising or profiling.</li>
+</ul>
+
+<h2>Removing access</h2>
+
+<p>You can uninstall FollowThrough at any time from your organization&rsquo;s or account&rsquo;s GitHub App installation settings. Uninstalling immediately ends the app&rsquo;s access to your repositories.</p>
+
+<h2>Changes to this policy</h2>
+
+<p>If this policy changes, the updated version will be posted on this page before the change takes effect.</p>
+
+<h2>Contact</h2>
+
+<p>Questions about this policy or about FollowThrough: <a href="mailto:hello@apitory.com">hello@apitory.com</a>. For product support: <a href="mailto:support@apitory.com">support@apitory.com</a>.</p>
+
+</div></main><footer><a href="/" aria-label="Apitory — back to top page"><img class="fmark" src="/logo-mark.svg?v=2" alt=""></a><div>Support: <a href="mailto:support@apitory.com">support@apitory.com</a><br>Apitory — Apify Actors &amp; data scrapers. Clean data, pay per use.<br><a href="https://apify.com/apitory">apify.com/apitory</a></div><div class="fmenu"><a href="/categories/sns">SNS</a> &nbsp;·&nbsp; <a href="/categories/google-maps">Google Maps</a> &nbsp;·&nbsp; <a href="/categories/jobs">Jobs</a> &nbsp;·&nbsp; <a href="/categories/companies-house">Companies House</a> &nbsp;|&nbsp; <a href="/articles">Articles</a> &nbsp;|&nbsp; <a href="/about">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:support@apitory.com">Support</a></div></footer></body></html>
