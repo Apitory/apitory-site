@@ -34,6 +34,7 @@ body.home main{padding:0 0 8px}
 .btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
 .btn-ghost:hover{background:var(--surface);border-color:var(--ink)}
 .btn-small{padding:10px 20px;min-height:44px;font-size:16px;border-radius:10px}
+.cta-mid{text-align:center}
 /* ---------- hero (inner pages) ---------- */
 .hero{padding:56px 0 28px;text-align:center}
 .hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.08;margin:0 0 14px;letter-spacing:-.03em;font-weight:800}
