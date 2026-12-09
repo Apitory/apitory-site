@@ -189,6 +189,8 @@ ul{line-height:1.9}
 .blog-card a.card-cover-link{flex:none;display:block}
 @media (max-width:640px){.blog-card{gap:14px}.blog-card img.card-cover{width:84px;height:84px;border-radius:12px}}
 /* ---------- product page report shots ---------- */
+.cmp-table td{border:1px solid var(--line);padding:8px 12px;vertical-align:top}
+.cmp-table td:first-child{font-weight:600}
 .digest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px 20px;max-width:1120px;margin:30px auto 6px}
 .digest-thumb{margin:0}
 .digest-thumb .lb-open{display:block;width:100%;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);cursor:zoom-in}
