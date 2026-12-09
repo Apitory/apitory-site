@@ -179,7 +179,7 @@ ul{line-height:1.9}
 .article-body .tldr-box p{margin:0 0 8px}
 .article-body .tldr-box p:last-child{margin-bottom:0}
 /* ---------- blog covers ---------- */
-.article-body img.cover{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);margin:22px 0 8px}
+.article-body img{max-width:100%;height:auto}.article-body img.cover{width:100%;max-width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);margin:22px 0 8px}
 .blog-card{display:flex;gap:18px;align-items:flex-start}
 .blog-card img.card-cover{width:112px;height:112px;aspect-ratio:1/1;object-fit:cover;object-position:80% 50%;border-radius:14px;border:1px solid var(--line);flex:none}
 .blog-card .card-text{min-width:0}
