@@ -5,6 +5,7 @@
 <url><loc>https://apitory.com/blog</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://apitory.com/about</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://apitory.com/legal</loc><lastmod>2026-12-09</lastmod></url>
+<url><loc>https://apitory.com/apps/depdigest</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://apitory.com/categories/google-maps</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://apitory.com/categories/jobs</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://apitory.com/categories/companies-house</loc><lastmod>2026-12-09</lastmod></url>
@@ -49,5 +50,6 @@
 <url><loc>https://apitory.com/actors/substack-posts-scraper</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://apitory.com/actors/substack-leaderboard-export</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://apitory.com/actors/telegram-finance-channel-scraper</loc><lastmod>2026-12-09</lastmod></url>
+<url><loc>https://apitory.com/blog/how-to-triage-dependabot-pull-requests</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://apitory.com/blog/why-reruns-miss-most-flaky-tests</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>
