@@ -185,6 +185,13 @@ ul{line-height:1.9}
 .blog-card .card-text{min-width:0}
 .blog-card h3{margin-top:0}
 @media (max-width:640px){.blog-card{gap:14px}.blog-card img.card-cover{width:84px;height:84px;border-radius:12px}}
+/* ---------- product page report shots ---------- */
+.digest-shots{max-width:880px;margin:30px auto 6px}
+.digest-shots figure{margin:0 0 36px}
+.digest-shots figure:last-child{margin-bottom:6px}
+.digest-shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);background:var(--surface)}
+.digest-shots figcaption{font-size:15.5px;line-height:1.55;color:var(--ink-2);margin-top:11px}
+.digest-shots figcaption b{color:var(--ink)}
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);margin-top:56px;padding:44px max(24px,calc((100% - 1152px)/2)) 54px;color:var(--ink-2);font-size:15px;display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
 footer a{color:var(--ink-2)}
