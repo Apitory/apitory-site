@@ -178,6 +178,9 @@ ul{line-height:1.9}
 .article-body .tldr-box{border:1.5px solid var(--line-strong);border-left:6px solid var(--ink);border-radius:10px;background:var(--surface);padding:14px 18px;margin:20px 0 26px}
 .article-body .tldr-box p{margin:0 0 8px}
 .article-body .tldr-box p:last-child{margin-bottom:0}
+/* ---------- blog covers ---------- */
+.article-body img.cover{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);margin:22px 0 8px}
+.card img.card-cover{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);margin-bottom:14px}
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);margin-top:56px;padding:44px max(24px,calc((100% - 1152px)/2)) 54px;color:var(--ink-2);font-size:15px;display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
 footer a{color:var(--ink-2)}
