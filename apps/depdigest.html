@@ -46,6 +46,7 @@ lb.addEventListener("click",function(e){if(e.target===lb||e.target===scrollEl){c
 document.addEventListener("keydown",function(e){if(lb.hidden){return;}if(e.key==="Escape"){closeLb();}else if(e.key==="ArrowLeft"){show(cur-1);}else if(e.key==="ArrowRight"){show(cur+1);}});
 })();
 </script>
+<p style="margin-top:26px"><a class="btn" href="https://github.com/apps/depdigest-by-apitory">Install DepDigest on GitHub</a></p>
 <h2>How it works — from install to a shorter Monday</h2>
 <h3>1. Install, once.</h3>
 <p>Install DepDigest by Apitory on GitHub and pick the repositories you want covered. There is nothing to configure and nothing new to learn: DepDigest works on the dependency-update pull requests your Dependabot or Renovate already opens. It creates no pull requests of its own, and it never merges, closes, edits, or approves one.</p>
@@ -71,6 +72,7 @@ document.addEventListener("keydown",function(e){if(lb.hidden){return;}if(e.key==
 <li><b>Then by version change.</b> DepDigest reads the update in each pull request title. Clearly identified patch and minor updates are merge-ready. Major bumps, grouped updates, and titles with no single clear version change go to needs a look — never guessed into merge-ready.</li>
 <li><b>CI status attached.</b> Each entry carries its check status — passing, failing, running, or no CI — so nobody opens a pull request just to find out whether CI passed. One honest limit: "failing" means a check had failed at digest time, and that check may not be a required one.</li>
 </ul>
+<p style="margin-top:26px"><a class="btn" href="https://github.com/apps/depdigest-by-apitory">Install DepDigest on GitHub</a></p>
 <h2>How DepDigest compares</h2>
 <p>On the Marketplace listing itself, DepDigest states the two things its rivals leave out of their listing text: the price, and the free tier's limits.</p>
 <table class="cmp-table">
