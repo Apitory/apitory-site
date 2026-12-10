@@ -20,7 +20,7 @@
 
 <h2>What it reads</h2>
 
-<p>For each repository where it is installed, Minute Leak reads the repository&rsquo;s GitHub Actions workflow runs and their jobs: the workflow and job names, each run&rsquo;s conclusion and attempt count, job start and completion timestamps, and the runner labels that determine the per-minute rate. From these it computes billable minutes and list-rate dollar figures.</p>
+<p>For each repository where it is installed, Minute Leak reads the repository&rsquo;s GitHub Actions workflow runs and their jobs: the workflow and job names, each run&rsquo;s conclusion and attempt count, job start and completion timestamps, and the runner labels that determine the per-minute rate. From these it computes billable minutes and list-rate dollar figures. On the first run for a repository, it also reads past Actions runs and jobs (the same fields) to reconstruct prior weekly snapshots, so week-over-week comparison does not wait a week; reconstructed snapshots are labelled as such in the report.</p>
 
 <p>That is the full extent of the reading. Minute Leak does not read source code, workflow file contents, pull requests, commits, or the content of any issue other than its own report issue.</p>
 
@@ -32,7 +32,7 @@
 
 <h2>What we store</h2>
 
-<p>So the report can show week-over-week change, Apitory keeps a small weekly snapshot for each repository where the app is installed: the run date and the report&rsquo;s aggregate figures (billable minutes and list-rate dollars by outcome, and the per-workflow and per-job figures the report is built from, including workflow and job names). Snapshots contain no source code and no personal data beyond the workflow and job names your own Actions configuration defines.</p>
+<p>So the report can show week-over-week change, Apitory keeps a small weekly snapshot for each repository where the app is installed: the run date and the report&rsquo;s aggregate figures (billable minutes and list-rate dollars by outcome, and the per-workflow and per-job figures the report is built from, including workflow and job names). This includes the reconstructed prior-week snapshots created on the first run. Your cadence and alert-threshold settings are stored in the report issue itself, in your repository — not in a separate Apitory database. Snapshots contain no source code and no personal data beyond the workflow and job names your own Actions configuration defines.</p>
 
 <p>GitHub access tokens used by the app are short-lived installation tokens issued by GitHub for that run; they are not stored afterwards. If you uninstall the app, it stops reading and updating immediately; contact us at the address below if you want your stored snapshots deleted.</p>
 
