@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flaky Tests, Counted: FlakeLedger Tracks Every Fail-Then-Pass Job</title><meta name="description" content="Flaky tests hide behind re-runs. FlakeLedger counts CI jobs that failed and then passed on the same commit — zero setup, no test-result uploads — in one weekly ledger issue per repository."><link rel="icon" type="image/x-icon" href="/favicon.ico?v=2"><link rel="icon" type="image/svg+xml" href="/logo-mark.svg?v=2"><meta property="og:type" content="website"><meta property="og:site_name" content="Apitory"><meta property="og:title" content="Flaky Tests, Counted: FlakeLedger Tracks Every Fail-Then-Pass Job"><meta property="og:description" content="Flaky tests hide behind re-runs. FlakeLedger counts CI jobs that failed and then passed on the same commit — zero setup, no test-result uploads — in one weekly ledger issue per repository."><meta property="og:url" content="https://apitory.com/apps/flakeledger"><meta property="og:image" content="https://apitory.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@apitoryhq"><meta name="twitter:title" content="FlakeLedger by Apitory"><meta name="twitter:description" content="One ledger per repository that counts every failed-then-passed CI job and ranks them by job name."><meta name="twitter:image" content="https://apitory.com/og-image.png"><link rel="stylesheet" href="/style.css?v=29"><link rel="canonical" href="https://apitory.com/apps/flakeledger"></head><body class="inner"><div class="bgfx"></div><header><nav><a class="brand" href="/"><img class="lockup" src="/logo-lockup.svg" alt="Apitory"></a><input class="navtoggle" type="checkbox" id="navtoggle"><label class="burger" for="navtoggle" aria-label="Menu"><i></i><i></i><i></i></label><span class="menu"><a href="/actors">Actors</a> &nbsp;|&nbsp; <a href="/articles">Articles</a> &nbsp;|&nbsp; <a href="/about">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:support@apitory.com">Support</a></span></nav></header><main><div class="article-body"><h1>Flaky tests pass on re-run and vanish. FlakeLedger counts them.</h1>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flaky Tests, Counted: FlakeLedger Tracks Every Fail-Then-Pass Job</title><meta name="description" content="Flaky tests hide behind re-runs. FlakeLedger counts CI jobs that failed and then passed on the same commit — zero setup, no test-result uploads — in one weekly ledger issue per repository."><link rel="icon" type="image/x-icon" href="/favicon.ico?v=2"><link rel="icon" type="image/svg+xml" href="/logo-mark.svg?v=2"><meta property="og:type" content="website"><meta property="og:site_name" content="Apitory"><meta property="og:title" content="Flaky Tests, Counted: FlakeLedger Tracks Every Fail-Then-Pass Job"><meta property="og:description" content="Flaky tests hide behind re-runs. FlakeLedger counts CI jobs that failed and then passed on the same commit — zero setup, no test-result uploads — in one weekly ledger issue per repository."><meta property="og:url" content="https://apitory.com/apps/flakeledger"><meta property="og:image" content="https://apitory.com/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@apitoryhq"><meta name="twitter:title" content="FlakeLedger by Apitory"><meta name="twitter:description" content="One ledger per repository that counts every failed-then-passed CI job and ranks them by job name."><meta name="twitter:image" content="https://apitory.com/og-image.png"><link rel="stylesheet" href="/style.css?v=29"><link rel="canonical" href="https://apitory.com/apps/flakeledger"></head><body class="inner"><div class="bgfx"></div><header><nav><a class="brand" href="/"><img class="lockup" src="/logo-lockup.svg" alt="Apitory"></a><input class="navtoggle" type="checkbox" id="navtoggle"><label class="burger" for="navtoggle" aria-label="Menu"><i></i><i></i><i></i></label><span class="menu"><a href="/actors">Actors</a> &nbsp;|&nbsp; <a href="/articles">Articles</a> &nbsp;|&nbsp; <a href="/about">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:support@apitory.com">Support</a></span></nav></header><main><section class="band"><div class="band-inner"><div class="article-body"><h1>Flaky tests pass on re-run and vanish. FlakeLedger counts them.</h1>
 
 <p><strong>For teams whose CI fails, gets re-run, and passes: one ledger per repository that counts every failed-then-passed job and ranks them by job name — so &ldquo;flaky&rdquo; stops being a feeling.</strong></p>
 
 <p><a href="https://github.com/apps/flakeledger-by-apitory">Install FlakeLedger on GitHub</a></p>
 
-<h2>The re-run nobody writes down</h2>
+<nav class="toc" aria-label="Table of contents"><h2>Contents</h2><ol><li><a href="#the-re-run-nobody-writes-down">The re-run nobody writes down</a></li><li><a href="#see-the-actual-ledger">See the actual ledger</a></li><li><a href="#the-repeat-offenders-get-names">The repeat offenders get names</a></li><li><a href="#counted-three-ways-because-one-way-misses-most-of-it">Counted three ways, because one way misses most of it</a></li><li><a href="#what-you-are-doing-instead-and-what-it-misses">What you are doing instead, and what it misses</a></li><li><a href="#what-flakeledger-does-not-do">What FlakeLedger does not do</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#basic-features-and-what-only-this-app-does">Basic features, and what only this app does</a></li><li><a href="#faq">FAQ</a></li><li><a href="#support">Support</a></li><li><a href="#get-flakeledger">Get FlakeLedger</a></li><li><a href="#more-ledgers-from-apitory">More ledgers from Apitory</a></li></ol></nav></div></section><section class="band alt"><div class="band-inner"><h2 id="the-re-run-nobody-writes-down">The re-run nobody writes down</h2>
 
 <p>Every team knows the move. A job goes red, someone clicks re-run, it goes green, and the pull request merges. Nobody writes it down, because the story ends well. What also ends is any chance of answering the obvious question a month later: which jobs keep doing this, and how often?</p>
 
 <p>The failure scrolls away. The count stays at zero. The flake stays a rumor.</p>
 
-<h2>See the actual ledger</h2>
+</div></section><section class="band"><div class="band-inner"><h2 id="see-the-actual-ledger">See the actual ledger</h2>
 
 <p>This is not a mock-up. On December 8, 2026, FlakeLedger scanned the last 30 days of CI in three of the most actively maintained open-source projects on GitHub — microsoft/vscode, getsentry/sentry, and facebook/react — and counted the jobs that failed on a commit and then passed on a re-run of the same commit:</p>
 
@@ -24,7 +24,7 @@
 
 <p>Each event in the ledger carries the job name, the repository, the commit, the failed-then-passed times, and a link to the run, so any line can be checked against the source.</p>
 
-<h2>The repeat offenders get names</h2>
+</div></section><section class="band alt"><div class="band-inner"><h2 id="the-repeat-offenders-get-names">The repeat offenders get names</h2>
 
 <p>A ledger is only useful if it ranks. In facebook/react, the top of the list was not close:</p>
 
@@ -36,13 +36,13 @@
 
 <p>Three job names account for 70 of react&rsquo;s 97 events. Whatever a team decides to do about a list like that — fix the jobs, quarantine them, or accept them knowingly — it starts from names and counts, not from whoever remembers the last red build.</p>
 
-<h2>Counted three ways, because one way misses most of it</h2>
+</div></section><section class="band"><div class="band-inner"><h2 id="counted-three-ways-because-one-way-misses-most-of-it">Counted three ways, because one way misses most of it</h2>
 
 <p>The obvious place to look for a re-run flake is the re-run itself: compare a run&rsquo;s earlier attempts with its latest. FlakeLedger does that — and on the December 8 scan, that route plus duplicate runs of the same commit found <strong>9 events</strong>. The problem is that GitHub often returns nothing at all for a re-run&rsquo;s earlier attempts, so most flakes leave no trace there.</p>
 
 <p>So FlakeLedger also reads the commit&rsquo;s check runs — every recorded failure and success for that commit, not just the latest of each. Adding that route brought the total to <strong>105 events</strong>: 96 that the first two routes could not see. The ledger prints which route found each job&rsquo;s events, so the counting itself can be audited.</p>
 
-<h2>What you are doing instead, and what it misses</h2>
+</div></section><section class="band alt"><div class="band-inner"><h2 id="what-you-are-doing-instead-and-what-it-misses">What you are doing instead, and what it misses</h2>
 
 <ul>
 <li><strong>Re-running and moving on.</strong> Free, and sometimes the right call in the moment — but it deletes the evidence. Nothing accumulates, so the same job can flake every week without ever becoming a fact.</li>
@@ -50,7 +50,7 @@
 <li><strong>A test-analytics platform.</strong> The dedicated tools are built on uploaded test results: another integration in your pipeline and your data in another service. FlakeLedger works only from the run and check data GitHub already has — there is nothing new to wire into CI.</li>
 </ul>
 
-<h2>What FlakeLedger does not do</h2>
+</div></section><section class="band"><div class="band-inner"><h2 id="what-flakeledger-does-not-do">What FlakeLedger does not do</h2>
 
 <p>FlakeLedger never re-runs, cancels, or edits a workflow, and it never comments on, edits, or approves a pull request. The only thing it writes is the ledger issue. It requests read access to Actions, Checks, and repository metadata, plus write access to Issues for that one purpose.</p>
 
@@ -63,13 +63,13 @@
 <li>Check runs are examined for commits that had a re-run or a failed run in the window; a flake on a commit with neither is out of scope by design.</li>
 </ul>
 
-<h2>Pricing</h2>
+</div></section><section class="band alt"><div class="band-inner"><h2 id="pricing">Pricing</h2>
 
 <p><strong>Free.</strong> FlakeLedger currently costs $0, and the real alternative it replaces is the re-run-and-forget routine above.</p>
 
 <p>A paid plan is planned at <strong>$49 per organization per month</strong>, or <strong>$490 per organization per year</strong>. Those prices are <strong>not in effect today</strong> and will be announced on this page before any paid plan begins.</p>
 
-<h2>Basic features, and what only this app does</h2><p><b>Basics, covered:</b> flaky-job detection · per-job counts and ranking · weekly ledger issue · zero setup to start.</p><p><b>Only here:</b> check-runs detection with no uploads: FlakeLedger reads the CI history GitHub already has, so the first ledger needs no pipeline changes at all.</p><p>Cadence choice (weekly, daily, or named weekdays, set inside the ledger issue) is part of the planned paid-launch update for FlakeLedger — the current ledger is weekly.</p><h2>FAQ</h2>
+</div></section><section class="band"><div class="band-inner"><h2 id="basic-features-and-what-only-this-app-does">Basic features, and what only this app does</h2><p><b>Basics, covered:</b> flaky-job detection · per-job counts and ranking · weekly ledger issue · zero setup to start.</p><p><b>Only here:</b> check-runs detection with no uploads: FlakeLedger reads the CI history GitHub already has, so the first ledger needs no pipeline changes at all.</p><p>Cadence choice (weekly, daily, or named weekdays, set inside the ledger issue) is part of the planned paid-launch update for FlakeLedger — the current ledger is weekly.</p></div></section><section class="band alt"><div class="band-inner"><h2 id="faq">FAQ</h2>
 
 <h3>What exactly counts as a flaky event?</h3>
 
@@ -91,14 +91,14 @@
 
 <p>FlakeLedger reads workflow runs, jobs, and check runs through GitHub&rsquo;s API. CI that reports only legacy commit statuses (the older Status API) is not visible to it.</p>
 
-<h2>Support</h2>
+</div></section><section class="band"><div class="band-inner"><h2 id="support">Support</h2>
 
 <p>Questions about FlakeLedger? Contact <strong>support@apitory.com</strong>.</p>
 
-<h2>Get FlakeLedger</h2>
+</div></section><section class="band alt"><div class="band-inner"><h2 id="get-flakeledger">Get FlakeLedger</h2>
 
 <p><a href="https://github.com/apps/flakeledger-by-apitory">Install FlakeLedger by Apitory on GitHub</a></p>
 
 <p>Read-only about your CI, and it writes one issue — so the next time a job &ldquo;passes on re-run&rdquo;, it lands in a ledger instead of disappearing.</p>
 
-</div><h2>More ledgers from Apitory</h2><p><a href="/apps/depdigest">DepDigest — Dependabot PR overload, sorted</a> · <a href="/apps/followthrough">FollowThrough — unanswered questions, listed</a> · <a href="/apps/minuteleak">Minute Leak — GitHub Actions cost, priced</a> · <a href="/apps/reviewbacklog">Review Backlog — pull requests waiting for review</a> · <a href="/apps/agentjanitor">Agent Janitor — bot activity ledger</a> · <a href="/apps/runbookledger">RunbookLedger — stale runbooks audit</a> · <a href="/apps/forkradar">ForkRadar — forks behind upstream</a> · <a href="https://github.com/marketplace/actions/pathguard-by-apitory">PathGuard — free agent guardrails gate</a></p></main><footer><a href="/" aria-label="Apitory — back to top page"><img class="fmark" src="/logo-mark.svg?v=2" alt=""></a><div>Support: <a href="mailto:support@apitory.com">support@apitory.com</a><br>Apitory — Apify Actors &amp; data scrapers. Clean data, pay per use.<br><a href="https://apify.com/apitory">apify.com/apitory</a></div><div class="fmenu"><a href="/categories/sns">SNS</a> &nbsp;·&nbsp; <a href="/categories/google-maps">Google Maps</a> &nbsp;·&nbsp; <a href="/categories/jobs">Jobs</a> &nbsp;·&nbsp; <a href="/categories/companies-house">Companies House</a> &nbsp;|&nbsp; <a href="/articles">Articles</a> &nbsp;|&nbsp; <a href="/about">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:support@apitory.com">Support</a></div></footer></body></html>
+</div></div></section><section class="band"><div class="band-inner"><h2 id="more-ledgers-from-apitory">More ledgers from Apitory</h2><p><a href="/apps/depdigest">DepDigest — Dependabot PR overload, sorted</a> · <a href="/apps/followthrough">FollowThrough — unanswered questions, listed</a> · <a href="/apps/minuteleak">Minute Leak — GitHub Actions cost, priced</a> · <a href="/apps/reviewbacklog">Review Backlog — pull requests waiting for review</a> · <a href="/apps/agentjanitor">Agent Janitor — bot activity ledger</a> · <a href="/apps/runbookledger">RunbookLedger — stale runbooks audit</a> · <a href="/apps/forkradar">ForkRadar — forks behind upstream</a> · <a href="https://github.com/marketplace/actions/pathguard-by-apitory">PathGuard — free agent guardrails gate</a></p></div></section></main><footer><a href="/" aria-label="Apitory — back to top page"><img class="fmark" src="/logo-mark.svg?v=2" alt=""></a><div>Support: <a href="mailto:support@apitory.com">support@apitory.com</a><br>Apitory — Apify Actors &amp; data scrapers. Clean data, pay per use.<br><a href="https://apify.com/apitory">apify.com/apitory</a></div><div class="fmenu"><a href="/categories/sns">SNS</a> &nbsp;·&nbsp; <a href="/categories/google-maps">Google Maps</a> &nbsp;·&nbsp; <a href="/categories/jobs">Jobs</a> &nbsp;·&nbsp; <a href="/categories/companies-house">Companies House</a> &nbsp;|&nbsp; <a href="/articles">Articles</a> &nbsp;|&nbsp; <a href="/about">About</a> &nbsp;|&nbsp; <a href="https://apify.com/apitory">Apify Store</a> &nbsp;|&nbsp; <a href="mailto:support@apitory.com">Support</a></div></footer></body></html>
