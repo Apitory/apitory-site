@@ -253,3 +253,4 @@ body{overflow-x:clip}
 /* TOP section margins aligned to Billing & legal container (2026-12-11) */
 body.home main>section>.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
 body.home .sec-head{margin-left:0;margin-right:auto;text-align:left}
+#apps .scat h3{display:flex;align-items:center;gap:9px}.git-ico{width:20px;height:20px;color:#8a8d93;flex:none}
