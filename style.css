@@ -240,3 +240,12 @@ body{overflow-x:clip}
 @media(max-width:640px){.toc ol{columns:1}.band-inner{padding:0 18px}}
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:24px 0;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .table-scroll table{min-width:640px;margin:0}
+
+/* ---------- comparison table columns (2026-12-11) ---------- */
+.table-scroll table.cmp-table{min-width:860px}
+.cmp-table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:16px}
+.cmp-table th,.cmp-table td{overflow-wrap:normal;word-break:normal;hyphens:none}
+.cmp-table th{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:bottom;background:var(--surface-2);white-space:nowrap;font-size:15px;letter-spacing:-.01em}
+.cmp-table th:nth-child(1){width:28%}
+.cmp-table th:nth-child(2),.cmp-table th:nth-child(3),.cmp-table th:nth-child(4){width:24%}
+.cmp-table th:nth-child(3),.cmp-table th:nth-child(4){font-size:13.5px;color:var(--ink-2)}
