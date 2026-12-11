@@ -253,6 +253,8 @@ body{overflow-x:clip}
 /* TOP section margins aligned to Billing & legal container (2026-12-11) */
 body.home main>section>.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
 body.home .sec-head{margin-left:0;margin-right:auto;text-align:left}
+/* TOP section top padding unified to Billing & legal 96px (Nao, 2026-12-11) */
+body.home main>section{padding-top:96px}
 #apps .scat h3{display:flex;align-items:center;gap:9px}.git-ico{width:20px;height:20px;color:#8a8d93;flex:none}
 /* ---------- back-to-top link above footer (Nao, 2026-12-11) ---------- */
 .to-top{max-width:1200px;margin:36px auto -20px;padding:0 24px;text-align:right}
