@@ -224,11 +224,15 @@ footer a:hover{color:var(--ink)}
 .fsoc a:hover{color:var(--ink)}
 .fsoc svg{width:20px;height:20px;fill:currentColor}
 @media (max-width:640px){body{font-size:17px}body.inner main{padding:0 18px 24px}.fsoc{margin-left:0}}
-
 /* ---------- product-page bands / TOC / table scroll (2026-12-11) ---------- */
 body{overflow-x:clip}
 .band{width:100vw;margin-left:calc(50% - 50vw);padding:14px 0 44px}
 .band.alt{background:var(--surface-2)}.band-alt{background:var(--surface-2)}
+/* TOP section margins aligned to Billing & legal container (2026-12-11) */
+body.home main>section>.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+body.home .sec-head{margin-left:0;margin-right:auto;text-align:left}
+/* TOP section top padding unified to Billing & legal 96px (Nao, 2026-12-11) */
+body.home main>section{padding-top:96px}#apps .scat,#apps .app{background:#ffffff}
 .band-inner{max-width:1200px;margin:0 auto;padding:0 24px}
 .band h2{scroll-margin-top:96px}
 .toc{max-width:820px;margin:34px auto 6px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 28px}
@@ -240,7 +244,6 @@ body{overflow-x:clip}
 @media(max-width:640px){.toc ol{columns:1}.band-inner{padding:0 18px}}
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:24px 0;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .table-scroll table{min-width:640px;margin:0}
-
 /* ---------- comparison table columns (2026-12-11) ---------- */
 .table-scroll table.cmp-table{min-width:860px}
 .cmp-table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:16px}
@@ -249,19 +252,10 @@ body{overflow-x:clip}
 .cmp-table th:nth-child(1){width:28%}
 .cmp-table th:nth-child(2),.cmp-table th:nth-child(3),.cmp-table th:nth-child(4){width:24%}
 .cmp-table th:nth-child(3),.cmp-table th:nth-child(4){font-size:13.5px;color:var(--ink-2)}
-#apps .scat,#apps .app{background:#ffffff}
-/* TOP section margins aligned to Billing & legal container (2026-12-11) */
-body.home main>section>.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
-body.home .sec-head{margin-left:0;margin-right:auto;text-align:left}
-/* TOP section top padding unified to Billing & legal 96px (Nao, 2026-12-11) */
-body.home main>section{padding-top:96px}
 #apps .scat h3{display:flex;align-items:center;gap:9px}.git-ico{width:20px;height:20px;color:#8a8d93;flex:none}
 /* ---------- back-to-top link above footer (Nao, 2026-12-11) ---------- */
 .to-top{max-width:1200px;margin:36px auto -20px;padding:0 24px;text-align:right}
 .to-top a{color:var(--ink-2);text-decoration:none;font-size:15px;font-weight:600}
 .to-top a:hover{color:var(--ink);text-decoration:none}
 @media(max-width:640px){.to-top{padding:0 18px}}
-/* privacy link above footer (2026-12-11) */
-.privacy-link{max-width:1200px;margin:36px auto -8px;padding:0 24px;text-align:right}
-.privacy-link a{color:var(--ink-2);font-size:15px}
-@media(max-width:640px){.privacy-link{padding:0 18px}}
+.privacy-link{max-width:1200px;margin:36px auto -8px;padding:0 24px;text-align:right}.privacy-link a{color:var(--ink-2);font-size:15px}@media(max-width:640px){.privacy-link{padding:0 18px}}
