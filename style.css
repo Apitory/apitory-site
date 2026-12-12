@@ -139,8 +139,8 @@ section.tight{padding:72px 0}
 @media (max-width:860px){.billing-row{grid-template-columns:1fr}}
 .billing-title h2{margin:0 0 12px}
 .billing-title p{margin:0;color:var(--ink-2);font-size:17px}
-.billing-stripe{background:#e3e3e0;border-radius:var(--radius);padding:24px}
-.stripe-logo{width:67px;height:28px;max-width:67px;max-height:28px;display:block;margin-bottom:12px}
+.billing-stripe{background:none;border-radius:0;padding:6px 2px}
+.stripe-logo{width:67px;height:28px;max-width:67px;max-height:28px;display:block;margin:2px 0 12px}
 .ship-band{border-top:1px solid var(--line)}
 .ship-list{list-style:none;margin:0;padding:0}
 .ship-list li{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;padding:20px 4px;border-bottom:1px solid var(--line);font-size:17.5px}
