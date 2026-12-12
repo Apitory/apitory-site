@@ -278,3 +278,20 @@ body.home main>section{padding-top:96px}#apps .scat,#apps .app{background:#fffff
 .shot-dot[aria-current="true"]{background:var(--ink);border-color:var(--ink)}
 .shot-hint{text-align:center;font-size:13.5px;color:var(--ink-3);margin:10px 0 0}
 @media(max-width:700px){.shot-prev{left:6px}.shot-next{right:6px}.shot-prev,.shot-next{width:42px;height:42px}.shot-slide .lb-open img{height:min(72vw,540px)}}
+
+/* ---------- family color C2 (2026-12-12) ---------- */
+.fam-deps{--fam:#5588dc}.fam-ci{--fam:#d4962c}.fam-review{--fam:#af9bea}
+.fam-agents{--fam:#44bdae}.fam-hygiene{--fam:#e284b5}
+.fam-label{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--fam) 66%,#000);background:color-mix(in srgb,var(--fam) 14%,#fff);border:1px solid color-mix(in srgb,var(--fam) 45%,#fff);border-radius:999px;padding:4px 12px;margin:0 0 14px}
+#apps .scat[class*="fam-"]{border-left:5px solid var(--fam)}
+#apps .scat .fam-label{margin-bottom:12px}
+#apps .scat .git-ico{color:var(--fam)}
+#apps .app[class*="fam-"]{border-left:5px solid var(--fam)}
+.hero .btn{background:var(--fam);color:var(--ink)}
+.hero .btn:hover{background:color-mix(in srgb,var(--fam) 82%,#000);color:#fff}
+.fam-price{border-left:4px solid var(--fam);background:color-mix(in srgb,var(--fam) 10%,#fff);border-radius:0 12px 12px 0;padding:12px 18px;max-width:840px}
+body[class*="fam-"] .pricing .btn,#apps .app[class*="fam-"] .pricing .btn{background:var(--fam);color:var(--ink)}
+body[class*="fam-"] .pricing .btn:hover,#apps .app[class*="fam-"] .pricing .btn:hover{background:color-mix(in srgb,var(--fam) 82%,#000);color:#fff}
+.shot-dot{width:28px;height:6px;border-radius:3px;border:none;background:var(--line-strong)}
+.shot-dot[aria-current="true"]{background:var(--fam);border-color:var(--fam)}
+.shot-prev:hover,.shot-next:hover{border-color:var(--fam);color:color-mix(in srgb,var(--fam) 66%,#000)}
