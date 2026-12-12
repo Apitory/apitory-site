@@ -217,7 +217,7 @@ body.lb-lock{overflow:hidden}
 footer{border-top:1px solid var(--line);margin-top:56px;padding:44px max(24px,calc((100% - 1152px)/2)) 54px;color:var(--ink-2);font-size:15px;display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
 footer a{color:var(--ink-2)}
 footer a:hover{color:var(--ink)}
-.fmark{height:44px;width:44px;flex:none}
+.fmark{height:44px;width:44px;flex:none}footer>a:first-child{align-self:center;display:flex;line-height:0}
 .fmenu{flex-basis:100%;margin-top:14px;font-size:14px}
 .fsoc{display:inline-flex;gap:14px;margin-left:auto;align-items:center}
 .fsoc a{color:var(--ink-3);display:inline-flex}
