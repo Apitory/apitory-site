@@ -259,3 +259,22 @@ body.home main>section{padding-top:96px}#apps .scat,#apps .app{background:#fffff
 .to-top a:hover{color:var(--ink);text-decoration:none}
 @media(max-width:640px){.to-top{padding:0 18px}}
 .privacy-link{max-width:1200px;margin:36px auto -8px;padding:0 24px;text-align:right}.privacy-link a{color:var(--ink-2);font-size:15px}@media(max-width:640px){.privacy-link{padding:0 18px}}
+
+/* ---------- screenshot carousel (2026-12-12) ---------- */
+.shot-carousel{position:relative;max-width:960px;margin:30px auto 6px}
+.shot-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:16px}
+.shot-track::-webkit-scrollbar{display:none}
+.shot-slide{flex:0 0 100%;scroll-snap-align:center;margin:0;padding:0 2px}
+.shot-slide .lb-open{display:block;width:100%;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);cursor:zoom-in}
+.shot-slide .lb-open:hover{border-color:var(--line-strong)}
+.shot-slide .lb-open img{display:block;width:100%;height:min(56vw,540px);object-fit:contain;object-position:top center;background:#fff}
+.shot-slide figcaption{font-size:15.5px;line-height:1.55;color:var(--ink-2);margin:14px auto 0;max-width:760px;text-align:center;min-height:48px}
+.shot-slide figcaption b{color:var(--ink)}
+.shot-prev,.shot-next{position:absolute;top:min(28vw,270px);transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(255,255,255,.94);color:var(--ink);font-size:30px;line-height:1;cursor:pointer;z-index:2;box-shadow:var(--shadow)}
+.shot-prev{left:-14px}.shot-next{right:-14px}
+.shot-prev:hover,.shot-next:hover{border-color:var(--ink)}
+.shot-dots{display:flex;gap:9px;justify-content:center;margin-top:16px}
+.shot-dot{width:11px;height:11px;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface);padding:0;cursor:pointer}
+.shot-dot[aria-current="true"]{background:var(--ink);border-color:var(--ink)}
+.shot-hint{text-align:center;font-size:13.5px;color:var(--ink-3);margin:10px 0 0}
+@media(max-width:700px){.shot-prev{left:6px}.shot-next{right:6px}.shot-prev,.shot-next{width:42px;height:42px}.shot-slide .lb-open img{height:min(72vw,540px)}}
