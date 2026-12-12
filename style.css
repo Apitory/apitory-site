@@ -140,7 +140,7 @@ section.tight{padding:72px 0}
 .billing-title h2{margin:0 0 12px}
 .billing-title p{margin:0;color:var(--ink-2);font-size:17px}
 .billing-stripe{background:#e3e3e0;border-radius:var(--radius);padding:24px}
-.stripe-logo{width:28px;height:28px;max-width:28px;max-height:28px;display:block;margin-bottom:12px}
+.stripe-logo{width:67px;height:28px;max-width:67px;max-height:28px;display:block;margin-bottom:12px}
 .ship-band{border-top:1px solid var(--line)}
 .ship-list{list-style:none;margin:0;padding:0}
 .ship-list li{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;padding:20px 4px;border-bottom:1px solid var(--line);font-size:17.5px}
