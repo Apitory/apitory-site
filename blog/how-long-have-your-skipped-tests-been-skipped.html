@@ -15,7 +15,7 @@ apache/kafka                41,482                  0                  0</pre>
 <h3 id="what-we-would-check-in-your-repository">What we would check in your repository</h3>
 <p>Start with the reports you already have. If your CI uploads JUnit XML as an artifact, the skipped tests and their reasons are in there today. Pull two runs a month apart and intersect the skip lists. Whatever appears in both has been waiting at least that long, and the intersection is usually the part nobody remembers writing.</p>
 <p>The manual version works once. Doing it every week, across every repository, is the chore that stops happening, which is how a pile reaches 76 out of 78. That weekly re-listing is what <a href="/apps/skipledger">SkipLedger</a> does: it reads the JUnit artifacts your CI already uploads, keeps one standing issue per repository with every skipped test, its kind, its reason and how long it has been skipped, and updates that issue on a cadence you choose, weekly by default. xfail entries stay separate from plain skips. There is no upload step to wire into your workflows and no test data sent to another service, which is the setup the upload-based test analytics tools ask for at the same $49 a month. The ledger lives in the repository, where the people who can un-skip a test already work.</p>
-<pre>SkipLedger pricing
+<pre>SkipLedger pricing — Founding, locked while you stay
 First report                     free
 One app                          $49/mo per organization
 Any 3 apps                       $99/mo per organization
