@@ -10,7 +10,7 @@
 <p>The second half of manual triage is opening each pull request just to see whether CI passed. Read the status first and print it next to the entry: in the same run, the 41 statuses were 6 passing, 30 failing, 1 running and 4 with no CI. One caution, stated plainly: failing does not by itself mean an update is broken — it means a check had failed at that moment, and that check may not be a required one. The status is a signal, not a verdict.</p>
 <h3 id="doing-it-by-hand-and-the-shortcut">Doing it by hand, and the shortcut</h3>
 <p>You can run this sort manually every week. It is free, and it works — it is also a round of every repository you own, repeated forever, by whoever remembers. That routine is exactly what <a href="/apps/depdigest">DepDigest</a> automates: it collects the open Dependabot and Renovate pull requests in a repository and keeps one standing issue sorted into the same three piles, CI status attached, updated weekly. It never merges, closes, or approves anything. It just makes sure the 94-day-old update is the first thing you see, not the last repository you check.</p>
-<pre>DepDigest pricing
+<pre>DepDigest pricing — Founding, locked while you stay
 First report                     free
 One app                          $49/mo per organization
 Any 3 apps                       $99/mo per organization
