@@ -12,7 +12,7 @@
 <p>Not every fail-then-pass is a flaky test. In one of the three repositories, 70 of the 97 events clustered in just three jobs — a pattern that looks periodic or structural rather than randomly flaky. Counting these events is the starting point for a flake investigation, not the verdict. Any tool (including ours) that shows you a single &quot;flake count&quot; without the underlying events is hiding that distinction.</p>
 <h3 id="what-to-do-instead">What to do instead</h3>
 <p>Look where the evidence survives: same check, same commit, fail then pass. That is the signal rerun history throws away. It is also exactly the method <a href="https://github.com/apps/flakeledger-by-apitory">FlakeLedger</a> uses — it reads a repository&#x27;s check runs and keeps a running ledger of flake events as a GitHub issue, so the count comes with the receipts.</p>
-<pre>FlakeLedger pricing
+<pre>FlakeLedger pricing — Founding, locked while you stay
 First report                     free
 One app                          $49/mo per organization
 Any 3 apps                       $99/mo per organization
