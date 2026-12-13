@@ -15,7 +15,7 @@ Total                168,349     148,041   16,723       3,585    2,564</pre>
 <h3 id="reading-your-own-bill-this-way">Reading your own bill this way</h3>
 <p>You can do a rough version by hand: pull the last month of runs, group by conclusion, and multiply job durations by the runner rates. The grouping is the part the usage page will not do for you, and it is also the part that tells you where to act. If cancelled minutes concentrate in a few long jobs, look at concurrency settings and at which pushes trigger the full matrix. If re-runs concentrate in one workflow, that workflow is probably flaky, and the re-run minutes are the price of the flake.</p>
 <p>That weekly split is what <a href="/apps/minuteleak">Minute Leak</a> keeps for you. It reads your Actions data, prices every job at list rates, and maintains one standing issue per repository with minutes and dollars by outcome, clear waste kept apart from failed runs, updated on a cadence you choose. It never edits a workflow. Compared with checking the usage dashboard yourself, the saving is the recomputation and the remembering: the same issue next week shows whether cancelled minutes actually fell after your change, or did not.</p>
-<pre>Minute Leak pricing
+<pre>Minute Leak pricing — Founding, locked while you stay
 First report                     free
 One app                          $49/mo per organization
 Any 3 apps                       $99/mo per organization
