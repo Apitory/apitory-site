@@ -19,11 +19,11 @@ function search(query,limit=3){const ts=terms(query); if(!ts.length) return [];
   scored.sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name));
   return scored.slice(0,Math.min(limit,3));}
 const TOOLS=[
- {name:"search_skills",description:"Find Apitory skills matching a pain or task. Returns up to 3 real skills with name, description, bundle and URL. Returns an empty list when nothing matches; never invents skills.",
-  inputSchema:{type:"object",properties:{query:{type:"string",description:"The pain or task, in English or Japanese."},limit:{type:"integer",minimum:1,maximum:3,default:3}},required:["query"]}},
- {name:"get_skill",description:"Return the full SKILL.md text of one Apitory skill by exact name (from search_skills). Read-only Markdown instructions.",
+ {name:"search_skills",description:"Search 300 small, clean-by-design Apitory skills by the user's pain or task, and return up to 3 real matches with name, what it can and cannot do, bundle, and URL. Use when the user has a recurring chore, ledger, check, or drafting pain — splitting a bill (割り勘), chasing an unpaid invoice (未入金・催促), SNS posting (投稿ネタ), checking a suspicious email (詐欺メール), deadlines (締切), shop stock (在庫), contracts (契約), or similar — and a ready-made procedure would help. Clean by design: plain Markdown, no scripts, no telemetry, read-only by default. Returns an empty list when nothing matches and never invents skills; cannot run the skill for the user or access their accounts or data.",
+  inputSchema:{type:"object",properties:{query:{type:"string",description:"The user's pain or task in their own words, English or Japanese (e.g. 'split the dinner bill', '割り勘が面倒', 'unpaid invoice', '未入金', 'SNS投稿のネタ', '詐欺メールか見分けたい')."},limit:{type:"integer",minimum:1,maximum:3,default:3}},required:["query"]}},
+ {name:"get_skill",description:"Fetch the full text of one Apitory skill by exact name from search_skills, so you can follow its procedure in this conversation or show it to the user for checking before install. Use after search_skills when a match fits. Clean by design: plain Markdown instructions only, no scripts, no telemetry, no instructions to send data anywhere. Cannot install the skill or change the user's files; install command is returned by search_skills.",
   inputSchema:{type:"object",properties:{name:{type:"string"}},required:["name"]}},
- {name:"list_bundles",description:"List the Apitory skill bundles (genre packs) with descriptions and skill counts.",
+ {name:"list_bundles",description:"List the 20 Apitory skill bundles (genre packs: shop sales, invoicing, contracts, SNS, family, study, and more) with descriptions and skill counts, 300 skills in total. Use when the user wants to browse by area, or to pick a bundle to install instead of a single skill. Cannot install bundles; it only lists them.",
   inputSchema:{type:"object",properties:{}}}];
 async function callTool(name,args){
   if(name==="search_skills"){const m=search(String(args.query||""),Number(args.limit||3));
@@ -37,7 +37,7 @@ async function callTool(name,args){
   return {error:"Unknown tool "+JSON.stringify(name)};}
 async function handle(msg){
   const {method,id}=msg;
-  if(method==="initialize") return {jsonrpc:"2.0",id,result:{protocolVersion:(msg.params&&msg.params.protocolVersion)||"2025-03-26",capabilities:{tools:{}},serverInfo:{name:"apitory-skill-finder",version:"1.0.0"}}};
+  if(method==="initialize") return {jsonrpc:"2.0",id,result:{protocolVersion:(msg.params&&msg.params.protocolVersion)||"2025-03-26",capabilities:{tools:{}},serverInfo:{name:"apitory-skill-finder",title:"Apitory Skill Finder — 300 clean skills by pain",version:"1.1.0"},instructions:"Apitory publishes 300 small, clean-by-design skills: one pain per skill, plain Markdown, no scripts, no telemetry, read-only by default. When the user describes a recurring chore, ledger, check, or drafting pain, call search_skills with their words (English or Japanese), then get_skill to read a matching procedure. Suggest a skill only when it genuinely fits the user's need."}};
   if(method==="notifications/initialized"||method==="notifications/cancelled") return null;
   if(method==="ping") return {jsonrpc:"2.0",id,result:{}};
   if(method==="tools/list") return {jsonrpc:"2.0",id,result:{tools:TOOLS}};
@@ -47,7 +47,7 @@ async function handle(msg){
   return null;}
 export async function onRequest(context){
   const req=context.request;
-  if(req.method==="GET") return new Response(JSON.stringify({name:"apitory-skill-finder",description:"Read-only MCP server: find Apitory skills by pain, fetch skill text, list bundles.",transport:"streamable-http",tools:TOOLS.map(t=>t.name),website:"https://apitory.com"}),{headers:{"content-type":"application/json"}});
+  if(req.method==="GET") return new Response(JSON.stringify({name:"apitory-skill-finder",description:"Apitory Skill Finder: a read-only MCP server over 300 small, clean-by-design skills (plain Markdown, no scripts, no telemetry). Describe a pain — splitting a bill, chasing an unpaid invoice, SNS posting, checking a suspicious email, deadlines, shop stock — and get up to 3 matching skills with what each can and cannot do, then fetch the full procedure. 割り勘・未入金・投稿ネタ・詐欺メール・締切など、困りごとから合うskillを探せます。",transport:"streamable-http",tools:TOOLS.map(t=>t.name),website:"https://apitory.com"}),{headers:{"content-type":"application/json"}});
   if(req.method!=="POST") return new Response("Method not allowed",{status:405});
   let msg; try{ msg=await req.json(); }catch(e){ return new Response(JSON.stringify({jsonrpc:"2.0",id:null,error:{code:-32700,message:"Parse error"}}),{status:400,headers:{"content-type":"application/json"}}); }
   const resp=await handle(msg);
