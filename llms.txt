@@ -4,6 +4,7 @@
 
 ## Blog
 
+- [How far do your repos' settings drift?](https://apitory.com/blog/how-far-do-your-repos-settings-drift-from-the-org-standard): Measured December 13, 2026: six public orgs, 557 repos, median standardization 80 to 90, and 57 repos (10%) outliers vs their own org consensus. (published 2026-12-23, by Apitory)
 - [Which imports cross package boundaries undeclared?](https://apitory.com/blog/which-imports-cross-package-boundaries-undeclared): Measured on December 13, 2026 across five public monorepos, Vue had 13 headline boundary patterns, React 627 by design, and Jest and Vite one each. (published 2026-12-22, by Apitory)
 - [How much of your issue thread is bots talking?](https://apitory.com/blog/how-much-of-your-issue-thread-is-bots-talking): On December 11, 2026, we sampled the latest 500 issue comments in five large repositories. Bots wrote 21.6% to 77.6% of them, many in threads with no human. (published 2026-12-21, by Apitory)
 - [Which packages change together undeclared?](https://apitory.com/blog/which-packages-change-together-without-declaring-it): In four measured monorepos, half or more of the strongly co-changing package pairs in two had no declared dependency between them. (published 2026-12-20, by Apitory)
