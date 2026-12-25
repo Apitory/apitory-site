@@ -4,6 +4,7 @@
 
 ## Blog
 
+- [Which scheduled workflows died silently?](https://apitory.com/blog/which-scheduled-workflows-died-silently): Measured December 13, 2026: 46 scheduled workflows in eight public repos, 31 healthy, one failing streak, and 13 unseen in the run window. (published 2026-12-25, by Apitory)
 - [Which of your runtime pins expire this year?](https://apitory.com/blog/which-of-your-runtime-pins-expire-this-year): Measured December 11, 2026: 12 public repos, 68 production runtime pins, 20 already past end of life and 11 more expiring within 180 days. (published 2026-12-24, by Apitory)
 - [How far do your repos' settings drift?](https://apitory.com/blog/how-far-do-your-repos-settings-drift-from-the-org-standard): Measured December 13, 2026: six public orgs, 557 repos, median standardization 80 to 90, and 57 repos (10%) outliers vs their own org consensus. (published 2026-12-23, by Apitory)
 - [Answering a 200-question security questionnaire](https://apitory.com/blog/how-to-answer-a-200-question-security-questionnaire): Answer from a ledger of approved answers with evidence, owners, and review dates. Practitioner accounts and a free 20-question starter template. (published 2026-12-23, by Apitory)
