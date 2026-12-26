@@ -4,6 +4,7 @@
 
 ## Blog
 
+- [Are your feature flags only referenced by tests?](https://apitory.com/blog/how-many-feature-flags-only-referenced-by-tests): Measured December 13, 2026: 45 feature flags detected across five public repos, and 33 of them were referenced only by tests. (published 2026-12-26, by Apitory)
 - [Which scheduled workflows died silently?](https://apitory.com/blog/which-scheduled-workflows-died-silently): Measured December 13, 2026: 46 scheduled workflows in eight public repos, 31 healthy, one failing streak, and 13 unseen in the run window. (published 2026-12-25, by Apitory)
 - [Which of your runtime pins expire this year?](https://apitory.com/blog/which-of-your-runtime-pins-expire-this-year): Measured December 11, 2026: 12 public repos, 68 production runtime pins, 20 already past end of life and 11 more expiring within 180 days. (published 2026-12-24, by Apitory)
 - [How far do your repos' settings drift?](https://apitory.com/blog/how-far-do-your-repos-settings-drift-from-the-org-standard): Measured December 13, 2026: six public orgs, 557 repos, median standardization 80 to 90, and 57 repos (10%) outliers vs their own org consensus. (published 2026-12-23, by Apitory)
