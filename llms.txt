@@ -1,18 +1,34 @@
 # Apitory
 
-> Apitory publishes 300 small, clean-by-design skills for AI assistants: one pain per skill, plain Markdown, no scripts, no telemetry, read-only by default. Tools for improving your work together with your AI.
+> GitHub Apps that keep one standing ledger per pile inside your repository, plus measured field notes from real repositories.
 
-## MCP server (for AI assistants)
+## Blog
 
-- [Apitory Skill Finder](https://apitory.com/mcp): read-only MCP server (Streamable HTTP, no auth). Describe a pain — splitting a bill, chasing an unpaid invoice, SNS posting, checking a suspicious email, deadlines, shop stock — and `search_skills` returns up to 3 matching skills with what each can and cannot do; `get_skill` returns the full procedure; `list_bundles` lists 20 genre bundles. 割り勘・未入金・投稿ネタ・詐欺メール・締切など、困りごとから合うskillを探せます。
-
-## Skills
-
-- [300 clean skills](https://github.com/Apitory/agent-skills): install one with `npx skills add Apitory/agent-skills --skill <name>`, or a genre bundle via the Claude marketplace `apitory`.
-- [9 connected skills](https://github.com/Apitory/agent-skills-connected): official-API account-improvement ledgers (Maps, YouTube, Instagram, X, TikTok Shop, Amazon store, Pinterest, Bluesky, Threads).
+- [Your docs are orphaned, not broken](https://apitory.com/blog/your-docs-are-orphaned-not-broken): Measured December 13, 2026: 314 docs across six large repositories, 3 broken references, 54 stale docs, and 54 orphaned docs. (published 2026-12-27, by Apitory)
+- [Are your feature flags only referenced by tests?](https://apitory.com/blog/how-many-feature-flags-only-referenced-by-tests): Measured December 13, 2026: 45 feature flags detected across five public repos, and 33 of them were referenced only by tests. (published 2026-12-26, by Apitory)
+- [Which scheduled workflows died silently?](https://apitory.com/blog/which-scheduled-workflows-died-silently): Measured December 13, 2026: 46 scheduled workflows in eight public repos, 31 healthy, one failing streak, and 13 unseen in the run window. (published 2026-12-25, by Apitory)
+- [Which of your runtime pins expire this year?](https://apitory.com/blog/which-of-your-runtime-pins-expire-this-year): Measured December 11, 2026: 12 public repos, 68 production runtime pins, 20 already past end of life and 11 more expiring within 180 days. (published 2026-12-24, by Apitory)
+- [How far do your repos' settings drift?](https://apitory.com/blog/how-far-do-your-repos-settings-drift-from-the-org-standard): Measured December 13, 2026: six public orgs, 557 repos, median standardization 80 to 90, and 57 repos (10%) outliers vs their own org consensus. (published 2026-12-23, by Apitory)
+- [Answering a 200-question security questionnaire](https://apitory.com/blog/how-to-answer-a-200-question-security-questionnaire): Answer from a ledger of approved answers with evidence, owners, and review dates. Practitioner accounts and a free 20-question starter template. (published 2026-12-23, by Apitory)
+- [Which imports cross package boundaries undeclared?](https://apitory.com/blog/which-imports-cross-package-boundaries-undeclared): Measured on December 13, 2026 across five public monorepos, Vue had 13 headline boundary patterns, React 627 by design, and Jest and Vite one each. (published 2026-12-22, by Apitory)
+- [How much of your issue thread is bots talking?](https://apitory.com/blog/how-much-of-your-issue-thread-is-bots-talking): On December 11, 2026, we sampled the latest 500 issue comments in five large repositories. Bots wrote 21.6% to 77.6% of them, many in threads with no human. (published 2026-12-21, by Apitory)
+- [Which packages change together undeclared?](https://apitory.com/blog/which-packages-change-together-without-declaring-it): In four measured monorepos, half or more of the strongly co-changing package pairs in two had no declared dependency between them. (published 2026-12-20, by Apitory)
+- [Which directories does only one person touch?](https://apitory.com/blog/which-directories-only-one-person-touches): Commit authorship in five public repositories: concentrated directories in every one, 48 in Flask, and no CODEOWNERS in four of five. (published 2026-12-19, by Apitory)
+- [Are your repos still pointing at archived ones?](https://apitory.com/blog/are-your-active-repos-still-pointing-at-archived-ones): We parsed 2,125 references from 16 popular repositories. The top 45 targets were alive; 3 of 40 long-tail targets were archived. (published 2026-12-18, by Apitory)
+- [The same tests ran three times on the same tree](https://apitory.com/blog/the-same-tests-ran-three-times): One pull request, one identical file tree, three CI runs. A merge queue can repeat work it already has a verdict for, and the repeat is measurable. (published 2026-12-17, by Apitory)
+- [Who pays for Copilot code review on December 30?](https://apitory.com/blog/who-pays-for-copilot-code-review-on-december-30): If nobody saved a billing choice, Copilot code review flips to organization billing on December 30, 2026. Here is the check, per organization. (published 2026-12-16, by Apitory)
+- [How many branches are just sitting there?](https://apitory.com/blog/how-many-branches-are-just-sitting-there): We counted branches in six active repositories. 268 of 421 were stale with unmerged commits. Only 2 were safe to delete without a second look. (published 2026-12-15, by Apitory)
+- [When your coding agent edits the guardrails](https://apitory.com/blog/when-your-coding-agent-edits-the-guardrails): Across 900 recent pull requests, a confirmed agent was blocked on 11 of its 85. Humans were blocked on 0 of 786. The author matters as much as the file. (published 2026-12-14, by Apitory)
+- [Cancelled CI runs still cost you minutes](https://apitory.com/blog/cancelled-ci-runs-still-cost-you-minutes): We split 168,349 GitHub Actions minutes by outcome across three large repositories. Cancelled and re-run work was 6,148 minutes, $36.89 at list rates. (published 2026-12-13, by Apitory)
+- [Closed as completed, with no work linked](https://apitory.com/blog/closed-as-completed-with-no-work-linked): In a 30-day window across three large repositories, 103 issues closed as completed with no linked commit or pull request and no explanation at the close. (published 2026-12-13, by Apitory)
+- [How long have your skipped tests been skipped?](https://apitory.com/blog/how-long-have-your-skipped-tests-been-skipped): We tracked skipped tests in three large repositories for 42 days. Two had skips older than a month: 76 in one, 245 in another. The third had none. (published 2026-12-13, by Apitory)
+- [Which pull requests wait on reviewers?](https://apitory.com/blog/which-pull-requests-are-waiting-on-reviewers): Of 2,402 events that looked like review activity on 600 open pull requests, only 597 were real reviewer actions. The rest were bots and drive-by comments. (published 2026-12-13, by Apitory)
+- [One weekly report: notes from Apitory's early days](https://apitory.com/blog/one-weekly-report-early-days): We changed our homepage headline this week. The reason says where Apitory is going: nine apps in review, eight more built, one live, one weekly report. (published 2026-12-12, by Apitory)
+- [How to triage a pile of Dependabot pull requests](https://apitory.com/blog/how-to-triage-dependabot-pull-requests): Dependabot opened 5 PRs on a live repo: 4 were safe to merge, 1 needed a human first. The three-pile sort that turns a PR backlog into a short weekly check. (published 2026-12-09, by Apitory)
+- [Why reruns miss most flaky tests](https://apitory.com/blog/why-reruns-miss-most-flaky-tests): We counted flaky-test events two ways on the same repositories: rerun history found 7, check-run data found 105. Here is why reruns hide most flakes. (published 2026-12-09, by Apitory)
 
 ## Site
 
-- [Home](https://apitory.com/): products and apps.
-- [Support](https://apitory.com/support): support@apitory.com
-- [Privacy](https://apitory.com/privacy) / [Terms](https://apitory.com/terms)
+- [Apitory home](https://apitory.com/)
+- [Blog index](https://apitory.com/blog.html)
+- [Sitemap](https://apitory.com/sitemap.xml)
