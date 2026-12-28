@@ -1,6 +1,16 @@
 # Apitory
 
-> GitHub Apps that keep one standing ledger per pile inside your repository, plus measured field notes from real repositories.
+> The record layer for the agent era. Apitory builds development ledgers, Google Workspace operations, Japanese price comparisons, and Japanese AI measurement — measured numbers, published with sources.
+
+## Company
+
+- [Apitory home](https://apitory.com/)
+- [GitHub Apps](https://apitory.com/github-apps)
+- [Google Works](https://apitory.com/google-works)
+- [Japanese Eval](https://apitory.com/japanese-eval)
+- [AGNTBUY](https://apitory.com/agntbuy)
+- [MCP & Skills](https://apitory.com/mcp-skills) (Japanese: https://apitory.com/ja/): Five lines of work — GitHub Apps, Google Works, Japanese Eval, AGNTBUY, MCP & Skills. Statuses as of 2026-12-28: PathGuard live free, nine GitHub Apps in Marketplace review (0 paid), Google Works 39 apps built and in submission preparation, Japanese Eval prototype (6 tasks, 120 questions, no ranking yet), AGNTBUY comparisons live, Skill Finder listed in the official MCP Registry.
+- Contact: support@apitory.com
 
 ## Blog
 
@@ -44,6 +54,18 @@
 
 Pricing (as of 2026-12-28): one app $49/mo ($490/yr), any 3 apps $99/mo ($990/yr), all apps $199/mo ($1,990/yr, future apps included), price locked while subscribed, 30-day free trial, no card up front. Nine GitHub Apps are in Marketplace review; PathGuard is live.
 
+## Google Works
+
+- [Google Works](https://apitory.com/google-works): What does Google Works do for small organizations on Google Workspace? 39 apps built, submission in preparation, nothing released yet (as of 2026-12-28). Planned pricing: $49 per organization per month.
+
+## Japanese Eval
+
+- [Japanese Eval](https://apitory.com/japanese-eval): How should Japanese LLMs be measured on business documents? Prototype with 6 tasks and 120 questions; scoring code runs, measurement has not started, no ranking yet (as of 2026-12-28).
+
+## AGNTBUY
+
+- [AGNTBUY](https://apitory.com/agntbuy): Japanese price comparisons AI can read — search APIs, hosting, fiber, water servers — with totals calculated and official sources linked. AGNTBUY is part of Apitory. Site: https://agntbuy.aiapiintegration.workers.dev/
+
 ## MCP — Apitory Skill Finder
 
 - Endpoint: https://apitory.com/mcp (Streamable HTTP, JSON-RPC, read-only, no auth)
@@ -55,6 +77,11 @@ Pricing (as of 2026-12-28): one app $49/mo ($490/yr), any 3 apps $99/mo ($990/yr
 ## Site
 
 - [Apitory home](https://apitory.com/)
+- [GitHub Apps](https://apitory.com/github-apps)
+- [Google Works](https://apitory.com/google-works)
+- [Japanese Eval](https://apitory.com/japanese-eval)
+- [AGNTBUY](https://apitory.com/agntbuy)
+- [MCP & Skills](https://apitory.com/mcp-skills)
 - [Blog index](https://apitory.com/blog.html)
 - [Sitemap](https://apitory.com/sitemap.xml)
 - [RSS feed](https://apitory.com/feed.xml)
