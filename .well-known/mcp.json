@@ -1,0 +1,33 @@
+{
+  "name": "com.apitory/skill-finder",
+  "title": "Apitory Skill Finder",
+  "version": "1.1.0",
+  "description": "Search 300 clean, read-only skills by pain, in English or Japanese. Plain Markdown, no scripts.",
+  "websiteUrl": "https://apitory.com",
+  "repository": {
+    "url": "https://github.com/Apitory/agent-skills",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://apitory.com/mcp"
+    }
+  ],
+  "tools": [
+    {
+      "name": "search_skills",
+      "description": "Search 300 small, clean-by-design Apitory skills by the user's pain or task, and return up to 3 real matches with name, what it can and cannot do, bundle, and URL."
+    },
+    {
+      "name": "get_skill",
+      "description": "Fetch the full text of one Apitory skill by exact name from search_skills."
+    },
+    {
+      "name": "list_bundles",
+      "description": "List the 20 Apitory skill bundles with descriptions and skill counts, 300 skills in total."
+    }
+  ],
+  "auth": "none",
+  "readOnly": true
+}

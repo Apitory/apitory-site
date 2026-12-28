@@ -1,0 +1,5 @@
+Apitory — GitHub Apps that keep one weekly ledger per pile in your repo.
+Site: https://apitory.com/  Blog: https://apitory.com/blog  Feed: https://apitory.com/feed.xml
+AI readers: https://apitory.com/llms.txt  Full text: https://apitory.com/llms-full.txt
+MCP (read-only, no auth): https://apitory.com/mcp — search 300 clean skills by pain.
+GitHub: https://github.com/Apitory  Support: support@apitory.com

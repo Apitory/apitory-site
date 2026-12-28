@@ -28,8 +28,35 @@
 - [How to triage a pile of Dependabot pull requests](https://apitory.com/blog/how-to-triage-dependabot-pull-requests): Dependabot opened 5 PRs on a live repo: 4 were safe to merge, 1 needed a human first. The three-pile sort that turns a PR backlog into a short weekly check. (published 2026-12-09, by Apitory)
 - [Why reruns miss most flaky tests](https://apitory.com/blog/why-reruns-miss-most-flaky-tests): We counted flaky-test events two ways on the same repositories: rerun history found 7, check-run data found 105. Here is why reruns hide most flakes. (published 2026-12-09, by Apitory)
 
+
+## GitHub Apps (questions they answer)
+
+- [DepDigest](https://apitory.com/apps/depdigest): Which Dependabot pull requests are safe to merge, and which need a human look? DepDigest classifies every open Dependabot PR into one standing digest issue.
+- [FlakeLedger](https://apitory.com/apps/flakeledger): How many of your CI failures are flaky tests? FlakeLedger counts every fail-then-pass job in one ledger.
+- [FollowThrough](https://apitory.com/apps/followthrough): Which issue questions are still waiting for an answer? FollowThrough keeps the unanswered list in one standing issue.
+- [Minute Leak](https://apitory.com/apps/minuteleak): How many GitHub Actions minutes did cancelled and re-run work burn? Minute Leak splits CI cost by outcome, priced in dollars.
+- [Review Backlog](https://apitory.com/apps/reviewbacklog): Which pull requests are waiting on reviewers, and for how long? Review Backlog is one weekly ledger of who waits on whom.
+- [Agent Janitor](https://apitory.com/apps/agentjanitor): How much of your issue thread is bots talking? Agent Janitor inventories every bot author in your repo weekly.
+- [RunbookLedger](https://apitory.com/apps/runbookledger): Which runbooks are stale, and which links are dead? RunbookLedger audits coverage weekly.
+- [ForkRadar](https://apitory.com/apps/forkradar): How far behind upstream are your forks? ForkRadar measures both directions, sync included.
+- [SkipLedger](https://apitory.com/apps/skipledger): How long has each skipped test been skipped? SkipLedger tracks skipped tests weekly.
+- [PathGuard](https://github.com/marketplace/actions/pathguard-by-apitory): How do you stop an AI coding agent from quietly rewriting the files meant to constrain it? PathGuard is a free GitHub Action, live on the Marketplace.
+
+Pricing (as of 2026-12-28): one app $49/mo ($490/yr), any 3 apps $99/mo ($990/yr), all apps $199/mo ($1,990/yr, future apps included), price locked while subscribed, 30-day free trial, no card up front. Nine GitHub Apps are in Marketplace review; PathGuard is live.
+
+## MCP — Apitory Skill Finder
+
+- Endpoint: https://apitory.com/mcp (Streamable HTTP, JSON-RPC, read-only, no auth)
+- Registry: com.apitory/skill-finder in the official MCP Registry, version 1.1.0
+- Tools: search_skills (search 300 clean skills by pain or task, English or Japanese, up to 3 matches), get_skill (full text of one skill by exact name), list_bundles (20 bundles, 300 skills total)
+- Connect: claude mcp add --transport http skill-finder https://apitory.com/mcp
+- Machine-readable: [OpenAPI](https://apitory.com/openapi.json), [MCP server card](https://apitory.com/.well-known/mcp.json), [skills repo](https://github.com/Apitory/agent-skills)
+
 ## Site
 
 - [Apitory home](https://apitory.com/)
 - [Blog index](https://apitory.com/blog.html)
 - [Sitemap](https://apitory.com/sitemap.xml)
+- [RSS feed](https://apitory.com/feed.xml)
+- [Full text for AI readers](https://apitory.com/llms-full.txt)
+- [GitHub](https://github.com/Apitory)

@@ -1,0 +1,81 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Apitory Skill Finder MCP",
+    "version": "1.1.0",
+    "description": "Read-only MCP server (Streamable HTTP, JSON-RPC 2.0, no auth) that searches 300 clean Apitory skills by pain or task in English or Japanese. Tools: search_skills, get_skill, list_bundles. Listed in the official MCP Registry as com.apitory/skill-finder."
+  },
+  "servers": [
+    {
+      "url": "https://apitory.com"
+    }
+  ],
+  "paths": {
+    "/mcp": {
+      "post": {
+        "operationId": "mcpJsonRpc",
+        "summary": "MCP JSON-RPC endpoint: initialize, tools/list, tools/call",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "jsonrpc": {
+                    "const": "2.0"
+                  },
+                  "id": {},
+                  "method": {
+                    "type": "string",
+                    "examples": [
+                      "initialize",
+                      "tools/list",
+                      "tools/call"
+                    ]
+                  },
+                  "params": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "jsonrpc",
+                  "method"
+                ]
+              },
+              "examples": {
+                "toolsList": {
+                  "summary": "List tools",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/list"
+                  }
+                },
+                "searchSkills": {
+                  "summary": "Search skills by pain",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 2,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "search_skills",
+                      "arguments": {
+                        "query": "unpaid invoice follow-up"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC response"
+          }
+        }
+      }
+    }
+  }
+}
