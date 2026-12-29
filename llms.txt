@@ -1,19 +1,10 @@
 # Apitory
 
-> The record layer for the agent era. Apitory builds development ledgers, Google Workspace operations, Japanese price comparisons, and Japanese AI measurement — measured numbers, published with sources.
-
-## Company
-
-- [Apitory home](https://apitory.com/)
-- [GitHub Apps](https://apitory.com/github-apps)
-- [Google Works](https://apitory.com/google-works)
-- [Japanese Eval](https://apitory.com/japanese-eval)
-- [AGNTBUY](https://apitory.com/agntbuy)
-- [MCP & Skills](https://apitory.com/mcp-skills) (Japanese: https://apitory.com/ja/): Five lines of work — GitHub Apps, Google Works, Japanese Eval, AGNTBUY, MCP & Skills. Statuses as of 2026-12-28: PathGuard live free, nine GitHub Apps in Marketplace review (0 paid), Google Works 39 apps built and in submission preparation, Japanese Eval prototype (6 tasks, 120 questions, no ranking yet), AGNTBUY comparisons live, Skill Finder listed in the official MCP Registry.
-- Contact: support@apitory.com
+> GitHub Apps that keep one standing ledger per pile inside your repository, plus measured field notes from real repositories.
 
 ## Blog
 
+- [How many doc code examples no longer parse?](https://apitory.com/blog/how-many-code-examples-in-your-docs-no-longer-parse): Measured December 13, 2026: 2 of 1,030 code examples in six flagship repos were statically broken, and 280 (27.2%) could not be judged statically at all. (published 2026-12-29, by Apitory)
 - [Did registries yank your pinned dependencies?](https://apitory.com/blog/which-pinned-dependencies-did-registries-yank-or-deprecate): Measured December 13, 2026: 3 yanked pins in one flagship lockfile, and 12 of 200 sampled pins deprecated in an archived project. (published 2026-12-28, by Apitory)
 - [Your docs are orphaned, not broken](https://apitory.com/blog/your-docs-are-orphaned-not-broken): Measured December 13, 2026: 314 docs across six large repositories, 3 broken references, 54 stale docs, and 54 orphaned docs. (published 2026-12-27, by Apitory)
 - [Are your feature flags only referenced by tests?](https://apitory.com/blog/how-many-feature-flags-only-referenced-by-tests): Measured December 13, 2026: 45 feature flags detected across five public repos, and 33 of them were referenced only by tests. (published 2026-12-26, by Apitory)
@@ -38,52 +29,8 @@
 - [How to triage a pile of Dependabot pull requests](https://apitory.com/blog/how-to-triage-dependabot-pull-requests): Dependabot opened 5 PRs on a live repo: 4 were safe to merge, 1 needed a human first. The three-pile sort that turns a PR backlog into a short weekly check. (published 2026-12-09, by Apitory)
 - [Why reruns miss most flaky tests](https://apitory.com/blog/why-reruns-miss-most-flaky-tests): We counted flaky-test events two ways on the same repositories: rerun history found 7, check-run data found 105. Here is why reruns hide most flakes. (published 2026-12-09, by Apitory)
 
-
-## GitHub Apps (questions they answer)
-
-- [DepDigest](https://apitory.com/apps/depdigest): Which Dependabot pull requests are safe to merge, and which need a human look? DepDigest classifies every open Dependabot PR into one standing digest issue.
-- [FlakeLedger](https://apitory.com/apps/flakeledger): How many of your CI failures are flaky tests? FlakeLedger counts every fail-then-pass job in one ledger.
-- [FollowThrough](https://apitory.com/apps/followthrough): Which issue questions are still waiting for an answer? FollowThrough keeps the unanswered list in one standing issue.
-- [Minute Leak](https://apitory.com/apps/minuteleak): How many GitHub Actions minutes did cancelled and re-run work burn? Minute Leak splits CI cost by outcome, priced in dollars.
-- [Review Backlog](https://apitory.com/apps/reviewbacklog): Which pull requests are waiting on reviewers, and for how long? Review Backlog is one weekly ledger of who waits on whom.
-- [Agent Janitor](https://apitory.com/apps/agentjanitor): How much of your issue thread is bots talking? Agent Janitor inventories every bot author in your repo weekly.
-- [RunbookLedger](https://apitory.com/apps/runbookledger): Which runbooks are stale, and which links are dead? RunbookLedger audits coverage weekly.
-- [ForkRadar](https://apitory.com/apps/forkradar): How far behind upstream are your forks? ForkRadar measures both directions, sync included.
-- [SkipLedger](https://apitory.com/apps/skipledger): How long has each skipped test been skipped? SkipLedger tracks skipped tests weekly.
-- [PathGuard](https://github.com/marketplace/actions/pathguard-by-apitory): How do you stop an AI coding agent from quietly rewriting the files meant to constrain it? PathGuard is a free GitHub Action, live on the Marketplace.
-
-Pricing (as of 2026-12-28): one app $49/mo ($490/yr), any 3 apps $99/mo ($990/yr), all apps $199/mo ($1,990/yr, future apps included), price locked while subscribed, 30-day free trial, no card up front. Nine GitHub Apps are in Marketplace review; PathGuard is live.
-
-## Google Works
-
-- [Google Works](https://apitory.com/google-works): What does Google Works do for small organizations on Google Workspace? 39 apps built, submission in preparation, nothing released yet (as of 2026-12-28). Planned pricing: $49 per organization per month.
-
-## Japanese Eval
-
-- [Japanese Eval](https://apitory.com/japanese-eval): How should Japanese LLMs be measured on business documents? Prototype with 6 tasks and 120 questions; scoring code runs, measurement has not started, no ranking yet (as of 2026-12-28).
-
-## AGNTBUY
-
-- [AGNTBUY](https://apitory.com/agntbuy): Japanese price comparisons AI can read — search APIs, hosting, fiber, water servers — with totals calculated and official sources linked. AGNTBUY is part of Apitory. Site: https://agntbuy.aiapiintegration.workers.dev/
-
-## MCP — Apitory Skill Finder
-
-- Endpoint: https://apitory.com/mcp (Streamable HTTP, JSON-RPC, read-only, no auth)
-- Registry: com.apitory/skill-finder in the official MCP Registry, version 1.1.0
-- Tools: search_skills (search 300 clean skills by pain or task, English or Japanese, up to 3 matches), get_skill (full text of one skill by exact name), list_bundles (20 bundles, 300 skills total)
-- Connect: claude mcp add --transport http skill-finder https://apitory.com/mcp
-- Machine-readable: [OpenAPI](https://apitory.com/openapi.json), [MCP server card](https://apitory.com/.well-known/mcp.json), [skills repo](https://github.com/Apitory/agent-skills)
-
 ## Site
 
 - [Apitory home](https://apitory.com/)
-- [GitHub Apps](https://apitory.com/github-apps)
-- [Google Works](https://apitory.com/google-works)
-- [Japanese Eval](https://apitory.com/japanese-eval)
-- [AGNTBUY](https://apitory.com/agntbuy)
-- [MCP & Skills](https://apitory.com/mcp-skills)
 - [Blog index](https://apitory.com/blog.html)
 - [Sitemap](https://apitory.com/sitemap.xml)
-- [RSS feed](https://apitory.com/feed.xml)
-- [Full text for AI readers](https://apitory.com/llms-full.txt)
-- [GitHub](https://github.com/Apitory)
