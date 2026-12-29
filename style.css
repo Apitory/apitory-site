@@ -426,4 +426,5 @@ footer{border-top:0;padding:0;display:block;margin-top:96px}
 footer .fine{flex-wrap:wrap;gap:14px;align-items:center}
 footer .badges{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap}
 footer .badges img{height:28px;width:auto}
+footer .sns-list img{width:18px;height:18px;object-fit:contain;flex:none}
 @media(max-width:860px){footer .cols{grid-template-columns:1fr 1fr}}
