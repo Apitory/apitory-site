@@ -1,6 +1,6 @@
 # Apitory
 
-> GitHub Apps that keep one standing ledger per pile inside your repository, plus measured field notes from real repositories.
+> Permission and a record for AI work. AIの仕事に、許可と記録を。 GitHub Apps that keep one standing ledger per pile inside your repository, plus measured field notes from real repositories.
 
 ## Blog
 

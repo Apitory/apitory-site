@@ -1,6 +1,6 @@
 # Apitory — full text for AI readers
 
-> GitHub Apps that keep one standing ledger per pile inside your repository, plus measured field notes from real repositories. MCP: https://apitory.com/mcp (search 300 clean skills by pain, read-only, no auth). Pricing: one app $49/mo ($490/yr), any 3 apps $99/mo ($990/yr), all apps $199/mo ($1,990/yr, future apps included), 30-day free trial, no card up front. PathGuard is live free on the GitHub Marketplace; nine GitHub Apps are in Marketplace review (as of 2026-12-28).
+> Permission and a record for AI work. AIの仕事に、許可と記録を。 GitHub Apps that keep one standing ledger per pile inside your repository, plus measured field notes from real repositories. MCP: https://apitory.com/mcp (search 300 clean skills by pain, read-only, no auth). Pricing: one app $49/mo ($490/yr), any 3 apps $99/mo ($990/yr), all apps $199/mo ($1,990/yr, future apps included), 30-day free trial, no card up front. PathGuard is live free on the GitHub Marketplace; nine GitHub Apps are in Marketplace review (as of 2026-12-28).
 
 
 ---
