@@ -176,6 +176,8 @@ ul{line-height:1.9}
 /* ---------- articles ---------- */
 .article-body{max-width:860px;margin:0 auto;overflow-wrap:anywhere}
 .article-body h2{border-left:6px solid var(--cat);padding-left:14px}
+.blog-body h2{font-size:20px;margin:36px 0 10px;padding-bottom:9px;background-image:linear-gradient(var(--cat),var(--cat)),linear-gradient(var(--line),var(--line));background-size:18% 3px,100% 1px;background-position:0 100%,0 100%;background-repeat:no-repeat;border-left:none;padding-left:0}
+.article-body.blog-body h3{font-size:17px;margin:24px 0 8px;padding-bottom:0;background:none}
 .article-body h3{font-size:20px;margin:36px 0 10px;padding-bottom:9px;background-image:linear-gradient(var(--cat),var(--cat)),linear-gradient(var(--line),var(--line));background-size:18% 3px,100% 1px;background-position:0 100%,0 100%;background-repeat:no-repeat}
 .article-body h4{margin:28px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line-strong)}
 .article-body table{border-collapse:collapse;width:100%;margin:18px 0;font-size:15px;display:block;overflow-x:auto}
