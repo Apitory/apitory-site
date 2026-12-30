@@ -409,7 +409,12 @@ nav a img{width:18px;height:18px;object-fit:contain}
 .lang a{font-size:13px;font-weight:500;padding:6px 13px;border-radius:999px;color:var(--sub);min-height:32px;display:inline-flex;align-items:center;text-decoration:none}
 .lang a[aria-current="true"]{background:var(--ink);color:#fff}
 .menu-links a{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;color:var(--ink);font-size:17px;font-weight:500;padding:14px 6px;text-decoration:none}
+.menu-links a{border-top:1px solid var(--line)}
+.menu-links a:first-of-type{border-top:0}
+.menu-links a .arr{margin-left:auto;color:var(--faint);font-weight:400}
 .menu-links a img{width:22px;height:22px;object-fit:contain}
+.menu-links a[aria-current="page"]{color:var(--accent)}
+.menu-links a[aria-current="page"] .arr{color:var(--accent)}
 footer .cols a{display:flex;align-items:center;gap:9px;color:#fff;font-size:15px;font-weight:500;padding:7px 0;text-decoration:none}
 a.card{text-decoration:none;color:inherit;display:block;text-align:left}
 .view{display:block}
