@@ -414,3 +414,6 @@ footer .cols a{display:flex;align-items:center;gap:9px;color:#fff;font-size:15px
 a.card{text-decoration:none;color:inherit;display:block;text-align:left}
 .view{display:block}
 .sns-row img,.menu-sns img{filter:brightness(0)}
+/* 2026-12-31 ナオ: ナビは全デバイスでハンバーガーのみ */
+nav#nav{display:none!important}
+.burger{display:inline-flex!important}
