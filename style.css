@@ -430,3 +430,6 @@ footer .sns-list img{width:18px;height:18px;object-fit:contain;flex:none}
 @media(max-width:860px){footer .cols{grid-template-columns:1fr 1fr}}
 .blog-body h2{font-size:20px;margin:36px 0 10px;padding-bottom:9px;background-image:linear-gradient(var(--cat),var(--cat)),linear-gradient(var(--line),var(--line));background-size:18% 3px,100% 1px;background-position:0 100%,0 100%;background-repeat:no-repeat;border-left:none;padding-left:0}
 .article-body.blog-body h3{font-size:17px;margin:24px 0 8px;padding-bottom:0;background:none}
+/* 2026-12-31 ナオ: ナビは全デバイスでハンバーガーのみ */
+nav#nav{display:none!important}
+.burger{display:inline-flex!important}
