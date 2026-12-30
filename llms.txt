@@ -4,6 +4,7 @@
 
 ## Blog
 
+- [Your labels do not match across repos](https://apitory.com/blog/your-labels-do-not-match-across-repos): Measured December 11, 2026: 98 of 100 sampled repositories across five large organizations had label sets drifted from their organization's common set. (published 2026-12-30, by Apitory)
 - [How many doc code examples no longer parse?](https://apitory.com/blog/how-many-code-examples-in-your-docs-no-longer-parse): Measured December 13, 2026: 2 of 1,030 code examples in six flagship repos were statically broken, and 280 (27.2%) could not be judged statically at all. (published 2026-12-29, by Apitory)
 - [Did registries yank your pinned dependencies?](https://apitory.com/blog/which-pinned-dependencies-did-registries-yank-or-deprecate): Measured December 13, 2026: 3 yanked pins in one flagship lockfile, and 12 of 200 sampled pins deprecated in an archived project. (published 2026-12-28, by Apitory)
 - [Your docs are orphaned, not broken](https://apitory.com/blog/your-docs-are-orphaned-not-broken): Measured December 13, 2026: 314 docs across six large repositories, 3 broken references, 54 stale docs, and 54 orphaned docs. (published 2026-12-27, by Apitory)
