@@ -43,6 +43,42 @@ figure.card figcaption{font-size:12px;padding:8px 12px;opacity:.75}
 <h2>Map: open each spot in Google Maps</h2>
 <iframe src="https://www.google.com/maps?q=Oyama+Station+Itabashi+Tokyo&z=14&output=embed" title="Google Map of Oyama Station area, Itabashi, Tokyo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:380px;border:0;border-radius:8px"></iframe>
 <ul><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Happy+Road+Oyama+Shopping+Street+Itabashi+Tokyo" target="_blank" rel="noopener">Happy Road Oyama Shopping Street on Google Maps</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Koyasu+Shrine+2-19-20+Itabashi+Tokyo" target="_blank" rel="noopener">Koyasu Shrine, Itabashi on Google Maps</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sunshine+Aquarium+Ikebukuro+Tokyo" target="_blank" rel="noopener">Sunshine Aquarium, Ikebukuro on Google Maps</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Kawagoe+Higashi+High+School+Kugedo+Kawagoe" target="_blank" rel="noopener">Kawagoe Higashi High School on Google Maps (exterior only)</a></li></ul>
+<h2>Plan your route: pick spots, get the Google Maps route</h2>
+<div class="planner" id="planner">
+<p class="planner-lead">Tick the spots you want. We build the walking and transit route in Google Maps and total the time, including how long to stay at each spot.</p>
+<label><input type="checkbox" class="spot" checked data-name="Happy Road Oyama Shopping Street, Itabashi, Tokyo" data-stay="30"> Happy Road Oyama Shopping Street <span>stay about 30 min · free · Episode 1 and opening</span></label>
+<label><input type="checkbox" class="spot" checked data-name="Koyasu Shrine, 2-19-20 Itabashi, Tokyo" data-stay="20"> Koyasu Shrine <span>stay about 20 min · free · Episode 7</span></label>
+<label><input type="checkbox" class="spot" checked data-name="Sunshine Aquarium, Ikebukuro, Tokyo" data-stay="90"> Sunshine Aquarium <span>stay about 90 min · ticketed · Episode 5, officially confirmed</span></label>
+<label><input type="checkbox" class="spot" data-name="Kawagoe Higashi High School, Kugedo, Kawagoe" data-stay="10"> Kawagoe Higashi High School <span>exterior only, about 10 min · separate trip to Saitama</span></label>
+<p class="planner-total" id="planner-total"></p>
+<p><a class="planner-btn" id="planner-go" href="#" target="_blank" rel="noopener">Open this route in Google Maps</a>
+<button class="planner-btn ghost" id="planner-copy" type="button">Copy itinerary</button></p>
+<p class="planner-note" id="planner-note">Route starts at Ikebukuro Station. Times are planning estimates, last checked 2026-12-30.</p>
+</div>
+<script>
+(function(){
+var boxes=[].slice.call(document.querySelectorAll('#planner .spot'));
+var go=document.getElementById('planner-go'),total=document.getElementById('planner-total'),note=document.getElementById('planner-note');
+function update(){
+ var sel=boxes.filter(function(b){return b.checked});
+ if(!sel.length){total.textContent='Pick at least one spot.';go.style.pointerEvents='none';go.style.opacity=.4;return}
+ go.style.pointerEvents='';go.style.opacity=1;
+ var stay=sel.reduce(function(a,b){return a+ +b.dataset.stay},0);
+ var travel=sel.length>1?(sel.length-1)*20:10;
+ var mins=stay+travel;
+ total.textContent=sel.length+' spot'+(sel.length>1?'s':'')+' · about '+Math.floor(mins/60)+'h '+(mins%60?mins%60+'m ':'')+'total ('+stay+' min at spots + about '+travel+' min moving)';
+ var dest=sel[sel.length-1].dataset.name;
+ var way=sel.slice(0,-1).map(function(b){return encodeURIComponent(b.dataset.name)}).join('|');
+ go.href='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent('Ikebukuro Station, Tokyo')+'&destination='+encodeURIComponent(dest)+(way?'&waypoints='+way:'')+'&travelmode=transit';
+}
+boxes.forEach(function(b){b.addEventListener('change',update)});update();
+document.getElementById('planner-copy').addEventListener('click',function(){
+ var sel=boxes.filter(function(b){return b.checked});
+ var text='Blue Box real-life locations route (from Ikebukuro Station)\n'+sel.map(function(b,i){return (i+1)+'. '+b.dataset.name+' (stay about '+b.dataset.stay+' min)'}).join('\n')+'\n'+total.textContent+'\nRoute: '+go.href;
+ if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){note.textContent='Itinerary copied.'})}
+});
+})();
+</script>
 <h2>1. Happy Road Oyama Shopping Street (ハッピーロード大山商店街) — the walk-home arcade</h2>
 <p><strong>Scene:</strong> The covered shopping arcade Taiki, Chinatsu and Hina walk through on the way home, fan-identified as the model for the story&#x27;s Chuo-dori shopping street. It appears from the opening onward as the neighbourhood&#x27;s everyday backdrop.</p>
 <p><strong>Identification:</strong> Fan-identified model, not an official announcement. No official scene post for this spot was found; the official trailer above is the scene reference.</p>
