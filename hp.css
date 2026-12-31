@@ -464,3 +464,5 @@ footer .badge-launch .badge-sub{font-size:7px;font-weight:600;color:#888;text-de
 
 @media (max-width:640px){footer .cols>div:first-child{grid-column:auto}}
 @media (max-width:640px){footer .cols a[href^="mailto"]{font-size:12px!important;gap:6px}}
+footer .foot-badges{max-width:1180px;margin:0 auto;padding:22px 24px 36px;border-top:0}
+@media (max-width:640px){footer .foot-badges{padding:18px 20px 28px}}
