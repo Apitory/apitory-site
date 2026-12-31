@@ -436,3 +436,14 @@ nav#nav{display:none!important}
 
 footer .cols a>img.nic{width:16px;height:16px;flex:none;object-fit:contain}
 @media (max-width:640px){footer .cols{gap:28px 20px;padding:48px 20px 32px}footer .cols a{font-size:14px;white-space:nowrap}}
+
+/* 2026-12-31 ナオ実機: フッター横はみ出し根絶。grid子のmin-content暴走を止め、バッジは列内に収める */
+footer .cols>*{min-width:0}
+footer .cols img.badge-img{max-width:100%}
+footer .cols a>img{max-width:100%}
+@media (max-width:640px){
+  footer .cols{grid-template-columns:1fr 1fr;overflow:hidden}
+  footer .cols>div:first-child{grid-column:1/-1}
+  footer .cols a{white-space:normal}
+  footer .cols a[href^="mailto"]{font-size:13px!important;white-space:nowrap}
+}
