@@ -1,0 +1,119 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link [ref=e4] [cursor=pointer]:
+        - /url: "/ja/"
+        - img "Apitory" [ref=e5]
+      - generic [ref=e6]:
+        - group "Language" [ref=e7]:
+          - link "EN" [ref=e8] [cursor=pointer]:
+            - /url: /
+          - link "JA" [ref=e9] [cursor=pointer]:
+            - /url: "/ja/"
+        - link "連絡する" [ref=e10] [cursor=pointer]:
+          - /url: mailto:support@apitory.com
+        - button "Menu" [ref=e15] [cursor=pointer]
+  - main [ref=e19]:
+    - generic [ref=e21]:
+      - paragraph [ref=e22]: "PR・広告を含みます。順位は報酬額では決めていません。数字は公式出典と確認日を付け、未確認は未確認と書きます。運営: Apitory Market／更新日: 2026年12月30日"
+      - heading "Apitory Market比較記事 総額で比べるAIツールと業務サービス" [level=1] [ref=e23]
+      - paragraph [ref=e24]: "結論表: 月10時間のオンライン秘書は税込27,500円、議事録AIの無料枠はtl;dvが無制限でNottaは月120分1回3分、経理プロンプトは指示の型で出力が決まる。全記事、公式出典と確認日付きで総額を比べる。"
+      - heading "カテゴリと記事" [level=2] [ref=e25]
+      - generic [ref=e26]:
+        - link "議事録AIツール比較 無料で法人利用できるのはのイラスト 議事録AIツール比較 無料で法人利用できるのは 議事録AIの無料枠を月分数・1回上限・AI要約回数で比較。Notta月120分1回3分、tl;dv無制限でAI議事録10会議分。公式料金を2026年12月30日確認。" [ref=e27] [cursor=pointer]:
+          - /url: ai-meeting-tools-free
+          - img "議事録AIツール比較 無料で法人利用できるのはのイラスト" [ref=e28]
+          - generic [ref=e29]: 議事録AIツール比較 無料で法人利用できるのは
+          - generic [ref=e30]: 議事録AIの無料枠を月分数・1回上限・AI要約回数で比較。Notta月120分1回3分、tl;dv無制限でAI議事録10会議分。公式料金を2026年12月30日確認。
+        - link "オンライン秘書 個人事業主が月10時間頼む料金のイラスト オンライン秘書 個人事業主が月10時間頼む料金 オンライン秘書7社の公式料金を比較。月10時間最安は税込27,500円、短期ではMy Assistantが単独最安。契約期間込みの確定支払いで比べた。" [ref=e31] [cursor=pointer]:
+          - /url: online-secretary-10hours
+          - img "オンライン秘書 個人事業主が月10時間頼む料金のイラスト" [ref=e32]
+          - generic [ref=e33]: オンライン秘書 個人事業主が月10時間頼む料金
+          - generic [ref=e34]: オンライン秘書7社の公式料金を比較。月10時間最安は税込27,500円、短期ではMy Assistantが単独最安。契約期間込みの確定支払いで比べた。
+        - link "Claude経理の使い方 仕訳プロンプト成功と失敗のイラスト Claude経理の使い方 仕訳プロンプト成功と失敗 架空経費12件で検証。科目一覧・按分率・空欄ルール・形式固定・検算の5つで仕訳CSVが貼れる形になる。失敗例と成功例を並べた。" [ref=e35] [cursor=pointer]:
+          - /url: claude-accounting-prompt
+          - img "Claude経理の使い方 仕訳プロンプト成功と失敗のイラスト" [ref=e36]
+          - generic [ref=e37]: Claude経理の使い方 仕訳プロンプト成功と失敗
+          - generic [ref=e38]: 架空経費12件で検証。科目一覧・按分率・空欄ルール・形式固定・検算の5つで仕訳CSVが貼れる形になる。失敗例と成功例を並べた。
+        - link "Nottaとtl;dvの違い 無料枠と法人料金で比較のイラスト Nottaとtl;dvの違い 無料枠と法人料金で比較 Nottaは月120分1回3分、tl;dvは無制限でAI議事録10会議分。学習利用とデータ保管、法人料金まで公式出典で比べた。" [ref=e39] [cursor=pointer]:
+          - /url: notta-vs-tldv
+          - img "Nottaとtl;dvの違い 無料枠と法人料金で比較のイラスト" [ref=e40]
+          - generic [ref=e41]: Nottaとtl;dvの違い 無料枠と法人料金で比較
+          - generic [ref=e42]: Nottaは月120分1回3分、tl;dvは無制限でAI議事録10会議分。学習利用とデータ保管、法人料金まで公式出典で比べた。
+        - link "AI議事録が専門用語を認識しない対策と単語登録のイラスト AI議事録が専門用語を認識しない対策と単語登録 Nottaフリーの単語登録は3語まで。登録枠の上限確認と固有名詞への絞り込み、辞書が法人条件のツールの見分け方を公式出典で整理した。" [ref=e43] [cursor=pointer]:
+          - /url: ai-meeting-jargon
+          - img "AI議事録が専門用語を認識しない対策と単語登録のイラスト" [ref=e44]
+          - generic [ref=e45]: AI議事録が専門用語を認識しない対策と単語登録
+          - generic [ref=e46]: Nottaフリーの単語登録は3語まで。登録枠の上限確認と固有名詞への絞り込み、辞書が法人条件のツールの見分け方を公式出典で整理した。
+      - heading "このサイトの比べ方" [level=2] [ref=e47]
+      - list [ref=e48]:
+        - listitem [ref=e49]: 月額ではなく契約期間込みの総額で比べる
+        - listitem [ref=e50]: 未確認は未確認と書く
+        - listitem [ref=e51]: 順位は報酬額で決めない。PR表示は全ページ冒頭に置く
+      - heading "よくある質問" [level=2] [ref=e52]
+      - group [ref=e53]:
+        - generic "Apitory Market比較記事は何を比べる？ +" [ref=e54] [cursor=pointer]:
+          - generic [ref=e55]: Apitory Market比較記事は何を比べる？
+          - text: +
+      - group [ref=e56]:
+        - generic "順位は広告報酬で決まる？ +" [ref=e57] [cursor=pointer]:
+          - generic [ref=e58]: 順位は広告報酬で決まる？
+          - text: +
+      - generic [ref=e59]:
+        - heading "Apitory Marketで総額を比べる" [level=2] [ref=e60]
+        - paragraph [ref=e61]:
+          - link "Apitory Market（検索API・サーバー・光回線・ウォーターサーバーの総額比較）" [ref=e62] [cursor=pointer]:
+            - /url: https://market.apitory.com/
+          - text: ／
+          - link "比較記事トップ" [ref=e63] [cursor=pointer]:
+            - /url: ""
+  - contentinfo [ref=e64]:
+    - generic [ref=e65]:
+      - generic [ref=e66]:
+        - img "Apitory" [ref=e68]
+        - paragraph [ref=e69]: AIの仕事に、許可と記録を。台帳と比較と実測。
+      - generic [ref=e70]:
+        - heading "サービス" [level=4] [ref=e71]
+        - link "GitHub Apps" [ref=e72] [cursor=pointer]:
+          - /url: /ja/github-apps
+        - link "Google Works" [ref=e74] [cursor=pointer]:
+          - /url: /ja/google-works
+        - link "日本語評価" [ref=e81] [cursor=pointer]:
+          - /url: /ja/japanese-eval
+        - link "Apitory Market" [ref=e85] [cursor=pointer]:
+          - /url: https://market.apitory.com/
+        - link "比較記事" [ref=e89] [cursor=pointer]:
+          - /url: ""
+        - link "Actors" [ref=e95] [cursor=pointer]:
+          - /url: /actors
+        - link "サポート" [ref=e96] [cursor=pointer]:
+          - /url: /support
+      - generic [ref=e97]:
+        - heading "エージェント向け" [level=4] [ref=e98]
+        - link "MCP・スキル" [ref=e99] [cursor=pointer]:
+          - /url: /ja/mcp-skills
+        - link "ブログ" [ref=e101] [cursor=pointer]:
+          - /url: /blog
+      - generic [ref=e106]:
+        - heading "発信先" [level=4] [ref=e107]
+        - link "X" [ref=e108] [cursor=pointer]:
+          - /url: https://x.com/apitoryhq
+        - link "Bluesky" [ref=e109] [cursor=pointer]:
+          - /url: https://bsky.app/profile/apitory.bsky.social
+        - link "Threads" [ref=e110] [cursor=pointer]:
+          - /url: https://www.threads.com/@apitoryhq
+        - link "LinkedIn" [ref=e111] [cursor=pointer]:
+          - /url: https://www.linkedin.com/company/apitory
+        - link "Telegram" [ref=e112] [cursor=pointer]:
+          - /url: https://t.me/apitoryhq
+      - generic [ref=e113]:
+        - heading "会社" [level=4] [ref=e114]
+        - link "会社情報・状態" [ref=e115] [cursor=pointer]:
+          - /url: "/ja/"
+        - link "support@apitory.com" [ref=e119] [cursor=pointer]:
+          - /url: mailto:support@apitory.com
+    - generic [ref=e123]:
+      - generic [ref=e124]: Apitory
+      - link "Listed on Serverdex" [ref=e126] [cursor=pointer]:
+        - /url: https://serverdex.io/server/com-apitory-skill-finder?utm_source=serverdex
+      - generic [ref=e127]: 2026年12月時点
