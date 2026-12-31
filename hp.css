@@ -436,3 +436,31 @@ footer .cols a>img{max-width:100%}
   footer .cols a{white-space:normal}
   footer .cols a[href^="mailto"]{font-size:13px!important;white-space:nowrap}
 }
+
+/* 2026-12-31 ナオ指定フッター: ロゴ右に主文 / メニュー2カラム2段 / Git・MCP白 / 最下段バッジ */
+footer .foot-inner{max-width:1180px;margin:0 auto;padding:64px 24px 36px}
+footer .foot-brand{display:flex;align-items:center;gap:24px}
+footer .foot-brand .logo-img{height:30px;flex:none}
+footer .foot-tag{color:#c9ccd2;font-size:15px;line-height:1.55;margin:0;max-width:520px}
+footer .cols{grid-template-columns:1fr 1fr;gap:36px 48px;max-width:none;margin:0;padding:44px 0 4px}
+footer .cols a,footer .sns-list a{color:#a7abb3}
+footer .cols a.hl{color:#fff;font-weight:600}
+footer .foot-badges{display:flex;gap:14px 22px;align-items:center;flex-wrap:wrap;margin-top:30px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14)}
+footer .foot-badges a{padding:0;line-height:0}
+footer .foot-badges img.badge-img{height:34px;width:auto;max-width:100%}
+footer .badge-launch{display:inline-block;text-align:center;line-height:1}
+footer .badge-launch a{display:block}
+footer .badge-launch .badge-sub{font-size:7px;font-weight:600;color:#888;text-decoration:none;letter-spacing:.02em;line-height:1;margin-top:1px}
+@media (max-width:640px){
+  footer .foot-inner{padding:48px 20px 28px}
+  footer .foot-brand{gap:16px}
+  footer .foot-brand .logo-img{height:26px}
+  footer .foot-tag{font-size:13.5px}
+  footer .cols{gap:28px 20px;padding:36px 0 4px}
+  footer .cols a{font-size:14px}
+  footer .foot-badges{gap:12px 16px}
+  footer .foot-badges img.badge-img{height:30px}
+}
+
+@media (max-width:640px){footer .cols>div:first-child{grid-column:auto}}
+@media (max-width:640px){footer .cols a[href^="mailto"]{font-size:12px!important;gap:6px}}
