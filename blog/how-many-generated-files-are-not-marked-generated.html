@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How many generated files are not marked generated? — Apitory</title><meta name="description" content="Measured December 13, 2026: in five public repositories, 37% to 100% of detected generated files were not covered by linguist-generated marking."><link rel="icon" type="image/x-icon" href="/favicon.ico?v=3"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><meta property="og:type" content="website"><meta property="og:site_name" content="Apitory"><meta property="og:title" content="How many generated files are not marked generated? — Apitory"><meta property="og:description" content="Measured December 13, 2026: in five public repositories, 37% to 100% of detected generated files were not covered by linguist-generated marking."><meta property="og:url" content="https://apitory.com/blog/how-many-generated-files-are-not-marked-generated"><meta property="og:image" content="https://apitory.com/blog-assets/cover-unmarked-generated-sheets.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@apitoryhq"><meta name="twitter:title" content="How many generated files are not marked generated? — Apitory"><meta name="twitter:description" content="Measured December 13, 2026: in five public repositories, 37% to 100% of detected generated files were not covered by linguist-generated marking."><meta name="twitter:image" content="https://apitory.com/blog-assets/cover-unmarked-generated-sheets.webp"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How many generated files are not marked generated?", "description": "Measured December 13, 2026: in five public repositories, 37% to 100% of detected generated files were not covered by linguist-generated marking.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "Apitory", "url": "https://apitory.com/", "logo": "https://apitory.com/logo-mark.svg", "email": "support@apitory.com"}, "publisher": {"@type": "Organization", "name": "Apitory", "url": "https://apitory.com/", "logo": "https://apitory.com/logo-mark.svg", "email": "support@apitory.com"}, "mainEntityOfPage": "https://apitory.com/blog/how-many-generated-files-are-not-marked-generated", "image": "https://apitory.com/blog-assets/cover-unmarked-generated-sheets.webp"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many generated files were unmarked in the measurement?", "acceptedAnswer": {"@type": "Answer", "text": "In Apitory's December 13, 2026 measurement of five public repositories, 37% to 100% of detected generated files were not covered by linguist-generated marking, and four of the five repositories were at 100% unmarked."}}, {"@type": "Question", "name": "Does unmarked generated code slow every pull request?", "acceptedAnswer": {"@type": "Answer", "text": "No. The median generated line share was 0 in all five measured repositories; the burden is episodic, concentrated in regeneration pull requests where more than half the changed lines are generated."}}, {"@type": "Question", "name": "Does GenDrift regenerate code to check for drift?", "acceptedAnswer": {"@type": "Answer", "text": "No. GenDrift audits the marking itself across the organization and lists the unmarked files with a ready-to-paste .gitattributes patch; regenerating code and diffing the output stays with per-repository CI."}}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css?v=58"><link rel="canonical" href="https://apitory.com/blog/how-many-generated-files-are-not-marked-generated"></head><body class="inner"><div class="bgfx"></div><header>
+  <div class="bar">
+    <a class="logo" href="/">
+      <img src="/logo-lockup.svg" alt="Apitory" class="logo-img">
+    </a>
+    <nav id="nav" aria-label="Services">
+      <a href="/github-apps"><img src="/assets/logos/github.svg" alt=""><span>GitHub Apps</span></a>
+      <a href="/google-works"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span>Google Works</span></a>
+      <a href="/japanese-eval"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8"/><path d="M2 20h20"/></svg><span>Japanese Eval</span></a>
+      <a href="https://market.apitory.com/"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0ZM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0Z"/></svg><span>Apitory Market</span></a>
+      <a href="/compare/"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="7" height="14" rx="1.6"/><rect x="13.5" y="5" width="7" height="14" rx="1.6"/><path d="M7 9h.01M17 9h.01M7 13h.01M17 13h.01"/></svg><span>Compare articles</span></a>
+      <a href="/mcp-skills"><img src="/assets/logos/mcp-logo.svg" alt=""><span>MCP & Skills</span></a>
+      <a href="/blog" aria-current="page"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>Blog</span></a>
+    </nav>
+    <div class="head-right">
+      <div class="lang" role="group" aria-label="Language">
+        <a href="/" hreflang="en" aria-current="true">EN</a>
+        <a href="/ja/" hreflang="ja">JA</a>
+      </div>
+      <a class="btn cta-head" href="mailto:support@apitory.com"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg><span>Contact</span></a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu-panel"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="menu-panel" id="menu-panel">
+    <p class="menu-cap">Services</p>
+    <div class="menu-links">
+      <a href="/github-apps"><img src="/assets/logos/github.svg" alt=""><span>GitHub Apps</span><span class="arr" aria-hidden="true">→</span></a>
+      <a href="/google-works"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></span><span>Google Works</span><span class="arr" aria-hidden="true">→</span></a>
+      <a href="/japanese-eval"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8"/><path d="M2 20h20"/></svg></span><span>Japanese Eval</span><span class="arr" aria-hidden="true">→</span></a>
+      <a href="https://market.apitory.com/"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0ZM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0Z"/></svg></span><span>Apitory Market</span><span class="arr" aria-hidden="true">→</span></a>
+      <a href="/compare/"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="7" height="14" rx="1.6"/><rect x="13.5" y="5" width="7" height="14" rx="1.6"/><path d="M7 9h.01M17 9h.01M7 13h.01M17 13h.01"/></svg></span><span>Compare articles</span><span class="arr" aria-hidden="true">→</span></a>
+      <a href="/mcp-skills"><img src="/assets/logos/mcp-logo.svg" alt=""><span>MCP & Skills</span><span class="arr" aria-hidden="true">→</span></a>
+      <a href="/blog" aria-current="page"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span>Blog</span><span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <p class="menu-cap">Follow</p>
+    <div class="menu-sns">
+      <a href="https://x.com/apitoryhq" target="_blank" rel="noopener"><img src="/assets/logos/x-mono.png" alt="">X</a>
+      <a href="https://bsky.app/profile/apitory.bsky.social" target="_blank" rel="noopener"><img src="/assets/logos/bluesky-mono.png" alt="">Bluesky</a>
+      <a href="https://www.threads.com/@apitoryhq" target="_blank" rel="noopener"><img src="/assets/logos/threads-mono.png" alt="">Threads</a>
+      <a href="https://www.linkedin.com/company/apitory" target="_blank" rel="noopener"><img src="/assets/logos/linkedin-mono.png" alt="">LinkedIn</a>
+      <a href="https://t.me/apitoryhq" target="_blank" rel="noopener"><img src="/assets/logos/telegram-mono.png" alt="">Telegram</a>
+    </div>
+    <div class="menu-foot">
+      <div class="lang" role="group" aria-label="Language">
+        <a href="/" hreflang="en" aria-current="true">EN</a>
+        <a href="/ja/" hreflang="ja">JA</a>
+      </div>
+      <a class="btn" href="mailto:support@apitory.com" style="height:44px"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg><span>Contact</span></a>
+    </div>
+  </div>
+</header><main><p><a href="/blog">&larr; All posts</a></p><div class="article-body blog-body"><h1>How many generated files are not marked generated?</h1><p class="tag">By Apitory · Published 2026-12-31 · Last updated 2026-12-31</p><img class="cover" src="/blog-assets/cover-unmarked-generated-sheets.webp" alt="Editorial collage: a monochrome worker holds one small paperclip beside a giant copier pouring out blank sheets on a bright lime background" width="1536" height="864">
+<p><strong>The short answer:</strong> the marking is missing far more often than it is present. In Apitory&#x27;s December 13, 2026 measurement of five public repositories, the share of detected generated files not covered by <code>linguist-generated</code> marking ranged from 37% to 100%. Four of the five repositories sat at 100% unmarked. Generated code only folds away in a diff when somebody marked it, and in these repositories, mostly, nobody had.</p>
+<h2 id="what-did-five-repositories-show-in-december-2026">What did five repositories show in December 2026?</h2>
+<p>Apitory&#x27;s December 13, 2026 measurement inventoried generated files by path, file header and <code>.gitattributes</code> in five public repositories, then checked how many were covered by <code>linguist-generated</code> marking and sampled 20 closed pull requests per repository for review burden.</p>
+<table><thead><tr><th>Repository</th><th>Generated files detected</th><th>Unmarked share</th><th>Heavy PRs (of 20 sampled)</th></tr></thead><tbody><tr><td>grpc-go</td><td>60</td><td>100%</td><td>0</td></tr><tr><td>envoy/go-control-plane</td><td>1,518</td><td>100%</td><td>3</td></tr><tr><td>grafana</td><td>1,412</td><td>37%</td><td>2</td></tr><tr><td>next.js</td><td>49</td><td>100%</td><td>0</td></tr><tr><td>controller-runtime</td><td>7</td><td>100%</td><td>1</td></tr></tbody></table>
+<p>A heavy PR here means more than half of its changed lines sat in generated files. The median generated line share was 0 in all five repositories, which matters for how honest the pitch has to be: this is not a daily tax on every review. It is an episodic flood, on regeneration days, plus a standing marking gap the rest of the time.</p>
+<h2 id="why-does-unmarked-generated-code-cost-review-time">Why does unmarked generated code cost review time?</h2>
+<p>Unmarked generated code costs review time because <code>linguist-generated</code> folds generated diffs only for files that are marked, so every unmarked generated file arrives in review at full size, indistinguishable from hand-written change.</p>
+<p>The fix itself is small: a few lines in <code>.gitattributes</code>. The hard part is knowing which lines. Generated files accumulate over years, added by different people, and nothing ever lists them in one place. So the marking stays partial, the regeneration PR stays enormous, and the one real change buried inside it gets reviewed at the speed of the flood around it.</p>
+<h2 id="what-are-the-limits-of-this-generated-file-measurement">What are the limits of this generated-file measurement?</h2>
+<p>The December 13, 2026 measurement covers five public repositories, detects generated files by path, header and marking, and sampled 20 closed pull requests per repository, so it shows the marking gap in codegen-heavy projects rather than a universal rate.</p>
+<p>Two honest limits from our own pre-set criteria: the review-burden criterion failed, because heavy PRs reached at least 10% of the sample in only two of five repositories, and hand-edit suspect density on real commits is unmeasured, verified only as a unit. A repository with seven generated files, like controller-runtime in this sample, will see a short ledger. The gap is real where codegen is real.</p>
+<h2 id="what-does-gendrift-keep-that-a-regeneration-check-does-not">What does GenDrift keep that a regeneration check does not?</h2>
+<p>GenDrift keeps an organization-wide ledger of generated files with no CI wiring per repository: the inventory, the unmarked list with a ready-to-paste <code>.gitattributes</code> patch, the pull requests where generated lines bury the real change, and generated-only or small-diff hand-edit suspects.</p>
+<ul><li><strong>The patch is the output:</strong> ready-to-paste <code>.gitattributes</code> lines for the unmarked files, not a lecture about marking.</li><li><strong>Organization-wide, install-only:</strong> per-repository regeneration checks catch drift in one wired repository; the ledger finds every repository that never got marked.</li><li><strong>Explicitly unmarked respected:</strong> files a team deliberately left unmarked are never re-flagged.</li><li><strong>Categories kept apart:</strong> lockfiles sit in their own category and vendored code is excluded.</li><li><strong>Selectable cadence:</strong> weekly by default, daily, or named weekdays, changed inside the standing ledger issue itself.</li></ul>
+<p>It does not regenerate code or verify that generated output matches its source. That stays your CI&#x27;s job, and any tool claiming otherwise from the outside is guessing. The planned pricing is stated up front so the eventual offer has no surprises.</p>
+<table><thead><tr><th>Planned GenDrift pricing</th><th>Price</th></tr></thead><tbody><tr><td>One app</td><td>$49/mo per organization</td></tr><tr><td>Any 3 apps</td><td>$99/mo per organization</td></tr><tr><td>All apps, future ones included</td><td>$199/mo per organization</td></tr><tr><td>Trial</td><td>30-day free trial, no card up front</td></tr><tr><td>Founding pricing</td><td>Held while you stay subscribed</td></tr></tbody></table>
+<p>Try the manual version first: search your repositories for generated headers, then check how many of those paths your <code>.gitattributes</code> actually covers. See the other ledgers on <a href="https://apitory.com/">apitory.com</a> and the measurements behind them on the <a href="/blog">Apitory blog</a>.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3>How many generated files were unmarked in the measurement?</h3>
+<p>In Apitory&#x27;s December 13, 2026 measurement of five public repositories, 37% to 100% of detected generated files were not covered by <code>linguist-generated</code> marking, and four of the five repositories were at 100% unmarked.</p>
+<h3>Does unmarked generated code slow every pull request?</h3>
+<p>No. The median generated line share was 0 in all five measured repositories; the burden is episodic, concentrated in regeneration pull requests where more than half the changed lines are generated.</p>
+<h3>Does GenDrift regenerate code to check for drift?</h3>
+<p>No. GenDrift audits the marking itself across the organization and lists the unmarked files with a ready-to-paste <code>.gitattributes</code> patch; regenerating code and diffing the output stays with per-repository CI.</p>
+</div></main><p class="to-top"><a href="#top">▲ Top</a></p><footer>
+  <div class="cols">
+    <div>
+      <div class="brand"><img src="/logo-lockup-white.svg" alt="Apitory" class="logo-img"></div>
+      <p style="color:#8b8f97;font-size:14px;max-width:280px">Permission and a record for AI work. Ledgers, comparisons, measurements.</p>
+      <span style="display:inline-block;text-align:center;font-family:system-ui,sans-serif;line-height:1;margin-top:14px"><a href="https://tools.launchllama.co/products/pathguard" target="_blank" rel="noopener noreferrer" style="display:block;line-height:0;"><img src="https://tools.launchllama.co/featured-badge.png?v=2" alt="Launch Llama Tools" width="200" height="52" style="display:block;border:0;" /></a><a href="https://launchmcp.co/?utm_source=badge&utm_medium=referral" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:-2px;padding-top:0;font-size:7px;font-weight:600;color:#888;text-decoration:none;line-height:1;letter-spacing:0.02em;">Launch MCP</a></span>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <a href="/github-apps"><img src="/assets/logos/github.svg" alt=""><span>GitHub Apps</span></a>
+      <a href="/google-works"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span>Google Works</span></a>
+      <a href="/japanese-eval"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8"/><path d="M2 20h20"/></svg><span>Japanese Eval</span></a>
+      <a href="https://market.apitory.com/"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0ZM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0Z"/></svg><span>Apitory Market</span></a>
+      <a href="/compare/"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="7" height="14" rx="1.6"/><rect x="13.5" y="5" width="7" height="14" rx="1.6"/><path d="M7 9h.01M17 9h.01M7 13h.01M17 13h.01"/></svg><span>Compare articles</span></a>
+      <a href="/actors">Actors</a>
+      <a href="/support">Support</a>
+    </div>
+    <div>
+      <h4>For agents</h4>
+      <a href="/mcp-skills"><img src="/assets/logos/mcp-logo.svg" alt=""><span>MCP & Skills</span></a>
+      <a href="/blog" aria-current="page"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>Blog</span></a>
+    </div>
+    <div class="sns-list">
+      <h4>Follow</h4>
+      <a href="https://x.com/apitoryhq" target="_blank" rel="noopener"><img src="/assets/logos/x-mono.png" alt="">X</a>
+      <a href="https://bsky.app/profile/apitory.bsky.social" target="_blank" rel="noopener"><img src="/assets/logos/bluesky-mono.png" alt="">Bluesky</a>
+      <a href="https://www.threads.com/@apitoryhq" target="_blank" rel="noopener"><img src="/assets/logos/threads-mono.png" alt="">Threads</a>
+      <a href="https://www.linkedin.com/company/apitory" target="_blank" rel="noopener"><img src="/assets/logos/linkedin-mono.png" alt="">LinkedIn</a>
+      <a href="https://t.me/apitoryhq" target="_blank" rel="noopener"><img src="/assets/logos/telegram-mono.png" alt="">Telegram</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="/"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></svg><span>Company & status</span></a>
+      <a href="mailto:support@apitory.com" style="display:flex;align-items:center;gap:9px;color:#fff;font-size:15px;font-weight:500;padding:7px 0;text-decoration:none"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>support@apitory.com</a>
+    </div>
+  </div>
+  <div class="fine">
+    <span>Apitory</span>
+    <span style="margin-left:18px"><a href="https://serverdex.io/server/com-apitory-skill-finder?utm_source=serverdex" target="_blank" rel="noopener" style="color:#8b8f97;font-size:12px">Listed on Serverdex</a></span>
+    <span style="margin-left:auto">Status as of December 2026</span>
+  </div>
+</footer><script>
+var b=document.getElementById('burger'),p=document.getElementById('menu-panel');
+if(b&&p){b.addEventListener('click',function(){var o=p.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+document.addEventListener('click',function(e){if(p.classList.contains('open')&&!p.contains(e.target)&&!b.contains(e.target)){p.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){p.classList.remove('open');b.setAttribute('aria-expanded','false');}});}
+</script>
+</body></html>
