@@ -422,3 +422,6 @@ a.card{text-decoration:none;color:inherit;display:block;text-align:left}
 /* 2026-12-31 ナオ: ナビは全デバイスでハンバーガーのみ */
 nav#nav{display:none!important}
 .burger{display:inline-flex!important}
+
+footer .cols a>img.nic{width:16px;height:16px;flex:none;object-fit:contain}
+@media (max-width:640px){footer .cols{gap:28px 20px;padding:48px 20px 32px}footer .cols a{font-size:14px;white-space:nowrap}}
