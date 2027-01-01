@@ -496,3 +496,17 @@ footer .badge-launch .badge-sub{position:absolute;left:0;right:0;top:100%;margin
   footer .cols a,footer .sns-list a{font-size:14px}
   footer .foot-badges img.badge-img{height:28px}
 }
+
+/* table horizontal scroll + borders (Nao 2027-01-01: mobile tables scroll sideways, never crush by wrapping) */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:18px 0;border:1px solid var(--line-strong,#c9ced4);border-radius:12px;background:#fff}
+.table-scroll>table{display:table;min-width:600px;width:100%;border-collapse:collapse;margin:0}
+.table-scroll th,.table-scroll td{border:1px solid var(--line-strong,#c9ced4);padding:10px 12px;text-align:left;vertical-align:top}
+.table-scroll thead th{background:var(--surface-2,var(--wash,#f4f4f6))}
+body{overflow-x:clip}
+@media(max-width:860px){
+ .table-scroll>table.facts,.table-scroll>table.facts.summ{display:table;table-layout:auto}
+ .table-scroll>table.facts.summ tr{display:table-row;padding:0;border-top:0}
+ .table-scroll>table.facts.summ tr:first-child{display:table-row}
+ .table-scroll>table.facts.summ th,.table-scroll>table.facts.summ td{display:table-cell;width:auto;padding:10px 12px}
+ .table-scroll th,.table-scroll td{word-break:normal;overflow-wrap:normal}
+}

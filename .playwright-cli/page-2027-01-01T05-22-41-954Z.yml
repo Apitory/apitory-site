@@ -1,0 +1,191 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link [ref=e4] [cursor=pointer]:
+        - /url: /
+        - img "Apitory" [ref=e5]
+      - generic [ref=e6]:
+        - group "Language" [ref=e7]:
+          - link "EN" [ref=e8] [cursor=pointer]:
+            - /url: /
+          - link "JA" [ref=e9] [cursor=pointer]:
+            - /url: "/ja/"
+        - link "Contact" [ref=e10] [cursor=pointer]:
+          - /url: mailto:support@apitory.com
+        - button "Menu" [ref=e15] [cursor=pointer]
+  - main [ref=e19]:
+    - heading "Pricing" [level=1] [ref=e20]
+    - paragraph [ref=e21]: Every Apitory price on one page. Flat per organization, no per-seat pricing, 30-day free trial with no card on the app lines.
+    - heading "GitHub Apps" [level=2] [ref=e22]
+    - table [ref=e24]:
+      - rowgroup [ref=e25]:
+        - row [ref=e26]:
+          - columnheader "Plan" [ref=e27]
+          - columnheader "Monthly" [ref=e28]
+          - columnheader "Yearly" [ref=e29]
+          - columnheader "What it covers" [ref=e30]
+      - rowgroup [ref=e31]:
+        - row [ref=e32]:
+          - cell "Single app" [ref=e33]
+          - cell [ref=e34]:
+            - strong [ref=e35]: $49/mo
+          - cell "$490/yr" [ref=e36]
+          - cell "One GitHub App for your organization" [ref=e37]
+        - row [ref=e38]:
+          - cell "Pick 3" [ref=e39]
+          - cell [ref=e40]:
+            - strong [ref=e41]: $99/mo
+          - cell "$990/yr" [ref=e42]
+          - cell "Any three GitHub Apps" [ref=e43]
+        - row [ref=e44]:
+          - cell "All-in Founding" [ref=e45]
+          - cell [ref=e46]:
+            - strong [ref=e47]: $199/mo
+          - cell "$1,990/yr" [ref=e48]
+          - cell "Every app, future apps included, price held" [ref=e49]
+        - row [ref=e50]:
+          - cell "MinuteLeak" [ref=e51]
+          - cell [ref=e52]:
+            - strong [ref=e53]: $10/mo
+          - cell "$100/yr" [ref=e54]
+          - cell "Actions minutes ledger, priced on its own" [ref=e55]
+    - paragraph [ref=e56]:
+      - text: "Status: in Marketplace review. PathGuard is live and free. See"
+      - link "GitHub Apps" [ref=e57] [cursor=pointer]:
+        - /url: /github-apps
+      - text: .
+    - heading "Google Works" [level=2] [ref=e58]
+    - table [ref=e60]:
+      - rowgroup [ref=e61]:
+        - row [ref=e62]:
+          - columnheader "Plan" [ref=e63]
+          - columnheader "Price" [ref=e64]
+          - columnheader "What it covers" [ref=e65]
+      - rowgroup [ref=e66]:
+        - row [ref=e67]:
+          - cell "Organization flat" [ref=e68]
+          - cell [ref=e69]:
+            - strong [ref=e70]: $49/org per month
+          - cell "One Google Workspace app for the whole organization, annual billing at 10x monthly" [ref=e71]
+    - paragraph [ref=e72]:
+      - text: "Status: in preparation. See"
+      - link "Google Works" [ref=e73] [cursor=pointer]:
+        - /url: /google-works
+      - text: .
+    - heading "Japanese LLM evaluation" [level=2] [ref=e74]
+    - table [ref=e76]:
+      - rowgroup [ref=e77]:
+        - row [ref=e78]:
+          - columnheader "Offer" [ref=e79]
+          - columnheader "Price" [ref=e80]
+          - columnheader "What it covers" [ref=e81]
+      - rowgroup [ref=e82]:
+        - row [ref=e83]:
+          - cell "Individual evaluation, first 3 companies" [ref=e84]
+          - cell [ref=e85]:
+            - strong [ref=e86]: ¥98,000
+            - text: excl. tax
+          - cell "150 questions, 3 models, report in 14 days" [ref=e87]
+        - row [ref=e88]:
+          - cell "Individual evaluation, regular" [ref=e89]
+          - cell "¥298,000 excl. tax" [ref=e90]
+          - cell "150 questions, 3 models, report in 14 days" [ref=e91]
+    - paragraph [ref=e92]:
+      - text: See
+      - link "Japanese evaluation" [ref=e93] [cursor=pointer]:
+        - /url: /japanese-eval
+      - text: for the measured 600-question results behind this offer.
+    - heading "Shop" [level=2] [ref=e94]
+    - paragraph [ref=e95]:
+      - text: Downloadable kits and services on Coconala and BOOTH, paid items from
+      - strong [ref=e96]: ¥1,980
+      - text: ", plus free items. Every item and price is listed in the"
+      - link "Shop" [ref=e97] [cursor=pointer]:
+        - /url: /shop
+      - text: .
+    - heading "Questions people ask about pricing" [level=2] [ref=e98]
+    - heading "Is there a free trial?" [level=3] [ref=e99]
+    - paragraph [ref=e100]: Yes. App plans start with a 30-day free trial and no card up front.
+    - heading "Is pricing per seat?" [level=3] [ref=e101]
+    - paragraph [ref=e102]: No. GitHub Apps and Google Works are flat per organization, so the cost does not grow with headcount.
+    - heading "Where do I buy today?" [level=3] [ref=e103]
+    - paragraph [ref=e104]: Shop items are on sale now on Coconala and BOOTH. App lines open as each Marketplace review completes; the status label on this page says where each line stands.
+    - paragraph [ref=e105]:
+      - text: By
+      - link "Apitory" [ref=e106] [cursor=pointer]:
+        - /url: /author/apitory
+      - text: · Last updated 2027-01-01
+  - contentinfo [ref=e107]:
+    - generic [ref=e108]:
+      - generic [ref=e109]:
+        - img "Apitory" [ref=e110]
+        - paragraph [ref=e111]: Permission and records for AI work. Ledgers, comparisons, measurements.
+      - generic [ref=e112]:
+        - generic [ref=e113]:
+          - heading "Services" [level=4] [ref=e114]
+          - link "GitHub Apps" [ref=e115] [cursor=pointer]:
+            - /url: /github-apps
+          - link "Google Works" [ref=e117] [cursor=pointer]:
+            - /url: /google-works
+          - link "Japanese Eval" [ref=e124] [cursor=pointer]:
+            - /url: /japanese-eval
+          - link "Apitory Market" [ref=e128] [cursor=pointer]:
+            - /url: https://market.apitory.com/
+          - link "Compare articles" [ref=e132] [cursor=pointer]:
+            - /url: "/compare/"
+        - generic [ref=e138]:
+          - heading "For agents" [level=4] [ref=e139]
+          - link "MCP & Skills" [ref=e140] [cursor=pointer]:
+            - /url: /mcp-skills
+          - link "Blog" [ref=e142] [cursor=pointer]:
+            - /url: /blog
+          - link "Actors" [ref=e147] [cursor=pointer]:
+            - /url: /actors
+        - generic [ref=e152]:
+          - heading "Follow" [level=4] [ref=e153]
+          - link "X" [ref=e154] [cursor=pointer]:
+            - /url: https://x.com/apitoryhq
+          - link "Bluesky" [ref=e155] [cursor=pointer]:
+            - /url: https://bsky.app/profile/apitory.bsky.social
+          - link "Threads" [ref=e156] [cursor=pointer]:
+            - /url: https://www.threads.com/@apitoryhq
+          - link "LinkedIn" [ref=e157] [cursor=pointer]:
+            - /url: https://www.linkedin.com/company/apitory
+          - link "Telegram" [ref=e158] [cursor=pointer]:
+            - /url: https://t.me/apitoryhq
+        - generic [ref=e159]:
+          - heading "Company" [level=4] [ref=e160]
+          - link "Company & status" [ref=e161] [cursor=pointer]:
+            - /url: /about
+          - link "Pricing" [ref=e165] [cursor=pointer]:
+            - /url: /pricing
+          - link "Author" [ref=e170] [cursor=pointer]:
+            - /url: /author/apitory
+          - link "Changelog" [ref=e174] [cursor=pointer]:
+            - /url: /changelog
+          - link "Privacy Policy" [ref=e179] [cursor=pointer]:
+            - /url: /privacy
+          - link "Legal Disclosure" [ref=e183] [cursor=pointer]:
+            - /url: /legal
+          - link "Support" [ref=e188] [cursor=pointer]:
+            - /url: /support
+          - link "support@apitory.com" [ref=e194] [cursor=pointer]:
+            - /url: mailto:support@apitory.com
+    - generic [ref=e199]:
+      - generic [ref=e200]: Apitory
+      - link "Listed on Serverdex" [ref=e202] [cursor=pointer]:
+        - /url: https://serverdex.io/server/com-apitory-skill-finder?utm_source=serverdex
+      - generic [ref=e203]: Status as of December 2026
+    - generic [ref=e204]:
+      - generic [ref=e205]:
+        - link [ref=e206] [cursor=pointer]:
+          - /url: https://tools.launchllama.co/products/pathguard
+          - img "Launch Llama Tools" [ref=e207]
+        - link "Launch MCP" [ref=e208] [cursor=pointer]:
+          - /url: https://launchmcp.co/?utm_source=badge&utm_medium=referral
+      - link [ref=e209] [cursor=pointer]:
+        - /url: https://startupbase.io/
+        - img "StartupBase Verified Badge" [ref=e210]
+      - link [ref=e211] [cursor=pointer]:
+        - /url: https://nicklaunches.com/products/pathguard-by-apitory/
+        - img "Featured on Nick Launches" [ref=e212]
