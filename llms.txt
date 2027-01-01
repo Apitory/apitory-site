@@ -4,6 +4,7 @@
 
 ## Blog
 
+- [GitHub Actionsの請求、重複runと取消済みrunでいくら消えてるか数えた](https://apitory.com/blog/github-actions-billing-duplicate-cancelled-runs): GitHub Actions minutes costを、重複runと取消済みrunに分けて数えた。3リポジトリ30日で168,349分のうち6,148分、3.7%が成果なしの分数だった。 (published 2027-01-01, by Apitory)
 - [How many test fixtures are twins that drifted apart?](https://apitory.com/blog/how-many-test-fixtures-are-twins-that-drifted-apart): Measured December 13, 2026: babel had 184 diverged fixture twins, jest 29, and pytest none in 22 fixtures. The copies that no longer match are the ones to find. (published 2027-01-01, by Apitory)
 - [How many generated files are not marked generated?](https://apitory.com/blog/how-many-generated-files-are-not-marked-generated): Measured December 13, 2026: in five public repositories, 37% to 100% of detected generated files were not covered by linguist-generated marking. (published 2026-12-31, by Apitory)
 - [Your labels do not match across repos](https://apitory.com/blog/your-labels-do-not-match-across-repos): Measured December 11, 2026: 98 of 100 sampled repositories across five large organizations had label sets drifted from their organization's common set. (published 2026-12-30, by Apitory)
@@ -46,3 +47,4 @@
 - [https://apitory.com/compare/claude-accounting-prompt](https://apitory.com/compare/claude-accounting-prompt)
 - [https://apitory.com/compare/notta-vs-tldv](https://apitory.com/compare/notta-vs-tldv)
 - [https://apitory.com/compare/ai-meeting-jargon](https://apitory.com/compare/ai-meeting-jargon)
+- [https://apitory.com/compare/notta-cancel-auto-renew](https://apitory.com/compare/notta-cancel-auto-renew)
