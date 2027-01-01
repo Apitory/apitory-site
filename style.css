@@ -510,3 +510,5 @@ body{overflow-x:clip}
  .table-scroll>table.facts.summ th,.table-scroll>table.facts.summ td{display:table-cell;width:auto;padding:10px 12px}
  .table-scroll th,.table-scroll td{word-break:normal;overflow-wrap:normal}
 }
+
+img.blog-cover{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);margin:22px 0 8px}
