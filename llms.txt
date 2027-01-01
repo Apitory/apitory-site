@@ -48,3 +48,9 @@
 - [https://apitory.com/compare/notta-vs-tldv](https://apitory.com/compare/notta-vs-tldv)
 - [https://apitory.com/compare/ai-meeting-jargon](https://apitory.com/compare/ai-meeting-jargon)
 - [https://apitory.com/compare/notta-cancel-auto-renew](https://apitory.com/compare/notta-cancel-auto-renew)
+
+## Pages
+
+- [Pricing](https://apitory.com/pricing): Every Apitory price on one page — GitHub Apps, Google Works, Japanese evaluation, Shop.
+- [Apitory (author)](https://apitory.com/author/apitory): Who publishes this site and how the numbers are measured.
+- [Changelog](https://apitory.com/changelog): What changed on apitory.com and in Apitory products, newest first.
