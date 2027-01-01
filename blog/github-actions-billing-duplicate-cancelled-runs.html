@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GitHub Actionsの請求、重複runと取消済みrunでいくら消えてるか数えた — Apitory</title><meta name="description" content="GitHub Actions minutes costを、重複runと取消済みrunに分けて数えた。3リポジトリ30日で168,349分のうち6,148分、3.7%が成果なしの分数だった。"><link rel="icon" type="image/x-icon" href="/favicon.ico?v=3"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><meta property="og:type" content="website"><meta property="og:site_name" content="Apitory"><meta property="og:title" content="GitHub Actionsの請求、重複runと取消済みrunでいくら消えてるか数えた — Apitory"><meta property="og:description" content="GitHub Actions minutes costを、重複runと取消済みrunに分けて数えた。3リポジトリ30日で168,349分のうち6,148分、3.7%が成果なしの分数だった。"><meta property="og:url" content="https://apitory.com/blog/github-actions-billing-duplicate-cancelled-runs"><meta property="og:image" content="https://apitory.com/blog-assets/cover-actions-billing-duplicate-cancelled.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@apitoryhq"><meta name="twitter:title" content="GitHub Actionsの請求、重複runと取消済みrunでいくら消えてるか数えた — Apitory"><meta name="twitter:description" content="GitHub Actions minutes costを、重複runと取消済みrunに分けて数えた。3リポジトリ30日で168,349分のうち6,148分、3.7%が成果なしの分数だった。"><meta name="twitter:image" content="https://apitory.com/blog-assets/cover-actions-billing-duplicate-cancelled.webp"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "GitHub Actionsの請求、重複runと取消済みrunでいくら消えてるか数えた", "description": "GitHub Actions minutes costを、重複runと取消済みrunに分けて数えた。3リポジトリ30日で168,349分のうち6,148分、3.7%が成果なしの分数だった。", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "Apitory", "url": "https://apitory.com/", "logo": "https://apitory.com/logo-mark.svg", "email": "support@apitory.com"}, "publisher": {"@type": "Organization", "name": "Apitory", "url": "https://apitory.com/", "logo": "https://apitory.com/logo-mark.svg", "email": "support@apitory.com"}, "mainEntityOfPage": "https://apitory.com/blog/github-actions-billing-duplicate-cancelled-runs", "image": "https://apitory.com/blog-assets/cover-actions-billing-duplicate-cancelled.webp"}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css?v=60"><link rel="canonical" href="https://apitory.com/blog/github-actions-billing-duplicate-cancelled-runs"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GitHub Actionsの重複runと取消済みrunは、どれくらい請求に乗りますか？", "acceptedAnswer": {"@type": "Answer", "text": "3つの大規模リポジトリの30日分では、取消済みrunと再実行を合わせて6,148分で、全168,349分の3.7%でした。当時の定価換算では合計1,010.09ドルのうち36.89ドルです。"}}, {"@type": "Question", "name": "失敗したrunの分数も無駄に入れるべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "失敗runは16,723分、当時の定価換算で100.34ドルでした。ただし失敗は判定結果を残すため、取消済み・再実行と混ぜると見出しは3.7%から13.6%へ膨らみます。分けて数えるのが正確です。"}}, {"@type": "Question", "name": "同じコードを3回テストする重複は、どう起きますか？", "acceptedAnswer": {"@type": "Answer", "text": "実測した1件では、pull request、マージキュー、mainへのpushで同じファイルツリーを3回テストしました。キューのrunだけで21分、約333 runner-minutesを、既に判定済みの結果の繰り返しに使いました。"}}, {"@type": "Question", "name": "GitHub Actionsの分数はどう切り上げられますか？", "acceptedAnswer": {"@type": "Answer", "text": "GitHub公式ドキュメントは、各jobの分数と端数を最も近い整数分へ切り上げると明記しています。2027-01-01確認の標準runner単価はLinux 2-coreが1分0.006ドル、Windows 2-coreが0.010ドル、macOSが0.062ドルです。"}}, {"@type": "Question", "name": "この36.89ドルは実際に支払われた金額ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。測定したリポジトリは公開リポジトリで、標準のGitHub-hosted runnerは無料です。ドル額は、同じ分数を非公開リポジトリで使った場合の当時の定価換算です。"}}]}</script></head><body class="inner"><div class="bgfx"></div><header>
+  <div class="bar">
+    <a class="logo" href="/ja/">
+      <img src="/logo-lockup.svg" alt="Apitory" class="logo-img">
+    </a>
+    <nav id="nav" aria-label="サービス">
+      <a href="/ja/github-apps"><img class="nic" src="/assets/logos/github.svg" alt=""><span>GitHub Apps</span></a>
+      <a href="/ja/google-works"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span>Google Works</span></a>
+      <a href="/ja/japanese-eval"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8"/><path d="M2 20h20"/></svg><span>日本語評価</span></a>
+      <a href="https://market.apitory.com/"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0ZM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0Z"/></svg><span>Apitory Market</span></a>
+      <a href="/compare/"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="7" height="14" rx="1.6"/><rect x="13.5" y="5" width="7" height="14" rx="1.6"/><path d="M7 9h.01M17 9h.01M7 13h.01M17 13h.01"/></svg><span>比較記事</span></a>
+      <a href="/ja/mcp-skills"><img class="nic" src="/assets/logos/mcp-logo.svg" alt=""><span>MCP・スキル</span></a>
+      <a href="/blog" aria-current="page"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>ブログ</span></a>
+    </nav>
+    <div class="head-right">
+      <div class="lang" role="group" aria-label="Language">
+        <a href="/" hreflang="en">EN</a>
+        <a href="/ja/" hreflang="ja" aria-current="true">JA</a>
+      </div>
+      <a class="btn cta-head" href="mailto:support@apitory.com"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg><span>連絡する</span></a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu-panel"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="menu-panel" id="menu-panel">
+    <p class="menu-cap">サービス</p>
+    <div class="menu-links">
+      <a href="/ja/github-apps"><img class="nic" src="/assets/logos/github.svg" alt=""><span>GitHub Apps</span><span class="arr" aria-hidden="true">→</span></a>
+      <a href="/ja/google-works"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></span><span>Google Works</span><span class="arr" aria-hidden="true">→</span></a>
+      <a href="/ja/japanese-eval"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8"/><path d="M2 20h20"/></svg></span><span>日本語評価</span><span class="arr" aria-hidden="true">→</span></a>
+      <a href="https://market.apitory.com/"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0ZM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0Z"/></svg></span><span>Apitory Market</span><span class="arr" aria-hidden="true">→</span></a>
+      <a href="/compare/"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="7" height="14" rx="1.6"/><rect x="13.5" y="5" width="7" height="14" rx="1.6"/><path d="M7 9h.01M17 9h.01M7 13h.01M17 13h.01"/></svg></span><span>比較記事</span><span class="arr" aria-hidden="true">→</span></a>
+      <a href="/ja/mcp-skills"><img class="nic" src="/assets/logos/mcp-logo.svg" alt=""><span>MCP・スキル</span><span class="arr" aria-hidden="true">→</span></a>
+      <a href="/blog" aria-current="page"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span>ブログ</span><span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <p class="menu-cap">発信先</p>
+    <div class="menu-sns">
+      <a href="https://x.com/apitoryhq" target="_blank" rel="noopener"><img src="/assets/logos/x-mono.png" alt="">X</a>
+      <a href="https://bsky.app/profile/apitory.bsky.social" target="_blank" rel="noopener"><img src="/assets/logos/bluesky-mono.png" alt="">Bluesky</a>
+      <a href="https://www.threads.com/@apitoryhq" target="_blank" rel="noopener"><img src="/assets/logos/threads-mono.png" alt="">Threads</a>
+      <a href="https://www.linkedin.com/company/apitory" target="_blank" rel="noopener"><img src="/assets/logos/linkedin-mono.png" alt="">LinkedIn</a>
+      <a href="https://t.me/apitoryhq" target="_blank" rel="noopener"><img src="/assets/logos/telegram-mono.png" alt="">Telegram</a>
+    </div>
+    <div class="menu-foot">
+      <div class="lang" role="group" aria-label="Language">
+        <a href="/" hreflang="en">EN</a>
+        <a href="/ja/" hreflang="ja" aria-current="true">JA</a>
+      </div>
+      <a class="btn" href="mailto:support@apitory.com" style="height:44px"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg><span>連絡する</span></a>
+    </div>
+  </div>
+</header><main><p><a href="/blog">&larr; All posts</a></p><div class="article-body blog-body"><h1>GitHub Actionsの請求、重複runと取消済みrunでいくら消えてるか数えた</h1><p class="tag">By Apitory · Published 2027-01-01 · Last updated 2027-01-01</p><img class="cover" src="/blog-assets/cover-actions-billing-duplicate-cancelled.webp" alt="Editorial collage: a monochrome worker with tiny scissors facing a giant avalanche of identical blank duplicate receipts on a bright orange background" width="1536" height="864">
+<p><strong>結論から言うと、</strong>GitHub Actions minutes costのうち、成果が残らない分数は測れる。3つの大規模リポジトリの30日分、合計<strong>168,349分</strong>をrunの終わり方で分けると、取消済みrunと再実行は合わせて<strong>6,148分、全体の3.7%</strong>だった。当時の定価換算で<strong>36.89ドル</strong>、全体1,010.09ドルの一部である。取消は作業を止めるが、そこまでに使った分数は請求から消えない。再実行も同じで、同じjobをもう一度回した分がそのまま乗る。</p>
+<h2 id="how-we-counted">どう数えたか：終わり方で分ける</h2>
+<p>GitHubの利用量画面は、分数をworkflow・job・リポジトリ・runner種別で見せる。runがどう終わったかでは分けてくれない。そこで請求と同じ考え方で数え直した。各jobの実時間を分単位に切り上げ、runner種別で重み付けし（当時の測定ではLinux 1倍、Windows 2倍、macOS 10倍、self-hosted 0倍）、全ての分数をrunの結論ごとに振り分けた。測定環境は公開リポジトリ3件、30日分である。</p>
+<pre>リポジトリ          合計分    成功     失敗    取消済み   再実行
+microsoft/vscode     124,517  110,881  11,034      2,602    2,445
+getsentry/sentry       5,722    5,121     301        300       87
+facebook/react        38,110   32,039   5,388        683       31
+合計                 168,349  148,041  16,723      3,585    2,564</pre>
+<p>再実行の分数は成功・失敗の列にも含まれる。再実行したrunも最後は成功か失敗で終わるからだ。二重に数えずに合わせると、取消済み＋再実行が冒頭の6,148分になる。内訳の型はリポジトリで全く違う。VS Codeは取消32件で2,602分、1件あたり約81分を捨てていた。Sentryは取消109件で合計300分、1件あたり3分未満である。Reactは取消7件で683分だった。頻繁で小さい取消は、古いpushを早く止める健全な動きのことが多い。稀で大きい取消は、長いjobが終わり近くで死に、費用の大半を使い切った後に消える形である。合計だけ見ても、どちらなのかは分からない。</p>
+<h2 id="duplicate-runs">重複run：同じツリーを3回テストした実測</h2>
+<p>重複は再実行だけではない。別の公開リポジトリで実測した1件では、1つのpull requestが、pull request上、マージキュー内、mainへのpush時と、同じファイルツリーを3回テストした。pull requestのrunは28分、約484 runner-minutes。キューのrunだけで21分、約333 runner-minutesを使い、既に判定済みの結果を繰り返した。mainが動いていなかったため、キューが作った新しいcommitのツリーは、pull requestがテスト済みのツリーと同一だった。チェック結果はcommitごとに保存されるので、新しいcommitでは必須チェックが全て再実行される。</p>
+<p>ここには境界がある。キューのrunが純粋な繰り返しになるのは、pull requestの最後の成功以降mainが動いておらず、キューのエントリがそのpull request単独の時だけだ。複数のpull requestが絡めば、キューは新しい組み合わせをテストしており、それは作者が手でrebaseして全部回し直す作業の置き換えになる。同じリポジトリで直前にマージされた25件のpull requestは、CI runが1件あたり1〜16回、中央値4回だった。そのうち何回がmain追随のための回し直しだったかは記録に残っていない。新しいコードをテストしたrunと、順番が変わっただけのrunを分けることが、重複を測る核心である。詳しくは<a href="/blog/the-same-tests-ran-three-times">同じテストが同じツリーで3回走った実測</a>と<a href="/blog/cancelled-ci-runs-still-cost-you-minutes">取消済みCI runの分数の実測</a>に書いた。</p>
+<h2 id="failed-minutes">失敗した分数を無駄に入れない理由</h2>
+<p>失敗の列は取消より大きい。16,723分、当時の定価換算で100.34ドルである。これを無駄に足せば見出しは3.7%から13.6%になる。足さない。失敗したrunは、出荷前に本物のバグを捕まえたことが多い。判定という成果が残る。取消済みrunは何も残さず、再実行は同じ結果を2回買う。失敗を判断の余地がある列として分け、明確な無駄と混ぜないことが、この数え方の規律である。失敗を折り込んだ単一の「無駄率」を出す集計は、見出しを良く見せるために混ぜている。</p>
+<h2 id="official-billing">公式の課金仕様と、単価の現在地</h2>
+<p>GitHub公式ドキュメント（Actions runner pricing、2027-01-01確認）は、各jobの分数と端数を最も近い整数分へ切り上げると明記している。短いjobが多いほど、この切り上げが効く。同ページの標準runner単価は、Linux 2-coreが1分0.006ドル、Windows 2-coreが0.010ドル、macOS 3-core/4-coreが0.062ドルである（出典: <a href="https://docs.github.com/en/enterprise-server@3.22/billing/reference/actions-runner-pricing">GitHub Docs「Actions runner pricing」</a>）。</p>
+<p>この記事のドル額は、測定当時（2026-12-13公開の実測記事）の定価、Linux 1分0.008ドル、Windows 0.016ドル、macOS 0.08ドルで換算した値である。単価は変わる。分数と割合は変わらない。だから自社の請求を読む時は、まず分数を終わり方で分け、金額は現在の単価で掛け直すのが正しい順序になる。もう1つ、測定した3リポジトリは公開リポジトリで、標準のGitHub-hosted runnerは無料である。36.89ドルを誰かが支払ったわけではない。同じ分数を非公開リポジトリで使った場合の換算である。runnerのラベルからサイズが分からないjobは、そのOSの標準単価で価格付けしたため、ドル額は下限として読む。</p>
+<h2 id="read-your-own-bill">自社の請求をこの形で読む手順</h2>
+<ul>
+<li>直近1か月のrunを、結論（成功・失敗・取消済み）で分ける。</li>
+<li>再実行されたrunの分数を別に数え、成功・失敗の列と二重に足さない。</li>
+<li>jobごとに分単位へ切り上げ、runner種別の単価を掛ける。</li>
+<li>取消済み分数が少数の長いjobに集中していれば、concurrency設定と、pushごとにフルマトリクスを回す条件を見る。</li>
+<li>再実行が1つのworkflowに集中していれば、そのworkflowの不安定さ（flaky）の価格として読む。</li>
+<li>マージキューを使っていれば、判定済みツリーを再テストしたrunの回数を数える。</li>
+</ul>
+<p>この振り分けこそ、利用量画面がやってくれない部分であり、どこに手を入れるかを決める部分である。</p>
+<h2 id="audit-offer">数える作業を任せたいチームへ</h2>
+<p>GitHub Actionsの請求が月9万円級のチーム向けに、重複run・取消済みrun・再実行の分数を分けて数えるActions監査を<strong>9,800円</strong>で用意している。請求の総額ではなく、成果が残らない分数がどこに集中しているかを出す監査である。詳細は<a href="https://apitory.com/shop">Apitory Shop</a>に置いた。</p>
+<h2 id="frequently-asked-questions">よくある質問</h2><h3>GitHub Actionsの重複runと取消済みrunは、どれくらい請求に乗りますか？</h3><p>3つの大規模リポジトリの30日分では、取消済みrunと再実行を合わせて6,148分で、全168,349分の3.7%でした。当時の定価換算では合計1,010.09ドルのうち36.89ドルです。</p><h3>失敗したrunの分数も無駄に入れるべきですか？</h3><p>失敗runは16,723分、当時の定価換算で100.34ドルでした。ただし失敗は判定結果を残すため、取消済み・再実行と混ぜると見出しは3.7%から13.6%へ膨らみます。分けて数えるのが正確です。</p><h3>同じコードを3回テストする重複は、どう起きますか？</h3><p>実測した1件では、pull request、マージキュー、mainへのpushで同じファイルツリーを3回テストしました。キューのrunだけで21分、約333 runner-minutesを、既に判定済みの結果の繰り返しに使いました。</p><h3>GitHub Actionsの分数はどう切り上げられますか？</h3><p>GitHub公式ドキュメントは、各jobの分数と端数を最も近い整数分へ切り上げると明記しています。2027-01-01確認の標準runner単価はLinux 2-coreが1分0.006ドル、Windows 2-coreが0.010ドル、macOSが0.062ドルです。</p><h3>この36.89ドルは実際に支払われた金額ですか？</h3><p>いいえ。測定したリポジトリは公開リポジトリで、標準のGitHub-hosted runnerは無料です。ドル額は、同じ分数を非公開リポジトリで使った場合の当時の定価換算です。</p></div></main><p class="to-top"><a href="#top">▲ Top</a></p><footer>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <img src="/logo-lockup-white.svg" alt="Apitory" class="logo-img">
+      <p class="foot-tag">AIの仕事に、許可と記録を。台帳と比較と実測。</p>
+    </div>
+    <div class="cols">
+    <div>
+      <h4>サービス</h4>
+      <a href="/ja/github-apps" class="foot-hl"><img class="nic" src="/assets/logos/github.svg" alt=""><span>GitHub Apps</span></a>
+      <a href="/ja/google-works"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span>Google Works</span></a>
+      <a href="/ja/japanese-eval"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8"/><path d="M2 20h20"/></svg><span>日本語評価</span></a>
+      <a href="https://market.apitory.com/"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0ZM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0Z"/></svg><span>Apitory Market</span></a>
+      <a href="/compare/"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="7" height="14" rx="1.6"/><rect x="13.5" y="5" width="7" height="14" rx="1.6"/><path d="M7 9h.01M17 9h.01M7 13h.01M17 13h.01"/></svg><span>比較記事</span></a>
+    </div>
+    <div>
+      <h4>エージェント向け</h4>
+      <a href="/ja/mcp-skills" class="foot-hl"><img class="nic" src="/assets/logos/mcp-logo.svg" alt=""><span>MCP・スキル</span></a>
+      <a href="/blog" aria-current="page"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>ブログ</span></a>
+      <a href="/actors"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2.5"/><path d="M12 8V4M12 4h.01"/><path d="M9 13.5h.01M15 13.5h.01"/><path d="M9.5 17h5"/></svg><span>Actors</span></a>
+    </div>
+    <div class="sns-list">
+      <h4>発信先</h4>
+      <a href="https://x.com/apitoryhq" target="_blank" rel="noopener"><img src="/assets/logos/x-mono.png" alt="">X</a>
+      <a href="https://bsky.app/profile/apitory.bsky.social" target="_blank" rel="noopener"><img src="/assets/logos/bluesky-mono.png" alt="">Bluesky</a>
+      <a href="https://www.threads.com/@apitoryhq" target="_blank" rel="noopener"><img src="/assets/logos/threads-mono.png" alt="">Threads</a>
+      <a href="https://www.linkedin.com/company/apitory" target="_blank" rel="noopener"><img src="/assets/logos/linkedin-mono.png" alt="">LinkedIn</a>
+      <a href="https://t.me/apitoryhq" target="_blank" rel="noopener"><img src="/assets/logos/telegram-mono.png" alt="">Telegram</a>
+    </div>
+    <div>
+      <h4>会社</h4>
+      <a href="/about"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></svg><span>会社情報・状態</span></a>
+      <a href="/privacy"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/></svg><span>Privacy Policy</span></a>
+      <a href="/legal"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4M9 12h6M9 16h6"/></svg><span>特定商取引法に基づく表記</span></a>
+      <a href="/support"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></svg><span>サポート</span></a>
+      <a href="mailto:support@apitory.com"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg><span>support@apitory.com</span></a>
+    </div>
+    </div>
+  </div>
+  <div class="fine">
+    <span>Apitory</span>
+    <span style="margin-left:18px"><a href="https://serverdex.io/server/com-apitory-skill-finder?utm_source=serverdex" target="_blank" rel="noopener" style="color:#8b8f97;font-size:12px">Listed on Serverdex</a></span>
+    <span style="margin-left:auto">2026年12月時点</span>
+  </div>
+  <div class="foot-badges">
+      <span class="badge-launch"><a href="https://tools.launchllama.co/products/pathguard" target="_blank" rel="noopener noreferrer"><img src="/assets/badges/launch-llama.png" alt="Launch Llama Tools" width="200" height="52" class="badge-img"></a><a class="badge-sub" href="https://launchmcp.co/?utm_source=badge&utm_medium=referral" target="_blank" rel="noopener noreferrer">Launch MCP</a></span>
+      <a href="https://startupbase.io/" target="_blank" rel="noopener"><img src="/assets/badges/startupbase.png" alt="StartupBase Verified Badge" width="232" height="36" class="badge-img"></a>
+      <a href="https://nicklaunches.com/products/pathguard-by-apitory/" target="_blank" rel="noopener"><img src="/assets/badges/nick-launches.png" alt="Featured on Nick Launches" width="240" height="56" class="badge-img"></a>
+  </div>
+</footer><script>
+var b=document.getElementById('burger'),p=document.getElementById('menu-panel');
+if(b&&p){b.addEventListener('click',function(){var o=p.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+document.addEventListener('click',function(e){if(p.classList.contains('open')&&!p.contains(e.target)&&!b.contains(e.target)){p.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){p.classList.remove('open');b.setAttribute('aria-expanded','false');}});}
+</script>
+</body></html>
