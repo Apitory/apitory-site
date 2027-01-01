@@ -4,6 +4,7 @@
 
 ## Blog
 
+- [How many test fixtures are twins that drifted apart?](https://apitory.com/blog/how-many-test-fixtures-are-twins-that-drifted-apart): Measured December 13, 2026: babel had 184 diverged fixture twins, jest 29, and pytest none in 22 fixtures. The copies that no longer match are the ones to find. (published 2027-01-01, by Apitory)
 - [How many generated files are not marked generated?](https://apitory.com/blog/how-many-generated-files-are-not-marked-generated): Measured December 13, 2026: in five public repositories, 37% to 100% of detected generated files were not covered by linguist-generated marking. (published 2026-12-31, by Apitory)
 - [Your labels do not match across repos](https://apitory.com/blog/your-labels-do-not-match-across-repos): Measured December 11, 2026: 98 of 100 sampled repositories across five large organizations had label sets drifted from their organization's common set. (published 2026-12-30, by Apitory)
 - [How many doc code examples no longer parse?](https://apitory.com/blog/how-many-code-examples-in-your-docs-no-longer-parse): Measured December 13, 2026: 2 of 1,030 code examples in six flagship repos were statically broken, and 280 (27.2%) could not be judged statically at all. (published 2026-12-29, by Apitory)
