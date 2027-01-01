@@ -1,0 +1,131 @@
+{
+ "metadata": {
+  "schema_version": "1.0",
+  "content_type": "data_product_catalog",
+  "last_verified_at": "2027-01-02",
+  "author": {
+   "name": "Apitory",
+   "entity_id": "https://apitory.com/author/apitory"
+  },
+  "provenance": {
+   "methodology": "Prices, contents and measured figures are taken from the product records checked on last_verified_at. Free preview fields are public; the full file is delivered by Gumroad after purchase. Products marked payout_pending are registered as Gumroad drafts and are not purchasable until payout connection and publication are complete.",
+   "raw_data_hash": "sha256:8096bb71f63ac95647a5cefaa604830960e09060412b4ecb27ca9c8ce02c8ecf",
+   "hash_scope": "products array of data-products.json"
+  }
+ },
+ "summary": {
+  "core_finding": "Free previews are public. Full files are delivered by Gumroad after purchase; payout_pending products are not purchasable yet."
+ },
+ "mcp": {
+  "endpoint": "https://apitory.com/mcp",
+  "tool": "list_data_products"
+ },
+ "products": [
+  {
+   "currency": "USD",
+   "id": "japanese-llm-eval-kit",
+   "preview": {
+    "core_finding": "600 measured Japanese business-document tasks with scoring code; top model 68.0% on the hardened integrated set.",
+    "includes": [
+     "task data",
+     "scoring code",
+     "measured report",
+     "procedure",
+     "license"
+    ],
+    "sample": "Methodology and headline scores are public in the blog and product description; full task data is in the paid file."
+   },
+   "price_usd": 129,
+   "purchase_url": "https://apitory.gumroad.com/l/jcbyto",
+   "status": "payout_pending",
+   "title": "Japanese LLM Document Evaluation Kit"
+  },
+  {
+   "currency": "USD",
+   "id": "excel-automation-kit",
+   "preview": {
+    "core_finding": "Three Python kits: invoice PDF to Excel with arithmetic checks, CSV reconciliation, web table to Excel.",
+    "includes": [
+     "3 tools",
+     "sample input",
+     "sample output"
+    ],
+    "sample": "Sample counts and checks are stated in the product description; runnable kits are in the paid file."
+   },
+   "price_usd": 69,
+   "purchase_url": "https://apitory.gumroad.com/l/owxdtg",
+   "status": "payout_pending",
+   "title": "Excel Automation Kit, 3 Tools"
+  },
+  {
+   "currency": "USD",
+   "id": "agent-skills-bundle",
+   "preview": {
+    "core_finding": "300 agent skills in 20 bundles with searchable index and setup guide; skill texts are MIT-licensed.",
+    "includes": [
+     "20 bundles",
+     "index",
+     "setup guide"
+    ],
+    "sample": "Individual skills are searchable free via the MCP endpoint /mcp (search_skills); the bundle adds packaging and guide."
+   },
+   "price_usd": 69,
+   "purchase_url": "https://apitory.gumroad.com/l/epttdc",
+   "status": "payout_pending",
+   "title": "300 Agent Skills Bundle"
+  },
+  {
+   "currency": "USD",
+   "id": "market-comparison-data",
+   "preview": {
+    "core_finding": "Two-year total cost comparison across search APIs, rental servers, fiber lines and water servers, every row with source URL and check date.",
+    "includes": [
+     "4 CSVs",
+     "21 rows",
+     "source URLs",
+     "check dates"
+    ],
+    "sample": "Headline comparisons are public on market.apitory.com and in compare articles."
+   },
+   "price_usd": 0,
+   "purchase_url": "https://apitory.gumroad.com/l/ynrzz",
+   "status": "payout_pending",
+   "title": "Apitory Market Comparison Data"
+  },
+  {
+   "currency": "USD",
+   "id": "freelance-excel",
+   "preview": {
+    "core_finding": "Estimates, invoices, payment tracking and profit in one macro-free Excel file (200 rows).",
+    "includes": [
+     "7 sheets",
+     "A4 print settings",
+     "sample data",
+     "manual"
+    ],
+    "sample": "The free trial below holds the same flow at 10 rows."
+   },
+   "price_usd": 14,
+   "purchase_url": "https://apitory.gumroad.com/l/wmmyf",
+   "status": "payout_pending",
+   "title": "Freelance Excel"
+  },
+  {
+   "currency": "USD",
+   "id": "freelance-excel-trial",
+   "preview": {
+    "core_finding": "Same file as Freelance Excel, limited to 10 transaction rows.",
+    "includes": [
+     "7 sheets",
+     "sample data",
+     "manual"
+    ],
+    "sample": "This is the free preview of the paid Freelance Excel."
+   },
+   "price_usd": 0,
+   "purchase_url": "https://apitory.gumroad.com/l/ftmmbz",
+   "status": "payout_pending",
+   "title": "Freelance Excel, Free Trial"
+  }
+ ]
+}

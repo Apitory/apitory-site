@@ -54,3 +54,9 @@
 - [Pricing](https://apitory.com/pricing): Every Apitory price on one page — GitHub Apps, Google Works, Japanese evaluation, Shop.
 - [Apitory (author)](https://apitory.com/author/apitory): Who publishes this site and how the numbers are measured.
 - [Changelog](https://apitory.com/changelog): What changed on apitory.com and in Apitory products, newest first.
+
+## Data products (for agents)
+
+- [Data product catalog (JSON)](https://apitory.com/data/catalog.json): Free previews, prices and purchase URLs for Apitory data products, with last_verified_at, methodology and raw_data_hash. payout_pending products are Gumroad drafts and are not purchasable yet.
+- MCP tool `list_data_products` on https://apitory.com/mcp returns the same catalog. Every MCP tool response carries provenance (last_verified_at, methodology, raw_data_hash).
+- Blog and compare articles carry the same provenance in a `data-apitory-provenance` JSON block and `apitory:` meta tags.

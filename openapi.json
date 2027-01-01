@@ -3,7 +3,7 @@
   "info": {
     "title": "Apitory Skill Finder MCP",
     "version": "1.1.0",
-    "description": "Read-only MCP server (Streamable HTTP, JSON-RPC 2.0, no auth) that searches 300 clean Apitory skills by pain or task in English or Japanese. Tools: search_skills, get_skill, list_bundles. Listed in the official MCP Registry as com.apitory/skill-finder."
+    "description": "Read-only MCP server (Streamable HTTP, JSON-RPC 2.0, no auth) that searches 300 clean Apitory skills by pain or task in English or Japanese. Tools: search_skills, get_skill, list_bundles, list_data_products. Every tool response carries provenance (last_verified_at, methodology, raw_data_hash). Data product catalog: https://apitory.com/data/catalog.json Listed in the official MCP Registry as com.apitory/skill-finder."
   },
   "servers": [
     {
