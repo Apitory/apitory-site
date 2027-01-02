@@ -4,6 +4,7 @@
 
 ## Blog
 
+- [How much of your repo is pictures?](https://apitory.com/blog/how-much-of-your-repo-is-pictures): Measured December 13, 2026: six asset-heavy repositories held 4,483 asset files and about 548 MB of media, with zero Git LFS patterns covering them. (published 2027-01-02, by Apitory)
 - [GitHub Actions minutes cost: duplicate and cancelled runs, counted](https://apitory.com/blog/github-actions-billing-duplicate-cancelled-runs): GitHub Actions minutes cost, split into duplicate runs and cancelled runs. Across 3 repositories over 30 days, 6,148 of 168,349 minutes (3.7%) produced no result. (published 2027-01-01, by Apitory)
 - [How many test fixtures are twins that drifted apart?](https://apitory.com/blog/how-many-test-fixtures-are-twins-that-drifted-apart): Measured December 13, 2026: babel had 184 diverged fixture twins, jest 29, and pytest none in 22 fixtures. The copies that no longer match are the ones to find. (published 2027-01-01, by Apitory)
 - [How many generated files are not marked generated?](https://apitory.com/blog/how-many-generated-files-are-not-marked-generated): Measured December 13, 2026: in five public repositories, 37% to 100% of detected generated files were not covered by linguist-generated marking. (published 2026-12-31, by Apitory)
