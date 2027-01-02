@@ -1,0 +1,145 @@
+{
+ "_readme": "比較ヒーロー画像の作業記録（必須）。画像を差し替えたらsha256とchecklistを更新しないとpublish_gateがFAILする。正本: venture/apitory-site-tools/compare-hero-prompt.txt",
+ "heroes": {
+  "ai-meeting-free-120min": {
+   "file": "ai-meeting-free-120min-hero.webp",
+   "sha256": "2adf54434c3f8f9086aaf436d64233af1b2d0a9a6de9275834f06aaa1a53b07c",
+   "canonical": "venture/apitory-site-tools/compare-hero-prompt.txt",
+   "canonical_read": true,
+   "slots": {
+    "subject": "a large round analog wall clock",
+    "color": "muted desaturated warm sand to pale apricot",
+    "pattern": "minimal concentric circles"
+   },
+   "checklist": {
+    "no_torn_paper": true,
+    "background_desaturated_30pct": true,
+    "subject_large_right_dynamic": true,
+    "left40_empty_for_title": true,
+    "black_text_contrast_checked": true
+   },
+   "checked_at": "2027-01-02",
+   "checked_by": "M (visual + publish_gate mechanical measure)"
+  },
+  "ai-meeting-jargon": {
+   "file": "ai-meeting-jargon-hero.webp",
+   "sha256": "05aa92f1cada64c48656020ea8349d847ad28232c6c17e75f7ee854b91557fae",
+   "canonical": "venture/apitory-site-tools/compare-hero-prompt.txt",
+   "canonical_read": true,
+   "slots": {
+    "subject": "a studio microphone",
+    "color": "muted teal to mint",
+    "pattern": "concentric circles"
+   },
+   "checklist": {
+    "no_torn_paper": true,
+    "background_desaturated_30pct": true,
+    "subject_large_right_dynamic": true,
+    "left40_empty_for_title": true,
+    "black_text_contrast_checked": true
+   },
+   "checked_at": "2027-01-02",
+   "checked_by": "M (visual + publish_gate mechanical measure)"
+  },
+  "ai-meeting-tools-free": {
+   "file": "ai-meeting-tools-free-hero.webp",
+   "sha256": "eb5a193eebbd1a709c1695d7b61ef2495b4e081067cbbf8749daa3aeb2e2c10a",
+   "canonical": "venture/apitory-site-tools/compare-hero-prompt.txt",
+   "canonical_read": true,
+   "slots": {
+    "subject": "meeting room chairs",
+    "color": "muted gold to yellow",
+    "pattern": "minimal hexagons"
+   },
+   "checklist": {
+    "no_torn_paper": true,
+    "background_desaturated_30pct": true,
+    "subject_large_right_dynamic": true,
+    "left40_empty_for_title": true,
+    "black_text_contrast_checked": true
+   },
+   "checked_at": "2027-01-02",
+   "checked_by": "M (visual + publish_gate mechanical measure)"
+  },
+  "claude-accounting-prompt": {
+   "file": "claude-accounting-prompt-hero.webp",
+   "sha256": "9ea9e5f8c35752f139aa65fe3f4babe98d49cd60b2ca353fe053d104abcc07f4",
+   "canonical": "venture/apitory-site-tools/compare-hero-prompt.txt",
+   "canonical_read": true,
+   "slots": {
+    "subject": "an abacus",
+    "color": "muted coral to peach-orange",
+    "pattern": "grid"
+   },
+   "checklist": {
+    "no_torn_paper": true,
+    "background_desaturated_30pct": true,
+    "subject_large_right_dynamic": true,
+    "left40_empty_for_title": true,
+    "black_text_contrast_checked": true
+   },
+   "checked_at": "2027-01-02",
+   "checked_by": "M (visual + publish_gate mechanical measure)"
+  },
+  "notta-cancel-auto-renew": {
+   "file": "notta-cancel-auto-renew-hero.webp",
+   "sha256": "deeacc965be251af81bad253f055acfff1566a648e726763ebb9581da046574e",
+   "canonical": "venture/apitory-site-tools/compare-hero-prompt.txt",
+   "canonical_read": true,
+   "slots": {
+    "subject": "large scissors cutting a loop",
+    "color": "muted sage green",
+    "pattern": "diagonal lines"
+   },
+   "checklist": {
+    "no_torn_paper": true,
+    "background_desaturated_30pct": true,
+    "subject_large_right_dynamic": true,
+    "left40_empty_for_title": true,
+    "black_text_contrast_checked": true
+   },
+   "checked_at": "2027-01-02",
+   "checked_by": "M (visual + publish_gate mechanical measure)"
+  },
+  "notta-vs-tldv": {
+   "file": "notta-vs-tldv-hero.webp",
+   "sha256": "57d06d1c79dc50a8ba77a00f73fead21db39e4049b01e70d885b188f506b7143",
+   "canonical": "venture/apitory-site-tools/compare-hero-prompt.txt",
+   "canonical_read": true,
+   "slots": {
+    "subject": "two microphones",
+    "color": "muted blue to purple",
+    "pattern": "overlapping circles"
+   },
+   "checklist": {
+    "no_torn_paper": true,
+    "background_desaturated_30pct": true,
+    "subject_large_right_dynamic": true,
+    "left40_empty_for_title": true,
+    "black_text_contrast_checked": true
+   },
+   "checked_at": "2027-01-02",
+   "checked_by": "M (visual + publish_gate mechanical measure)"
+  },
+  "online-secretary-10hours": {
+   "file": "online-secretary-10hours-hero.webp",
+   "sha256": "d0ffed32585c109110283d1d00e3e8acbe9ae126c6bd45e8d652bc1807bc514d",
+   "canonical": "venture/apitory-site-tools/compare-hero-prompt.txt",
+   "canonical_read": true,
+   "slots": {
+    "subject": "a rotary telephone",
+    "color": "muted lime to emerald",
+    "pattern": "dot grid"
+   },
+   "checklist": {
+    "no_torn_paper": true,
+    "background_desaturated_30pct": true,
+    "subject_large_right_dynamic": true,
+    "left40_empty_for_title": true,
+    "black_text_contrast_checked": true
+   },
+   "checked_at": "2027-01-02",
+   "checked_by": "M (visual + publish_gate mechanical measure)"
+  }
+ }
+}
